@@ -1,0 +1,24 @@
+{
+  "gee_primary": {
+    "method": "GEE (binomial, exchangeable, clustered by subject)",
+    "condition_coef_log_odds": 33.12562070550116,
+    "condition_se": 0.239904552095118,
+    "condition_pvalue": 0.0,
+    "n_epochs_loso": 90,
+    "n_epochs_pooled": 90,
+    "n_subjects": 45
+  },
+  "mixed_glm_secondary": {
+    "method": "BinomialBayesMixedGLM (random subject intercept)",
+    "converged": true,
+    "condition_coef_log_odds_posterior_mean": 4.419083468023258,
+    "condition_posterior_sd": 0.8958088610839972,
+    "wald_z": 4.933065143691288,
+    "wald_pvalue": 8.094914198952807e-07
+  },
+  "permutation_test_on_paired_per_subject": {
+    "observed_mean_diff": 0.3888888888888889,
+    "pvalue": 0.0,
+    "n_subjects": 45
+  }
+}

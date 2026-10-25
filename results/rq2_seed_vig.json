@@ -1,0 +1,16 @@
+{
+  "n": 21,
+  "mean": 0.011776190202707546,
+  "ci95": [
+    -0.015868281963325393,
+    0.0339426051552913
+  ],
+  "perm_p": 0.4147,
+  "decision_row": "E",
+  "delta": 0.03,
+  "mean_full": 0.6548257309403097,
+  "mean_ear": 0.6666019211430173,
+  "smallest_supported_margin": 0.0339426051552913,
+  "planned_power_row_c": 0.14,
+  "label": "exploratory-confirmatory, outside the family of 7"
+}

@@ -1,0 +1,30 @@
+{
+  "label": "post hoc, exploratory; third internal review round (DEVIATIONS.md 10)",
+  "filter": "1-45 Hz FIR band-pass, minimum phase (causal), MNE defaults otherwise",
+  "theta_ea": {
+    "n": 17,
+    "mean": -0.08745490408223842,
+    "ci95": [
+      -0.12847054639848982,
+      -0.048836830534625994
+    ],
+    "perm_p": 0.0006,
+    "decision_row_if_read_as_primary": "D"
+  },
+  "S6_eeg_minus_time_on_task_loso": {
+    "n": 17,
+    "mean": 0.25037727845260055,
+    "ci95": [
+      0.20520420223626884,
+      0.29132805508327103
+    ],
+    "perm_p": 0.0001
+  },
+  "mean_ba": {
+    "loso/ea": 0.6979924097519836,
+    "loso/none": 0.7696260905872019,
+    "loso/time_on_task": 0.5192488121346015,
+    "pooled/ea": 0.8692110752486726,
+    "pooled/none": 0.8533898520016523
+  }
+}

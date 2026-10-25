@@ -1,0 +1,97 @@
+\section{Results}
+\label{sec:results}
+
+Every number below is generated from the result files, and \texttt{CLAIMS.md} gives the file and pipeline version behind each claim.
+
+\subsection{EA widens the gap on Cao, through a subject-disjoint loss}
+\label{sec:res-primary}
+
+On Cao ($n = 17$), the pooled-minus-LOSO gap widened under EA from \nCaoGapNone{} to \nCaoGapEA: $\theta = \nCaoThetaEA$, 95\% CI [$\nCaoThetaEALo$, $\nCaoThetaEAHi$], permutation $p = \nCaoThetaEAp$, with the mixed model agreeing ($\nCaoThetaEAmm$ [$\nCaoThetaEAmmLo$, $\nCaoThetaEAmmHi$]). This is decision row D, the opposite of the preregistered prediction. Post hoc, the widening came from the subject-disjoint arm (Fig.~\ref{fig:slopes}): LOSO BA fell from \nCaoLosoNone{} to \nCaoLosoEA, a paired change of $\nCaoLosoEffEA$ [$\nCaoLosoEffEALo$, $\nCaoLosoEffEAHi$], while pooled BA moved from \nCaoPooledNone{} to \nCaoPooledEA, a change of $\nCaoPooledEffEA$ [$\nCaoPooledEffEALo$, $\nCaoPooledEffEAHi$] whose interval includes zero. $\theta_i$ was negative for 16 of 17 subjects, and LOSO BA fell for 15. A study that scored EA only under the pooled split would have seen little change; subject-disjoint evaluation shows a loss.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_cao_paired_slopes.pdf}
+\caption{Per-subject balanced accuracy on Cao ($n = 17$) under pooled and LOSO evaluation, one panel per alignment method. Lines join each subject's two scores; diamonds are means with 95\% bootstrap CIs. Negative $\theta$ means the gap widened. Chance is .5.}
+\label{fig:slopes}
+\end{figure}
+
+\paragraph{Robustness (post hoc, Deviations~8 to~13).}
+The widening persisted under six changes to the analysis requested by internal and pre-submission review (Table~\ref{tab:robust}). Dropping features after alignment shows only that it does not depend on the post-alignment delta and gamma features or on the frontopolar and temporal channels; these are not artefact-free tests. The other checks remove epochs that overlapped a steering movement and replace the zero-phase band-pass, which reaches about 1.65~s either side of a sample, with a causal one. The reference check matters most. Without artefact rejection, the 5\% of epochs with the most variance supplied a median of \nCaoTopShareMedian\% of each recording's reference trace. Refitting the reference without each recording's outlying epochs (\nCaoRefRejected{} in all, excluded from the reference only) left a smaller widening, $\nCaoRobustMinusPrimary$ [$\nCaoRobustMinusPrimaryLo$, $\nCaoRobustMinusPrimaryHi$] less than the primary estimate. Those epochs were selected by variance, not identified as artefacts. To probe the class-mix route directly (Deviation~13), the reference was refitted on a class-balanced subsample of each recording, equal numbers of alert and drowsy epochs, and, as a control for the smaller reference, on a random subsample of the same size; \nCaoBalOneClass{} of \nCaoBalRecordings{} recordings had one class and kept the primary reference. Balancing uses the test subject's labels, so this is a diagnostic, not a method. The balanced reference still widened the gap ($\theta = \nCaoThetaEABal$ [$\nCaoThetaEABalLo$, $\nCaoThetaEABalHi$], against $\nCaoThetaEASize$ for the control), and balancing reduced the widening by $\nCaoBalMinusSize$ [$\nCaoBalMinusSizeLo$, $\nCaoBalMinusSizeHi$], an interval that includes zero. By the reading fixed before the run, the reference's class mix is not supported as the main contributor, although a contribution of moderate size is not excluded. The probe balances only the labels, so it cannot test class information carried by other features of the reference, such as state proxies in the early part of a recording.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Post hoc robustness of $\theta$ for EA on Cao, with 95\% subject-bootstrap CIs; no multiplicity control. Features are dropped after alignment. Each row is read against the primary estimate, except the class-balanced row, a diagnostic that uses the labels, whose comparison is against its size-matched control (Section~\ref{sec:res-primary}). The last column is EEG minus time on task under LOSO.}
+\label{tab:robust}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Change & $\theta$ for EA & EEG $-$ time on task \\
+\midrule
+None (primary, refitted) & $\nCaoThetaEAAll$ & \\
+Without delta and gamma features & $\nCaoThetaEANoDG$ [$\nCaoThetaEANoDGLo$, $\nCaoThetaEANoDGHi$] & \\
+Without frontopolar and temporal channels & $\nCaoThetaEANoFT$ [$\nCaoThetaEANoFTLo$, $\nCaoThetaEANoFTHi$] & \\
+Without epochs overlapping a steering movement & $\nCaoThetaEANoMove$ [$\nCaoThetaEANoMoveLo$, $\nCaoThetaEANoMoveHi$] & $\nCaoEEGminusTotNoMove$ [$\nCaoEEGminusTotNoMoveLo$, $\nCaoEEGminusTotNoMoveHi$] \\
+Causal (minimum-phase) band-pass & $\nCaoThetaEACausal$ [$\nCaoThetaEACausalLo$, $\nCaoThetaEACausalHi$] & $\nCaoEEGminusTotCausal$ [$\nCaoEEGminusTotCausalLo$, $\nCaoEEGminusTotCausalHi$] \\
+Reference without high-variance epochs & $\nCaoThetaEARobust$ [$\nCaoThetaEARobustLo$, $\nCaoThetaEARobustHi$] & \\
+Class-balanced reference (diagnostic) & $\nCaoThetaEABal$ [$\nCaoThetaEABalLo$, $\nCaoThetaEABalHi$] & \\
+Size-matched random reference (its control) & $\nCaoThetaEASize$ [$\nCaoThetaEASizeLo$, $\nCaoThetaEASizeHi$] & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preregistered secondary tests on Cao and pBCI~2021}
+\label{sec:res-rest}
+
+Table~\ref{tab:secondary} gives the seven secondary tests. With the reference from each recording's never-scored first five minutes, a calibration prefix that a deployed system could collect, alignment still widened the gap: $\theta = \nCaoThetaRest$ [$\nCaoThetaRestLo$, $\nCaoThetaRestHi$], Holm $p = \nCaoThetaRestHolm$ (S7), with LOSO BA falling from \nCaoLosoNone{} to \nCaoLosoRest. Neither fitting the reference on the scored epochs nor access to the test person's whole recording is therefore necessary for the widening.
+
+\label{sec:res-identity}The reduced-adjacency minus LOSO difference also grew under EA (S3: reduction $\nCaoIdentityEA$ [$\nCaoIdentityEALo$, $\nCaoIdentityEAHi$], Holm $p = \nCaoIdentityEAHolm$; fraction removed $\nCaoIdentityFrac$ [$\nCaoIdentityFracLo$, $\nCaoIdentityFracHi$], wholly below the 0.25 bound). It shares its LOSO arm with the primary test, so it is not independent evidence, and it held when only test epochs far from training data were scored ($\nCaoIdentityEAFar$ [$\nCaoIdentityEAFarLo$, $\nCaoIdentityEAFarHi$], post hoc). On the \nCaoMultiN{} Cao subjects with two or more days there was no evidence of a cross-day subject component: held-out day minus LOSO was $\nCaoDayMinusLoso$ [$\nCaoDayMinusLosoLo$, $\nCaoDayMinusLosoHi$] (descriptive).
+
+\label{sec:res-session}On pBCI~2021 ($n = 15$; three classes, chance .333), training on the same person's other session, recorded a week apart, improved BA over training on other people alone: held-out session minus LOSO was $\nPbciSession$ [$\nPbciSessionLo$, $\nPbciSessionHi$], Holm $p = \nPbciSessionHolm$ (S4). EA's reduction of this component was $\nPbciEAsession$ [$\nPbciEAsessionLo$, $\nPbciEAsessionHi$] (S5, not rejected; inside $\pm 0.04$, a descriptive reading).
+
+\label{sec:res-other}\label{sec:res-baselines}The other methods did not reproduce EA's effect: RA's $\theta$ was $\nCaoThetaRA$ [$\nCaoThetaRALo$, $\nCaoThetaRAHi$] (S1, Holm $p = \nCaoThetaRAHolm$, not established), and z-scoring's $\nCaoThetaZ$ [$\nCaoThetaZLo$, $\nCaoThetaZHi$] (S2, inside $\pm 0.04$, descriptive). EEG exceeded the time-on-task baseline under LOSO by $\nCaoEEGminusTot$ [$\nCaoEEGminusTotLo$, $\nCaoEEGminusTotHi$] (S6); time on task alone scored \nCaoTotLoso. A predictor that knows only each subject's class proportions has per-subject BA near .5 by construction, but over all pooled test epochs together it reached \nCaoPriorGroupPooled, against \nCaoEEGGroupPooled{} for the EEG model (Fig.~\ref{fig:baselines}): much of a group-level pooled score needs no EEG.
+
+\input{tables/secondary_family}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig3_cao_baselines.pdf}
+\caption{Non-EEG baselines on Cao. (a, b) Per-subject balanced accuracy of the EEG model, time on task and a per-subject class prior, under LOSO and pooled evaluation; diamonds are means with 95\% CIs. (c) Balanced accuracy over all pooled test epochs together.}
+\label{fig:baselines}
+\end{figure}
+
+\subsection{Related evidence on workload data: the gap widens by another route}
+\label{sec:res-cogbci}
+
+The COG-BCI analysis is supporting evidence under a different design, not an independent replication of the Cao result: set~(a) shares participants with pBCI~2021, set~(b)'s independence is unverified, and the block design lets the pooled split learn run identity. Addendum~B fixed the analysis before any COG-BCI label was read; its $p$-values are unadjusted (Table~\ref{tab:replication}, Fig.~\ref{fig:replication}). For EA, $\theta = \nCogEaA$ [$\nCogEaALo$, $\nCogEaAHi$] in set~(a) and $\nCogEaB$ [$\nCogEaBLo$, $\nCogEaBHi$] in set~(b); for EA-rest, $\nCogRestA$ [$\nCogRestALo$, $\nCogRestAHi$] and $\nCogRestB$ [$\nCogRestBLo$, $\nCogRestBHi$], all row D. Unlike on Cao, LOSO BA did not fall (Fig.~\ref{fig:effects}, post hoc). Pooled BA rose from \nCogPooledNoneA{} to \nCogPooledEAA{} in set~(a), a change of $\nCogAPooledEffEA$ [$\nCogAPooledEffEALo$, $\nCogAPooledEffEAHi$], while LOSO BA changed by $\nCogALosoEffEA$ [$\nCogALosoEffEALo$, $\nCogALosoEffEAHi$]. That small LOSO gain used a reference fitted on the test session, which holds one third of each level by design; with the resting reference the LOSO change was $\nCogARestLosoEff$ [$\nCogARestLosoEffLo$, $\nCogARestLosoEffHi$]. In the pooled split run identity and label coincide, so part of the pooled rise may be run-specific signal. pBCI~2021 shows the same pattern (Fig.~\ref{fig:effects}).
+
+The cross-session subject component replicated: held-out session minus LOSO was $\nCogSessionA$ [$\nCogSessionALo$, $\nCogSessionAHi$] in set~(a) and $\nCogSessionB$ [$\nCogSessionBLo$, $\nCogSessionBHi$] in set~(b), and it held on the \nCogNeverRepN{} participants whose run order never repeated across sessions ($\nCogSessionNeverRep$ [$\nCogSessionNeverRepLo$, $\nCogSessionNeverRepHi$], post hoc). EA's effect on that component did not match pBCI~2021: a reduction of $\nCogEAsessionA$ [$\nCogEAsessionALo$, $\nCogEAsessionAHi$] in set~(a), where the mixed model reads row E, and $\nCogEAsessionB$ [$\nCogEAsessionBLo$, $\nCogEAsessionBHi$] in set~(b), row E. The evidence on whether alignment changes the cross-session component is therefore mixed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_effects.pdf}
+\caption{Where the change in the gap comes from (post hoc): each alignment method's effect on pooled and on LOSO balanced accuracy, as paired per-subject differences with 95\% CIs. On Cao, EA lowers subject-disjoint accuracy while pooled accuracy barely moves; on the workload data, pooled accuracy rises far more than subject-disjoint accuracy. $^\ddagger$Independent of pBCI~2021 only under an unverified assumption.}
+\label{fig:effects}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig5_replication.pdf}
+\caption{Preregistered estimates by dataset, never pooled: $\theta$ for EA and EA-rest, held-out session minus LOSO, and EA's reduction of that component. Means with 95\% subject-bootstrap CIs; grey band, $\pm 0.04$. Open markers: COG-BCI set~(b).}
+\label{fig:replication}
+\end{figure}
+
+\input{tables/replication}
+
+\subsection{Datasets analysed before the preregistration}
+\label{sec:res-section10}\label{sec:res-seedvig}
+
+These analyses are exploratory-confirmatory, with Holm within each dataset (Table~\ref{tab:section10}); Fig.~\ref{fig:overview} shows every dataset under every protocol. On SEED-VIG the widening was not observed: $\theta$ for EA was $\nSvThetaEA$ [$\nSvThetaEALo$, $\nSvThetaEAHi$], excluding a widening larger than \nSvWidenMax, and EA's LOSO effect was $\nSvLosoEffEA$ [$\nSvLosoEffEALo$, $\nSvLosoEffEAHi$]. SEED-VIG also differs from Cao in its label (eye closure rather than reaction time), epoch length and alignment span, and no heterogeneity test was made. On CL-Drive the decoder is near its floor (LOSO BA \nClLosoNone, against \nClLosoPrior{} for the class-prior baseline), so the result is uninformative. On STEW, EA's preregistered LOSO effects were losses in point estimate, $\nStewLohiEA$ [$\nStewLohiEALo$, $\nStewLohiEAHi$] for lo/hi and $\nStewRatingEA$ [$\nStewRatingEALo$, $\nStewRatingEAHi$] for rating, neither rejected after Holm; descriptively, $\theta$ was $\nStewLohiTheta$ and $\nStewRatingTheta$, widenings of the primary size on block-design data. On SEED-VIG and CL-Drive, z-scoring closed part of the gap ($\nSvThetaZ$ and $\nClThetaZ$). For RQ2, the six ear-adjacent channels minus all 17 gave $\nRqTwo$ [$\nRqTwoLo$, $\nRqTwoHi$] under LOSO, excluding a loss larger than \nRqTwoLoMag; because SEED-VIG's label is eye closure, this parity may partly reflect ocular and muscle signal at those sites.
+
+\input{tables/section10}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_overview.pdf}
+\caption{Every dataset under every protocol: mean per-subject balanced accuracy without alignment and with EA, with 95\% subject-bootstrap CIs (open markers: fewer than five subjects, no CI). Dashed lines: per-subject chance. The held-out column is the held-out day on the vigilance data and the held-out session on the workload data. The full table, with every method and the non-EEG baselines, is in the supplementary material.}
+\label{fig:overview}
+\end{figure}

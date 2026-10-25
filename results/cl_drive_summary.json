@@ -1,0 +1,48 @@
+{
+  "n_epochs": 2762,
+  "n_subjects": 18,
+  "label_distribution": [
+    746,
+    1405,
+    611
+  ],
+  "chance": 0.5086893555394641,
+  "partition_gap": {
+    "n_subjects": 18,
+    "mean_a": 0.562390477406233,
+    "mean_b": 0.40795174892624647,
+    "mean_diff_a_minus_b": 0.15443872847998666,
+    "diff_ci_95": [
+      0.09255431957470413,
+      0.21071589947932762
+    ],
+    "wilcoxon_pvalue": 0.0005340576171875
+  },
+  "montage_means": {
+    "all_4": 0.40795174892624647,
+    "behind_ear": 0.40017113473077004,
+    "frontal": 0.352249731780868
+  },
+  "location_comparison_behind_ear_vs_frontal": {
+    "n_subjects": 18,
+    "mean_a": 0.40017113473077004,
+    "mean_b": 0.352249731780868,
+    "mean_diff_a_minus_b": 0.04792140294990212,
+    "diff_ci_95": [
+      -0.000804487016975851,
+      0.09300779140427842
+    ],
+    "wilcoxon_pvalue": 0.03849029541015625
+  },
+  "all4_vs_behind_ear": {
+    "n_subjects": 18,
+    "mean_a": 0.40795174892624647,
+    "mean_b": 0.40017113473077004,
+    "mean_diff_a_minus_b": 0.007780614195476401,
+    "diff_ci_95": [
+      -0.015019734554617217,
+      0.030214050074019838
+    ],
+    "wilcoxon_pvalue": 0.468292236328125
+  }
+}

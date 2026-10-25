@@ -1,0 +1,77 @@
+Commit history of the original repository, newest first: abbreviated hash, commit date, message.
+
+52f43f8 2026-10-23T03:33:03+05:00 Log the clean full reproduction from raw data: all 46 outputs reproduce bit for bit
+f6c49d8 2026-10-22T01:33:04+05:00 Review round 13: no Major issues; minor framing, provenance and reproduction details addressed
+0b049d0 2026-10-17T01:40:39+05:00 Review round 12: STEW theta reported (premise of exact ceiling fails), CL-Drive floor, mixed cross-dataset summary
+9cf8d82 2026-10-17T01:32:06+05:00 Review round 11: STEW and CL-Drive levels in the master table, per-subject chance, EA-rest rows removed
+29fa11f 2026-10-17T01:23:44+05:00 Review round 10: STEW, CL-Drive and RQ2 methods, MATB z/RA theta, Deviation 5 Holm cost, CLAIMS aligned
+83dde6e 2026-10-17T01:13:02+05:00 Review round 9: secondary predictions table, CL-Drive and STEW in the summary sections, z caveat, Schroeder 2025
+4085dca 2026-10-17T01:03:33+05:00 Review round 8: section 10 results reported, z-scoring observations, completeness of preregistered reporting
+012d7a3 2026-10-17T00:53:21+05:00 Review round 7: class-mix check stated as inconclusive, Cao reference and mains asymmetry, block-rung interval
+87c1430 2026-10-15T22:35:30+05:00 Review round 6: high-variance (not artefactual) reference epochs, scoped abstract, Jeong revision described, Kapoor and NeurIPS refs
+35bd5dd 2026-10-15T21:57:41+05:00 Deviation 12: reference-composition checks (class make-up of excluded Cao epochs, COG-BCI by participant group), logged before running
+730c911 2026-10-15T21:53:12+05:00 Review round 5: outlier-robust reference, equivalence relabelled descriptive, Pandilova four files, registration disclosure
+1765be0 2026-10-15T21:12:25+05:00 Deviation 11: reference-robustness checks (Cao outlier-robust EA reference, pBCI shrinkage), logged before running
+ac73e5f 2026-10-15T21:05:17+05:00 Review round 4: label-shift evidence called mixed, MATB class-balanced reference, reproduction details, references
+3fca752 2026-10-15T20:47:50+05:00 Review round 3: post hoc decomposition labelled, run-order subset reported, causal filter, label-shift literature
+1c87cf3 2026-10-13T20:41:05+05:00 Deviation 10: causal-filter check on Cao (review round 3), logged before running
+47a0b8a 2026-10-13T20:35:41+05:00 Review round 2: no sign-reversal claim, SEED-VIG as non-replication, run-order and steering checks
+e811862 2026-10-13T20:22:54+05:00 Deviation 9 amendment: flag the whole steering movement (253 to 254), not only its onset
+10bc9ea 2026-10-13T19:54:19+05:00 Deviation 9: post hoc checks from review round 2 (Cao response in window, COG-BCI run order), logged before running
+0546332 2026-10-13T19:47:42+05:00 Review round 1: reframe around gap widening, separate protocol effects, methods detail, literature
+a0a561b 2026-10-13T19:00:27+05:00 Deviation 8: post hoc review checks (protocol effects, far-epoch S3 under EA, ocular/muscle sensitivity, pBCI rank), logged before running
+ac3b859 2026-10-13T15:42:47+05:00 reproduce.sh, scripted pBCI extraction, manifest compare, deterministic figures (Deviation 7)
+614d4a3 2026-10-13T15:40:35+05:00 Prose numbers generated from results; number-consistency check; back-matter statements
+ec5ca62 2026-10-13T15:23:41+05:00 COG-BCI replication in claims and draft; C5 weakened to mixed evidence; gap-widening wording
+6efc3d0 2026-10-13T14:29:15+05:00 COG-BCI replication results (Addendum B): reversal and cross-session component replicate; C5 equivalence does not
+cea5519 2026-10-13T11:12:36+05:00 Record that the pBCI-to-COG-BCI participant mapping is not verifiable from documentation
+241f1c0 2026-10-13T11:05:51+05:00 COG-BCI preflight: 29 included, all conditions present; overlap unidentifiable, fallback set (b) = 16-29
+4c18c87 2026-10-13T11:05:02+05:00 Deviation 6: drop COG-BCI's ECG1 channel (found in preflight, before any label read)
+31bf8a7 2026-10-13T03:28:22+05:00 Section 10 results: RQ2, SEED-VIG, CL-Drive, STEW (outside the family of 7)
+21bdd2d 2026-10-13T03:09:28+05:00 Paper figures, equivalence wording, automated citation check
+ef4c68f 2026-10-13T02:23:56+05:00 First draft of the main paper (paper/v2): abstract, introduction, methods, results skeleton
+9cbead4 2026-10-13T02:16:10+05:00 Cite Cui et al. by issue year 2023 (early access 2022); no claim changes
+74a20d9 2026-10-13T02:15:06+05:00 Outline: STEW framing and channel reduction moved to a supplement and a second-paper note
+8725259 2026-10-13T02:14:42+05:00 Deviation 5: section 10 re-runs (STEW, CL-Drive adapters; RQ2; within-dataset Holm families)
+ad15159 2026-10-13T02:13:00+05:00 PREREG Addendum B (COG-BCI replication) and Deviation 4 (COG-BCI adapter)
+b85227b 2026-10-13T02:02:42+05:00 CLAIMS.md and paper outline around protocol-dependent alignment results
+f6d356a 2026-10-13T02:01:18+05:00 Exploratory post hoc: EA reversal is broad (16/17 subjects), not a uniform threshold shift
+689692d 2026-10-13T01:58:59+05:00 Exploratory post hoc script: per-subject shape of the EA reversal on Cao
+60357d1 2026-10-12T22:12:14+05:00 Secondary family S1-S7 with Holm over 7; pBCI 2021 ladder outputs
+ec10905 2026-10-12T21:06:17+05:00 Paper notes: correct an unsupported claim about SEED-VIG's reference
+dd4fd1f 2026-10-12T21:06:06+05:00 Paper notes: post hoc items labelled exploratory (matched 14-subject comparison, alignment reversal)
+890569c 2026-10-12T20:55:44+05:00 Deviation 3: secondary family script with Holm over 7 and the S3 fraction CI
+018d1c2 2026-10-12T20:55:02+05:00 Deviation 2: pBCI 2021 adapter for S4/S5, per Addendum A
+21c6f70 2026-10-12T20:51:55+05:00 Results log: Cao primary (row D) and S7 recorded before opening pBCI 2021
+9748cb9 2026-10-12T19:44:05+05:00 Cao primary run on pipeline-frozen-v1 plus Deviation 1, no tuning
+6455147 2026-10-12T19:25:31+05:00 PREREG sign-off recorded at the investigator's explicit instruction
+395b97d 2026-10-12T18:20:55+05:00 Addendum A: Holm family of 7 with S4/S5 on pBCI 2021; paper notes on block rung, z, selection
+8939665 2026-10-12T03:02:15+05:00 Deviation 1: manifest dirty flag checks code paths only
+523f556 2026-10-12T03:01:37+05:00 SEED-VIG smoke test of the full ladder; DEVIATIONS.md; pipeline frozen
+40273b8 2026-10-12T02:46:42+05:00 Protocol ladder x alignment pipeline (PREREG sections 5-9) and the Cao EEG adapter
+5bf8c6b 2026-10-12T02:23:01+05:00 PREREG Addendum A.2: Cao inclusion n from reaction-time labels only
+9bfcb85 2026-10-12T02:21:00+05:00 Read Cao events with scipy and drop the embedded signal at once; one read per file
+36ad57e 2026-10-12T02:19:36+05:00 Parse MNE annotation descriptions as plain strings (numpy 2 StringDType cannot be cast)
+aea38ec 2026-10-12T02:19:22+05:00 Inclusion count script for PREREG Addendum A.2; stores eligibility and n only
+59b5f14 2026-10-12T02:19:00+05:00 Cao reaction-time labels per PREREG section 4, tested on synthetic events
+d21f990 2026-10-12T02:09:09+05:00 Preregistration v2: review changes, Cao label rule, metadata counts
+e74cd28 2026-10-12T01:53:17+05:00 Preregistration v1: N3 primary estimand, protocol ladder, baselines, decision rules
+5f9919f 2026-10-12T01:50:52+05:00 Pin statsmodels, used by the GEE and mixed-model statistics since Step 1
+cff7d0b 2026-10-12T01:39:20+05:00 Lock early_stopping=False, state units in uV, write results atomically with a hash manifest
+d1a8c7c 2026-10-11T21:45:55+05:00 Dataset pass: rank candidates by subject-versus-session separability
+9197d6f 2026-10-11T21:34:51+05:00 Correct Yin et al. misattribution; reword N1 as replication and extension
+adfba04 2026-10-05T05:38:08+05:00 targeted N3 prior-art follow-up: domain-adversarial methods under both pooled and subject-disjoint protocols
+f9af9f5 2026-10-05T04:37:19+05:00 novelty gate: synthesize N1-N5 against literature pass findings
+9b47b80 2026-10-05T04:32:35+05:00 lit batch B8: novelty threat search
+93fcc5a 2026-10-05T04:18:34+05:00 lit batch B7: ear-EEG, cEEGrid, and consumer EEG hardware
+7dc6c74 2026-10-05T04:08:43+05:00 lit batch B6: calibration budget and few-shot BCI
+c23845d 2026-10-05T04:03:29+05:00 lit batch B5: cross-subject methods for EEG
+400d329 2026-10-04T23:34:18+05:00 lit batch B4: mental workload EEG literature
+6a7cf12 2026-10-04T23:20:52+05:00 lit batch B3: vigilance and drowsiness EEG literature
+eca2e88 2026-10-04T23:02:08+05:00 lit batch B2: temporal and block-design confounds in EEG
+e5eb9f1 2026-10-04T22:53:52+05:00 lit batch B1: leakage and CV under dependence in EEG/biosignals
+2ce53ee 2026-10-04T16:39:36+05:00 Step 1: fix P9, P10, P14, P18, P19, P20 (early-stopping, chance level, statistics, unreported arms, log floor, sampling rates)
+e90354c 2026-09-27T19:26:26+05:00 Initial commit: honest EEG evaluation project, full pipeline and manuscript
+
+Tags
+d915362 refs/tags/pipeline-frozen-v1

@@ -1,0 +1,17 @@
+# Exact versions used to produce every result in this project (verified live from the
+# environment during the project's reproducibility audit -- see docs/reproduction_2026-10-23.log). Python 3.14.0 was the interpreter used;
+# pin it separately via pyenv/conda since it is not expressible in this file.
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib==3.10.7
+mne==1.13.0
+statsmodels==0.14.6
+pyriemann==0.12
+torch==2.13.0
+braindecode==1.8.1
+
+# torch was installed with CUDA 12.6 support (cu126 build) on the original machine; on a
+# CPU-only or different-CUDA machine, install torch per https://pytorch.org/get-started/locally/
+# instead of via this line, then install the remaining packages above normally.

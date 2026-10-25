@@ -1,0 +1,26 @@
+buffer_seconds,fold_index,n_boundaries,n_train_before_buffer,n_test_before_buffer,n_excluded_buffer,n_train_after_buffer,n_test_after_buffer,min_separation_achieved_seconds,valid,invalid_reason
+0,0,528,16275,4080,0,16275,4080,0.0,True,
+0,1,525,16275,4080,0,16275,4080,0.0,True,
+0,2,522,16290,4065,0,16290,4065,0.0,True,
+0,3,522,16290,4065,0,16290,4065,0.0,True,
+0,4,525,16290,4065,0,16290,4065,0.0,True,
+30,0,528,16275,4080,4224,14163,1968,32.0,True,
+30,1,525,16275,4080,4200,14175,1980,32.0,True,
+30,2,522,16290,4065,4176,14202,1977,32.0,True,
+30,3,522,16290,4065,4176,14202,1977,32.0,True,
+30,4,525,16290,4065,4200,14190,1965,32.0,True,
+60,0,528,16275,4080,8182,12061,112,64.0,True,
+60,1,525,16275,4080,8138,12084,133,64.0,True,
+60,2,522,16290,4065,8093,12122,140,64.0,True,
+60,3,522,16290,4065,8092,12123,140,64.0,True,
+60,4,525,16290,4065,8136,12100,119,64.0,True,
+120,0,528,16275,4080,11850,8505,0,120.0,False,empty train or test set after buffering
+120,1,525,16275,4080,11820,8535,0,120.0,False,empty train or test set after buffering
+120,2,522,16290,4065,11775,8580,0,120.0,False,empty train or test set after buffering
+120,3,522,16290,4065,11760,8595,0,120.0,False,empty train or test set after buffering
+120,4,525,16290,4065,11790,8565,0,120.0,False,empty train or test set after buffering
+240,0,528,16275,4080,18210,2145,0,240.0,False,empty train or test set after buffering
+240,1,525,16275,4080,18180,2175,0,240.0,False,empty train or test set after buffering
+240,2,522,16290,4065,18120,2235,0,240.0,False,empty train or test set after buffering
+240,3,522,16290,4065,18090,2265,0,240.0,False,empty train or test set after buffering
+240,4,525,16290,4065,18135,2220,0,240.0,False,empty train or test set after buffering

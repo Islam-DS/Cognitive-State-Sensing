@@ -1,0 +1,67 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Preregistration and deviations}
+\label{sec:prereg}
+
+The analysis plan (\texttt{PREREG.md}) was committed before any label of the confirmatory datasets was opened; the pre-modelling anchor is commit \texttt{5bf8c6b} and sign-off \texttt{6455147}. Addendum~A fixed the Holm family of seven secondary tests and moved two of them (S4, S5) to pBCI~2021; it was written after the Cao inclusion count, knowing that only 14 Cao participants had two or more recording days, though before any model was fitted. Addendum~B defined a COG-BCI replication outside that family. The code was then frozen (\texttt{pipeline-frozen-v1}), and every later change is logged with its date and reason in \texttt{DEVIATIONS.md}: adapters for the two workload datasets, the Holm script, re-runs of the earlier datasets, reproducibility fixes, and the post hoc checks requested by internal and pre-submission review (Deviations~8 to~13). None changes a preregistered estimate. Every preregistered analysis is reported. Those on SEED-VIG, STEW and CL-Drive (PREREG section~10) are exploratory-confirmatory, because these datasets had been analysed before the preregistration.
+
+\subsection{Datasets and labels}
+\label{sec:data}
+
+Table~\ref{tab:data} summarises the six datasets.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Datasets. The alignment unit is the set of epochs sharing one reference; on the workload datasets each unit holds all difficulty levels. ``Expl.-conf.'': exploratory-confirmatory.}
+\label{tab:data}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}l*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+ & Cao (primary) & SEED-VIG & pBCI 2021 & COG-BCI & STEW & CL-Drive \\
+\midrule
+Status & confirmatory & expl.-conf. & confirmatory (S4, S5) & replication & expl.-conf. & expl.-conf. \\
+Participants & 17 of 27 & 21 & 15 & 29 & 45 & 18 \\
+Channels, rate & 30, 500 Hz & 17, 200 Hz & 61, 250 Hz & 58, 500 Hz & 14, 128 Hz & 4, 256 Hz \\
+Signal & raw & raw & ICA-cleaned & raw & raw & raw \\
+Epoch & 3 s before each deviation & 8 s & 2 s & 2 s & 4 s & 10 s \\
+Label & reaction-time rule & PERCLOS & MATB level & MATB level & lo/hi; rating & load rating \\
+Alignment unit & recording & recording & subject-session & subject-session & participant & participant \\
+EA-rest reference & first 300 s & first 300 s & resting state & eyes-open rest & none & none \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Cao (primary).}
+Twenty-seven participants drove a simulated highway for 90 minutes with random lane-departure events \citep{cao2019}; the two mastoid channels are dropped, leaving 30 EEG channels. The inclusion rule, declared before any label was read, requires at least ten scored epochs of each class; it kept 17 participants, 14 of them recorded on two or more days, so the sample leans toward drivers whose state changed during the drive. Labels follow \citet{cui2023}: a trial is \emph{alert} if both its local reaction time and the mean reaction time of the preceding 90~s are below 1.5 times the session's alert reaction time (its 5th percentile), \emph{drowsy} if both exceed 2.5 times it, and excluded otherwise; the epoch is the 3~s before deviation onset. Because the 90-s average is shared by neighbouring trials, their labels are correlated, which inflates the pooled arm.
+
+\paragraph{Workload: pBCI~2021 and COG-BCI.}
+Participants performed the MATB-II task at three difficulty levels in sessions one week apart \citep{hinss2021zenodo,roy2022,hinss2023}; the label is the level. pBCI~2021 (15 participants, two labelled sessions) is released epoched, band-passed at 1--40~Hz, average-referenced and cleaned with ICA. COG-BCI (29 participants, three sessions) is used from raw signal, with the 58 channels common to all recordings and the eyes-open rest recorded at the start of each session. Each level is a separate five-minute run, a block design \citep{li2020perils}: in the pooled split, run identity and label coincide. The pBCI~2021 participants are a subset of COG-BCI; a pre-declared matching rule identified none of them, so set~(b), participants 16--29, is independent of pBCI~2021 only under the unverified assumption that the competition used participants 1--15, while set~(a) contains all 29.
+
+\paragraph{PREREG section~10: SEED-VIG, STEW, CL-Drive and RQ2.}
+On SEED-VIG \citep{zheng2017} an epoch is drowsy when PERCLOS $\geq 0.5$. STEW \citep{lim2018stew} has one recording at rest and one during the SIMKAP multitasking test per participant, framed as rest against task (lo/hi) or by the self-rating of each recording grouped as 1--3, 4--6 and 7--9 (rating). CL-Drive \citep{angkan2024cldrive} has four-channel Muse recordings at nine driving complexity levels, with 10-s windows labelled by the same grouping of the load rating that follows them. Both STEW and CL-Drive record each class as contiguous segments, a block design. The preregistration specified only LOSO effects for STEW, on the premise of an exact pooled ceiling; that premise does not hold (pooled BA without alignment \nStewLohiPooledNone{} and \nStewRatingPooledNone), so $\theta$ is also reported, descriptively. RQ2 compares, on SEED-VIG under LOSO, the six ear-adjacent channels (FT7, FT8, T7, T8, TP7, TP8) with all 17, against a margin of $\delta = 0.03$; the six keep the scalp reference, so they are earable-plausible, not an in-ear montage.
+
+\subsection{Pipeline and alignment}
+\label{sec:pipeline}
+
+Continuous recordings are band-passed at 1--45~Hz (MNE zero-phase FIR, default design) before epoching, and we apply no notch filter, re-referencing or artefact rejection to any dataset. pBCI~2021 is the exception in what it inherits: it is used as released, already band-passed at 1--40~Hz, average-referenced and cleaned with ICA by its providers, and is the only dataset not analysed from raw signal. Features are $\log_{10}$ band power per channel in five bands (1--4, 4--8, 8--13, 13--30 and 30--45~Hz) from Welch spectra with 2-s segments. The classifier is scikit-learn's histogram gradient-boosted tree with 200 iterations, early stopping off and every other setting at its default, so no hyperparameter is chosen from data. The library versions are part of the definition: Python 3.14.0, MNE 1.13.0, scikit-learn 1.8.0, NumPy 2.3.4, SciPy 1.16.3, pandas 2.3.3, statsmodels 0.14.6 and pyRiemann 0.12.
+
+\label{sec:alignment}\textbf{EA} (primary) whitens the time series of each alignment unit's epochs by the inverse square root of one Ledoit--Wolf covariance over all of the unit's analysed epochs \citep{he2020}, before band power is computed. \textbf{EA-rest} is the same with the reference taken from a segment that is never scored: the first five minutes of each recording on Cao and SEED-VIG (early task, not rest) and the resting-state recording on the workload data. \textbf{RA} uses the Riemannian mean of the epochs' covariances as reference \citep{zanini2018}, and \textbf{z} standardises each feature within the unit. EA, RA and z are fitted on the unit's own unlabelled epochs, including the test subject's under LOSO. This is how the methods are defined, and it is the one declared exception to fitting every transformation on training data only: the evaluation is \emph{transductive}, assuming that a collection of the new person's unlabelled data is available, as in offline session adaptation rather than online decoding. EA-rest needs less. On Cao, SEED-VIG and COG-BCI its reference is a prefix recorded before the scored data, which a deployed system could collect as a calibration period. A reference updated online, trial by trial, was not tested.
+
+\subsection{Protocol ladder and baselines}
+\label{sec:ladder}
+
+\emph{Pooled} is stratified five-fold cross-validation over all epochs. \emph{Reduced adjacency} assigns contiguous blocks (300~s on Cao, 120~s on SEED-VIG) whole to five folds (\texttt{StratifiedGroupKFold}); it is not defined for the workload data, where a block would be a run and so a class. \emph{Held-out day} (vigilance) or \emph{held-out session} (workload) holds out each subject-day or subject-session in turn, among subjects recorded on two or more. \emph{LOSO} holds out each subject, and the code asserts that no subject appears on both sides. Pooled and reduced-adjacency scores are averaged over five fold-assignment seeds. On Cao and SEED-VIG the first 300~s of every recording are never scored. The reduced-adjacency rung reduces but does not remove adjacency: on Cao, \nCaoNearPct\% of its scored test epochs lie within 90~s of training data.
+
+\label{sec:baselines}Two baselines use no EEG. The \emph{per-subject prior} predicts each test epoch as the majority class of the same subject's training epochs (of all training epochs under LOSO). \emph{Time on task} (vigilance only) is the same classifier given only the time since recording start.
+
+\subsection{Estimands and statistics}
+\label{sec:stats}
+
+The unit of inference is the subject, and the metric is per-subject balanced accuracy (BA), averaging recall over the classes present in that subject's scored epochs. For method $m$ and subject $i$,
+\begin{equation}
+\theta_i = \left[\mathrm{BA}^{\mathrm{pooled}}_i(\mathrm{none}) - \mathrm{BA}^{\mathrm{LOSO}}_i(\mathrm{none})\right] - \left[\mathrm{BA}^{\mathrm{pooled}}_i(m) - \mathrm{BA}^{\mathrm{LOSO}}_i(m)\right],
+\end{equation}
+which equals the method's LOSO effect minus its pooled effect. A positive $\theta$ means the method closes the gap, a negative one that it widens it. $\theta$ measures how much a method's effect depends on the protocol. It is not a measure of leakage, since pooled and LOSO splits differ in temporal adjacency as well as subject overlap, nor an estimate of the loss at deployment. The same form with another rung in place of pooled gives the method's reduction of that rung's difference from LOSO (S3, S5).
+
+The primary estimand is the mean $\theta$ for EA on Cao, read from its 95\% subject-level percentile bootstrap interval $[L, U]$ (10,000 resamples) against a margin $\delta = 0.04$. The first applicable row decides: A, $L > 0$ and $U \geq \delta$ (closes the gap); D, $U < 0$ (reversed: widens it); B, $L > 0$ (closes it by less than $\delta$); C, $-\delta < L$ and $U < \delta$ (equivalence); E, otherwise (inconclusive). Below 15 subjects only rows A and D are available. Permutation $p$-values are two-sided, from 10,000 sign flips of the per-subject differences; $<$.0001 means no flip was as extreme. The paired subject bootstrap gives the main interval. A linear mixed model with a random intercept per subject is a model-based check only; it leaves subject-by-protocol variation in its residual, so its intervals are wider, and where it disagrees with the bootstrap, the bootstrap decides, as preregistered. The seven secondary tests are Holm-adjusted together (Table~\ref{tab:secondary}), and the COG-BCI replication is unadjusted. Power at $n = 17$ with a planning SD of 0.061 was 0.72 to reach row A or B if $\theta = 0.04$, and 0.44 to reach row C if $\theta = 0$; the observed SD of $\theta_i$ for EA was \nCaoThetaSD. The study was thus designed to detect a change in the gap of about $\delta$; the observed widening, \nCaoWidenEA, is more than twice that.

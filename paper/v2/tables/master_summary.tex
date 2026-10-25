@@ -1,0 +1,70 @@
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lllll}
+\caption{Per-subject balanced accuracy for every dataset, protocol and method: mean over subjects of seed-averaged BA, with 95\% subject-bootstrap CI (none for fewer than five subjects). The held-out column is the held-out day on Cao and SEED-VIG and the held-out session on the MATB data. $^\dagger$Non-EEG baseline. Per-subject BA averages recall over the classes present in that subject's scored epochs, so its chance level is $1/k$ for $k$ classes: .5 for Cao, SEED-VIG and both STEW framings (every STEW participant has two classes), .333 for the MATB data, and .333 or .5 on CL-Drive (14 participants with three classes, 4 with two). COG-BCI (a) partly shares participants with pBCI 2021. $^\ddagger$Independent of pBCI 2021 only under an unverified assumption.}\label{tab:master}\\
+\toprule Method & Pooled & Reduced adjacency & Held-out day or session & LOSO \\ \midrule \endfirsthead
+\toprule Method & Pooled & Reduced adjacency & Held-out day or session & LOSO \\ \midrule \endhead
+\addlinespace
+\multicolumn{5}{l}{\textbf{Cao 2019} (conf.; chance .5): pooled, red. adj., LOSO: $n = 17$, 8738 epochs; held-out day: $n = 14$, 8246 epochs} \\
+none & .855 [.837, .875] & .840 [.821, .860] & .755 [.678, .815] & .765 [.728, .802] \\
+EA & .870 [.843, .896] & .835 [.802, .868] & .721 [.668, .772] & .690 [.648, .729] \\
+EA-rest & .862 [.832, .890] & .825 [.789, .861] & .708 [.643, .766] & .710 [.665, .751] \\
+RA & .863 [.843, .883] & .832 [.807, .856] & .732 [.656, .797] & .744 [.702, .785] \\
+z & .822 [.797, .849] & .802 [.775, .832] & .739 [.688, .789] & .743 [.706, .784] \\
+time on task$^\dagger$ & .555 [.520, .587] & .508 [.474, .538] & .501 [.458, .541] & .519 [.486, .551] \\
+subject prior$^\dagger$ & .497 [.490, .500] & .473 [.454, .490] & .437 [.368, .500] & .500 [.500, .500] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{pBCI 2021} (conf.\ (Dev.~2); chance .333): $n = 15$, 13410 epochs} \\
+none & .811 [.785, .838] &  & .528 [.496, .561] & .492 [.457, .524] \\
+EA & .899 [.881, .913] &  & .533 [.493, .572] & .497 [.456, .539] \\
+EA-rest & .931 [.910, .948] &  & .468 [.424, .511] & .455 [.414, .495] \\
+RA & .911 [.898, .923] &  & .532 [.497, .563] & .504 [.461, .542] \\
+z & .704 [.673, .736] &  & .609 [.570, .645] & .600 [.556, .638] \\
+subject prior$^\dagger$ & .302 [.300, .303] &  & .333 [.333, .333] & .333 [.333, .333] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{COG-BCI (a)} (replication; chance .333): $n = 29$, 38889 epochs} \\
+none & .783 [.764, .803] &  & .581 [.544, .623] & .531 [.491, .577] \\
+EA & .898 [.881, .913] &  & .585 [.538, .637] & .560 [.516, .609] \\
+EA-rest & .919 [.905, .932] &  & .558 [.510, .611] & .519 [.472, .572] \\
+RA & .903 [.887, .918] &  & .592 [.545, .643] & .554 [.507, .606] \\
+z & .685 [.659, .713] &  & .634 [.600, .668] & .623 [.590, .659] \\
+subject prior$^\dagger$ & .307 [.306, .308] &  & .333 [.333, .333] & .333 [.333, .333] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{COG-BCI (b)$^\ddagger$} (replication; chance .333): $n = 14$, 18774 epochs} \\
+none & .784 [.753, .819] &  & .631 [.573, .699] & .567 [.498, .652] \\
+EA & .891 [.862, .916] &  & .638 [.565, .717] & .600 [.529, .683] \\
+EA-rest & .906 [.881, .927] &  & .612 [.531, .701] & .562 [.482, .659] \\
+RA & .890 [.863, .915] &  & .656 [.585, .733] & .604 [.530, .686] \\
+z & .706 [.662, .753] &  & .668 [.618, .724] & .653 [.602, .713] \\
+subject prior$^\dagger$ & .307 [.305, .308] &  & .333 [.333, .333] & .333 [.333, .333] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{SEED-VIG} (expl.-conf.; chance .5): pooled, red. adj., LOSO: $n = 21$, 19481 epochs; held-out day: $n = 2$, 3388 epochs} \\
+none & .796 [.744, .847] & .775 [.719, .830] & .662 & .655 [.603, .711] \\
+EA & .817 [.769, .862] & .790 [.737, .841] & .740 & .683 [.639, .729] \\
+EA-rest & .821 [.774, .866] & .790 [.734, .843] & .742 & .681 [.632, .731] \\
+RA & .817 [.769, .863] & .792 [.738, .843] & .665 & .692 [.646, .740] \\
+z & .780 [.733, .826] & .764 [.715, .812] & .691 & .701 [.657, .746] \\
+time on task$^\dagger$ & .522 [.510, .535] & .501 [.489, .514] & .487 & .497 [.485, .508] \\
+subject prior$^\dagger$ & .499 [.498, .500] & .496 [.490, .500] & .409 & .500 [.500, .500] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{STEW lo/hi} (expl.-conf.; chance .5): $n = 45$, 3330 epochs} \\
+none & .935 [.922, .948] &  &  & .782 [.736, .825] \\
+EA & .965 [.958, .972] &  &  & .730 [.693, .768] \\
+RA & .954 [.944, .963] &  &  & .824 [.788, .858] \\
+z & .901 [.878, .921] &  &  & .827 [.782, .865] \\
+subject prior$^\dagger$ & .404 [.399, .408] &  &  & .500 [.500, .500] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{STEW rating} (expl.-conf.; chance .5): $n = 45$, 3330 epochs} \\
+none & .918 [.901, .933] &  &  & .568 [.507, .628] \\
+EA & .969 [.961, .976] &  &  & .492 [.434, .551] \\
+RA & .948 [.937, .958] &  &  & .548 [.489, .605] \\
+z & .818 [.782, .851] &  &  & .606 [.548, .660] \\
+subject prior$^\dagger$ & .410 [.406, .414] &  &  & .467 [.422, .500] \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{CL-Drive} (expl.-conf.; chance .333 or .5): $n = 18$, 2762 epochs} \\
+none & .562 [.502, .620] &  &  & .393 [.357, .430] \\
+EA & .563 [.505, .621] &  &  & .378 [.344, .411] \\
+RA & .566 [.511, .618] &  &  & .404 [.364, .445] \\
+z & .526 [.478, .573] &  &  & .429 [.402, .458] \\
+subject prior$^\dagger$ & .365 [.335, .403] &  &  & .370 [.343, .407] \\
+\bottomrule
+\end{longtable}}

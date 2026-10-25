@@ -1,0 +1,171 @@
+{
+  "perclos_cutoff": 0.5,
+  "n_subjects": 21,
+  "conditions": {
+    "17_full": {
+      "n_channels": 17,
+      "region": "full",
+      "mean_balanced_accuracy": 0.6547362572540225,
+      "balanced_accuracy_ci_95": [
+        0.6024906483031945,
+        0.7124739069479682
+      ],
+      "mean_accuracy": 0.7159537261232176,
+      "accuracy_ci_95": [
+        0.6542897497982243,
+        0.7728827011030401
+      ]
+    },
+    "ear_6": {
+      "n_channels": 6,
+      "region": "ear",
+      "mean_balanced_accuracy": 0.6649527670674483,
+      "balanced_accuracy_ci_95": [
+        0.6148471893422336,
+        0.7181859818681787
+      ],
+      "mean_accuracy": 0.7392251815980629,
+      "accuracy_ci_95": [
+        0.6952380952380953,
+        0.7817608286252355
+      ]
+    },
+    "ear_4": {
+      "n_channels": 4,
+      "region": "ear",
+      "mean_balanced_accuracy": 0.6462432214729746,
+      "balanced_accuracy_ci_95": [
+        0.5959335814435942,
+        0.7011942811829359
+      ],
+      "mean_accuracy": 0.7121065375302664,
+      "accuracy_ci_95": [
+        0.6625753295668549,
+        0.7612328490718322
+      ]
+    },
+    "ear_2": {
+      "n_channels": 2,
+      "region": "ear",
+      "mean_balanced_accuracy": 0.644767909992837,
+      "balanced_accuracy_ci_95": [
+        0.5912019683989194,
+        0.7011092673849473
+      ],
+      "mean_accuracy": 0.7083938660209848,
+      "accuracy_ci_95": [
+        0.6531867097121334,
+        0.7618523002421308
+      ]
+    },
+    "nonear_6": {
+      "n_channels": 6,
+      "region": "nonear",
+      "mean_balanced_accuracy": 0.6509120664259769,
+      "balanced_accuracy_ci_95": [
+        0.6029469082936658,
+        0.7008534110290288
+      ],
+      "mean_accuracy": 0.709362389023406,
+      "accuracy_ci_95": [
+        0.6518684422921712,
+        0.7629808985741188
+      ]
+    },
+    "nonear_4": {
+      "n_channels": 4,
+      "region": "nonear",
+      "mean_balanced_accuracy": 0.6467760054449714,
+      "balanced_accuracy_ci_95": [
+        0.5945790476236051,
+        0.6999456316363226
+      ],
+      "mean_accuracy": 0.6979822437449557,
+      "accuracy_ci_95": [
+        0.6415112994350283,
+        0.7513317191283294
+      ]
+    },
+    "nonear_2": {
+      "n_channels": 2,
+      "region": "nonear",
+      "mean_balanced_accuracy": 0.6619297474696895,
+      "balanced_accuracy_ci_95": [
+        0.6123614472387523,
+        0.7137065870884272
+      ],
+      "mean_accuracy": 0.7257734732311003,
+      "accuracy_ci_95": [
+        0.6753564702717245,
+        0.7739850686037127
+      ]
+    }
+  },
+  "named_comparisons": {
+    "ear_2_vs_nonear_2": {
+      "a": "ear_2",
+      "b": "nonear_2",
+      "mean_a": 0.644767909992837,
+      "mean_b": 0.6619297474696895,
+      "mean_diff_a_minus_b": -0.017161837476852484,
+      "diff_ci_95": [
+        -0.04726694423288219,
+        0.01433542628083605
+      ],
+      "wilcoxon_statistic": 87.0,
+      "wilcoxon_pvalue": 0.3376598358154297
+    },
+    "ear_6_vs_nonear_6": {
+      "a": "ear_6",
+      "b": "nonear_6",
+      "mean_a": 0.6649527670674483,
+      "mean_b": 0.6509120664259769,
+      "mean_diff_a_minus_b": 0.014040700641471462,
+      "diff_ci_95": [
+        -0.016822393861213227,
+        0.04266773426204825
+      ],
+      "wilcoxon_statistic": 76.0,
+      "wilcoxon_pvalue": 0.1789875030517578
+    },
+    "17_full_vs_ear_2": {
+      "a": "17_full",
+      "b": "ear_2",
+      "mean_a": 0.6547362572540225,
+      "mean_b": 0.644767909992837,
+      "mean_diff_a_minus_b": 0.009968347261185492,
+      "diff_ci_95": [
+        -0.02020039090437095,
+        0.03791699304922354
+      ],
+      "wilcoxon_statistic": 85.0,
+      "wilcoxon_pvalue": 0.3038158416748047
+    },
+    "17_full_vs_nonear_2": {
+      "a": "17_full",
+      "b": "nonear_2",
+      "mean_a": 0.6547362572540225,
+      "mean_b": 0.6619297474696895,
+      "mean_diff_a_minus_b": -0.007193490215666991,
+      "diff_ci_95": [
+        -0.043500403231735665,
+        0.027732188553609233
+      ],
+      "wilcoxon_statistic": 110.0,
+      "wilcoxon_pvalue": 0.8648872375488281
+    },
+    "17_full_vs_ear_6": {
+      "a": "17_full",
+      "b": "ear_6",
+      "mean_a": 0.6547362572540225,
+      "mean_b": 0.6649527670674483,
+      "mean_diff_a_minus_b": -0.010216509813425822,
+      "diff_ci_95": [
+        -0.034702964569041296,
+        0.015609994078118238
+      ],
+      "wilcoxon_statistic": 92.0,
+      "wilcoxon_pvalue": 0.4319114685058594
+    }
+  }
+}

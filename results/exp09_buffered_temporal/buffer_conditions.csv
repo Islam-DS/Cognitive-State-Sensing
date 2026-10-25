@@ -1,0 +1,6 @@
+buffer_seconds,buffer_epochs_each_side,n_boundaries_total_across_folds,n_boundaries_possible_total_across_folds,n_epochs_excluded_total_across_folds,n_train_epochs_total_across_folds,n_test_epochs_total_across_folds,n_epochs_tested_unique,n_subjects_with_valid_score,fraction_epochs_excluded_from_testing,feasible,infeasibility_reason
+0,0,2622,2668,0,81420,20355,20355,21,0.0,True,
+30,4,2622,2668,20976,70932,9867,9867,21,0.5152542372881356,True,
+60,8,2622,2668,40641,60490,644,644,21,0.9683615819209039,True,
+120,15,2622,2668,58995,42780,0,0,0,1.0,False,zero epochs survived testing in every fold -- every fold was invalid (empty train or test set after buffering) or had no retained test epochs
+240,30,2622,2668,90735,11040,0,0,0,1.0,False,zero epochs survived testing in every fold -- every fold was invalid (empty train or test set after buffering) or had no retained test epochs

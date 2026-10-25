@@ -1,0 +1,314 @@
+{
+  "epoch_seconds": 4.0,
+  "overlap_step_seconds": 0.5,
+  "model": {
+    "type": "HistGradientBoostingClassifier",
+    "max_iter": 200,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "framings": {
+    "rating": {
+      "unit_label_distribution": {
+        "0": 42,
+        "1": 23,
+        "2": 25
+      },
+      "n_units": 90,
+      "chance": 0.4666666666666667,
+      "loso": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 0.6111111111111112,
+        "balanced_accuracy": 0.5514009661835749,
+        "roc_auc": 0.7762630868062406
+      },
+      "loso_balanced_accuracy_ci": [
+        0.551112348099767,
+        0.4566298098531067,
+        0.6463854368305587
+      ],
+      "pooled": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_balanced_accuracy_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "partition_effect": {
+        "n_subjects": 45,
+        "mean_a": 1.0,
+        "mean_b": 0.6111111111111112,
+        "mean_diff_a_minus_b": 0.3888888888888889,
+        "diff_ci_95": [
+          0.3,
+          0.4777777777777778
+        ],
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_pvalue": 1.1868612946809062e-07
+      },
+      "pooled_overlap": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_overlap_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pooled_overlap_vs_core_UNINTERPRETABLE_at_ceiling": {
+        "n_subjects": 45,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "mean_diff_a_minus_b": 0.0,
+        "diff_ci_95": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_statistic": null,
+        "wilcoxon_pvalue": null
+      },
+      "loso_overlap": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 0.6222222222222222,
+        "balanced_accuracy": 0.5647342995169082,
+        "roc_auc": 0.7635316758433243
+      },
+      "loso_overlap_ci": [
+        0.5640218683511229,
+        0.462689701897019,
+        0.6684352254119696
+      ],
+      "overlap_effect_under_loso": {
+        "n_subjects": 45,
+        "mean_a": 0.6222222222222222,
+        "mean_b": 0.6111111111111112,
+        "mean_diff_a_minus_b": 0.011111111111111112,
+        "diff_ci_95": [
+          -0.03333333333333333,
+          0.05555555555555555
+        ],
+        "wilcoxon_statistic": 6.0,
+        "wilcoxon_pvalue": 0.6547208460185769
+      },
+      "faithfulness_repeated_holdout": {
+        "per_repeat": [
+          {
+            "n_units": 90,
+            "chance": 0.4666666666666667,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.4666666666666667,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.4666666666666667,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.4666666666666667,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.4666666666666667,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          }
+        ],
+        "mean": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "roc_auc": 1.0,
+          "chance": 0.4666666666666667
+        },
+        "spread_sd": {
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0
+        }
+      },
+      "faithfulness_5fold_cv": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      }
+    },
+    "lohi": {
+      "unit_label_distribution": {
+        "0": 45,
+        "1": 45
+      },
+      "n_units": 90,
+      "chance": 0.5,
+      "loso": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.9,
+        "roc_auc": 0.9417283950617283
+      },
+      "loso_balanced_accuracy_ci": [
+        0.8999055555555558,
+        0.8333333333333334,
+        0.9555555555555555
+      ],
+      "pooled": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_balanced_accuracy_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "partition_effect": {
+        "n_subjects": 45,
+        "mean_a": 1.0,
+        "mean_b": 0.9,
+        "mean_diff_a_minus_b": 0.1,
+        "diff_ci_95": [
+          0.044444444444444446,
+          0.16666666666666666
+        ],
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_pvalue": 0.002699796063260186
+      },
+      "pooled_overlap": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_overlap_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pooled_overlap_vs_core_UNINTERPRETABLE_at_ceiling": {
+        "n_subjects": 45,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "mean_diff_a_minus_b": 0.0,
+        "diff_ci_95": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_statistic": null,
+        "wilcoxon_pvalue": null
+      },
+      "loso_overlap": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 0.8777777777777778,
+        "balanced_accuracy": 0.8777777777777778,
+        "roc_auc": 0.9382716049382716
+      },
+      "loso_overlap_ci": [
+        0.8771377777777779,
+        0.8,
+        0.9444444444444444
+      ],
+      "overlap_effect_under_loso": {
+        "n_subjects": 45,
+        "mean_a": 0.8777777777777778,
+        "mean_b": 0.9,
+        "mean_diff_a_minus_b": -0.022222222222222223,
+        "diff_ci_95": [
+          -0.07777777777777778,
+          0.03333333333333333
+        ],
+        "wilcoxon_statistic": 13.5,
+        "wilcoxon_pvalue": 0.47950012218695337
+      },
+      "faithfulness_repeated_holdout": {
+        "per_repeat": [
+          {
+            "n_units": 90,
+            "chance": 0.5,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.5,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.5,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.5,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          },
+          {
+            "n_units": 90,
+            "chance": 0.5,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "roc_auc": 1.0
+          }
+        ],
+        "mean": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "roc_auc": 1.0,
+          "chance": 0.5
+        },
+        "spread_sd": {
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0
+        }
+      },
+      "faithfulness_5fold_cv": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      }
+    }
+  },
+  "framing_effect_pooled_core": {
+    "rating_pooled_balanced_accuracy": 1.0,
+    "lohi_pooled_balanced_accuracy": 1.0,
+    "diff": 0.0
+  }
+}

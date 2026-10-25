@@ -1,0 +1,234 @@
+started 2026-10-21T20:34:20Z
+== environment
+3.14.0 sklearn 1.8.0 numpy 2.3.4 scipy 1.16.3 pandas 2.3.3 mne 1.13.0 statsmodels 0.14.6 pyriemann 0.12
+== data: fetch and verify public datasets, extract the members the analysis reads
+done
+done
+done
+extracted to D:\cogstate_repro\worktree\Datasets\pBCI2021\extracted
+extracted to D:\cogstate_repro\worktree\Datasets\COG-BCI\extracted
+== label code test, Cao inclusion (PREREG Addendum A.2)
+cao label tests passed
+{'n_subjects_total': 27, 'n_primary': 17, 'primary_subjects': [1, 5, 11, 22, 31, 35, 40, 41, 42, 43, 44, 45, 48, 49, 50, 52, 53], 'n_day_disjoint': 14, 'day_disjoint_subjects': [1, 5, 22, 31, 35, 40, 41, 42, 43, 44, 45, 49, 50, 53]}
+== ladder: SEED-VIG, Cao, pBCI 2021; secondary family; post hoc
+seed_vig pooled seed 0: 5 splits
+seed_vig pooled seed 1: 5 splits
+seed_vig pooled seed 2: 5 splits
+seed_vig pooled seed 3: 5 splits
+seed_vig pooled seed 4: 5 splits
+seed_vig block seed 0: 5 splits
+seed_vig block seed 1: 5 splits
+seed_vig block seed 2: 5 splits
+seed_vig block seed 3: 5 splits
+seed_vig block seed 4: 5 splits
+seed_vig loso seed 0: 21 splits
+seed_vig session seed 0: 4 splits
+{
+ "ea": {
+  "n": 21,
+  "mean": 0.008391644389655598,
+  "ci95": [
+   -0.023886410202850383,
+   0.04123345313594793
+  ],
+  "perm_p": 0.6272,
+  "decision_row": "E",
+  "mixed_model": {
+   "theta": 0.008391644389655659,
+   "ci95": [
+    -0.04339116672711997,
+    0.06017445550643129
+   ],
+   "decision_row": "E"
+  }
+ },
+ "ra": {
+  "n": 21,
+  "mean": 0.016567188057247058,
+  "ci95": [
+   -0.015999401512143067,
+   0.051173188109366004
+  ],
+  "perm_p": 0.3618,
+  "decision_row": "E",
+  "mixed_model": {
+   "theta": 0.016567188057247207,
+   "ci95": [
+    -0.034553765468482864,
+    0.06768814158297727
+   ],
+   "decision_row": "E"
+  }
+ },
+ "z": {
+  "n": 21,
+  "mean": 0.062039450098415744,
+  "ci95": [
+   0.02658967617895036,
+   0.0983118863410586
+  ],
+  "perm_p": 0.0042,
+  "decision_row": "A",
+  "mixed_model": {
+   "theta": 0.06203945009841583,
+   "ci95": [
+    0.009610214560985625,
+    0.11446868563584603
+   ],
+   "decision_row": "A"
+  }
+ },
+ "ea_rest": {
+  "n": 21,
+  "mean": 0.0016064244203276355,
+  "ci95": [
+   -0.02951065843115923,
+   0.03647546536403519
+  ],
+  "perm_p": 0.9273,
+  "decision_row": "C",
+  "mixed_model": {
+   "theta": 0.0016064244203278602,
+   "ci95": [
+    -0.05625970703103985,
+    0.059472555871695566
+   ],
+   "decision_row": "E"
+  }
+ }
+}
+cao pooled seed 0: 5 splits
+cao pooled seed 1: 5 splits
+cao pooled seed 2: 5 splits
+cao pooled seed 3: 5 splits
+cao pooled seed 4: 5 splits
+cao block seed 0: 5 splits
+cao block seed 1: 5 splits
+cao block seed 2: 5 splits
+cao block seed 3: 5 splits
+cao block seed 4: 5 splits
+cao loso seed 0: 17 splits
+cao session seed 0: 42 splits
+{
+ "ea": {
+  "n": 17,
+  "mean": -0.0901177877326903,
+  "ci95": [
+   -0.11626718292107238,
+   -0.06580070156097795
+  ],
+  "perm_p": 0.0001,
+  "decision_row": "D",
+  "mixed_model": {
+   "theta": -0.09011778773268975,
+   "ci95": [
+    -0.1407283187727445,
+    -0.03950725669263501
+   ],
+   "decision_row": "D"
+  }
+ },
+ "ra": {
+  "n": 17,
+  "mean": -0.028930521243610313,
+  "ci95": [
+   -0.059916976512196636,
+   -0.0022767460394465776
+  ],
+  "perm_p": 0.0661,
+  "decision_row": "D",
+  "mixed_model": {
+   "theta": -0.02893052124361002,
+   "ci95": [
+    -0.07706721443734134,
+    0.019206171950121306
+   ],
+   "decision_row": "E"
+  }
+ },
+ "z": {
+  "n": 17,
+  "mean": 0.010554555257317228,
+  "ci95": [
+   -0.005802706982421051,
+   0.0302248677205249
+  ],
+  "perm_p": 0.3149,
+  "decision_row": "C",
+  "mixed_model": {
+   "theta": 0.010554555257317254,
+   "ci95": [
+    -0.03040155017119939,
+    0.0515106606858339
+   ],
+   "decision_row": "E"
+  }
+ },
+ "ea_rest": {
+  "n": 17,
+  "mean": -0.06161692493892527,
+  "ci95": [
+   -0.10493818355333819,
+   -0.023632629316526113
+  ],
+  "perm_p": 0.0067,
+  "decision_row": "D",
+  "mixed_model": {
+   "theta": -0.06161692493892528,
+   "ci95": [
+    -0.12102871842983517,
+    -0.0022051314480153947
+   ],
+   "decision_row": "D"
+  }
+ }
+}
+pbci pooled seed 0: 5 splits
+pbci pooled seed 1: 5 splits
+pbci pooled seed 2: 5 splits
+pbci pooled seed 3: 5 splits
+pbci pooled seed 4: 5 splits
+pbci loso seed 0: 15 splits
+pbci session seed 0: 30 splits
+== PREREG section 10: RQ2, CL-Drive, STEW; legacy re-runs
+cl_drive pooled seed 0: 5 splits
+cl_drive pooled seed 1: 5 splits
+cl_drive pooled seed 2: 5 splits
+cl_drive pooled seed 3: 5 splits
+cl_drive pooled seed 4: 5 splits
+cl_drive loso seed 0: 18 splits
+stew_lohi pooled seed 0: 5 splits
+stew_lohi pooled seed 1: 5 splits
+stew_lohi pooled seed 2: 5 splits
+stew_lohi pooled seed 3: 5 splits
+stew_lohi pooled seed 4: 5 splits
+stew_lohi loso seed 0: 45 splits
+stew_rating pooled seed 0: 5 splits
+stew_rating pooled seed 1: 5 splits
+stew_rating pooled seed 2: 5 splits
+stew_rating pooled seed 3: 5 splits
+stew_rating pooled seed 4: 5 splits
+stew_rating loso seed 0: 45 splits
+== COG-BCI replication (Addendum B)
+cogbci pooled seed 0: 5 splits
+cogbci pooled seed 1: 5 splits
+cogbci pooled seed 2: 5 splits
+cogbci pooled seed 3: 5 splits
+cogbci pooled seed 4: 5 splits
+cogbci loso seed 0: 29 splits
+cogbci session seed 0: 87 splits
+== post hoc checks requested by the internal review (DEVIATIONS.md 8 to 12)
+== tables, figures, number macros
+figures written to D:\cogstate_repro\worktree\paper\v2\figures
+wrote D:\cogstate_repro\worktree\paper\v2\numbers.tex (296 macros)
+== checks
+numbers.tex and all tables match the results files; no literal result numbers in the prose
+36 cited keys checked
+all citations trace to a verified source
+== bit-for-bit comparison with the committed manifest
+all 46 files reproduce bit for bit
+== manuscript
+built paper/v2/main.pdf
+reproduction complete
+exit=0
+finished 2026-10-22T19:32:44Z

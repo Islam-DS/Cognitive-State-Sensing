@@ -1,0 +1,145 @@
+% journal_neutral_style.sty
+%
+% Presentation only: page geometry, type, headings, captions, header/footer, and the
+% title-block/abstract layout for a journal-neutral research-article appearance. Every
+% section's content, numbering, and wording lives in main.tex and sections/*.tex and is
+% untouched by this file. Swapping this file for a specific venue's class later should not
+% require touching the content files.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{journal_neutral_style}[2026/10/02 journal-neutral article style]
+
+% Page geometry
+% A measure close to the article-class default (so nothing reflows unpredictably) but
+% tuned slightly for a single, comfortable line length rather than the class default's
+% untuned 1in-all-round box.
+\RequirePackage[letterpaper, top=1in, bottom=1in, left=1in, right=1in]{geometry}
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+
+% Type
+% Serif text + matching math (newtxtext/newtxmath) read as a typeset journal rather than
+% default Computer Modern, which is the single biggest "technical report" tell. A paired
+% sans (TeX Gyre Heros, scaled down to sit comfortably next to Termes) is reserved for
+% headings, captions, and labels only, so the body stays one serif family throughout.
+%
+% Load order matters here: amsmath before newtxmath (standard); tgheros before newtxtext
+% so newtxtext finds it already loaded and does not auto-load its own, unscaled copy
+% (loading both raises "\qhv@scale already defined"); amssymb is deliberately not loaded
+% at all; newtxmath already supplies its symbol set, and loading both redefines
+% \Bbbk and fails. No symbol exclusive to amssymb is used anywhere in this manuscript.
+\RequirePackage{amsmath}
+\RequirePackage[scale=0.92]{tgheros}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\newcommand{\headingfont}{\sffamily}
+
+% microtype's margin kerning and font expansion are what make justified serif text at
+% this measure look set rather than merely typed; emergencystretch quietly absorbs the
+% rare overfull line without rewording anything.
+\RequirePackage[tracking=true]{microtype}
+\emergencystretch=3em
+
+\RequirePackage{natbib}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+
+% Float placement
+% Default LaTeX float fractions are conservative enough that a figure which does not
+% fit comfortably in the remaining space on the current page gets pushed onto its own,
+% largely empty float page instead: visible on the pages holding Figures 3, 6, and 7
+% before this change. Loosening the fractions and the per-page float count lets a figure
+% share a page with surrounding text far more often, which is how a published article
+% actually looks; no figure, caption, or placement specifier in the content files changes.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% Section headings
+% Sans, bold, modestly sized, numbered inline with the title: a clear but compact
+% hierarchy rather than oversized report-style headings. Content and numbering are
+% untouched; only the rendering of \section/\subsection changes.
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\normalfont\headingfont\bfseries\large}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.6ex minus 0.2ex}{1.2ex plus 0.2ex}
+
+\titleformat{\subsection}
+  {\normalfont\headingfont\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{2ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
+
+\titleformat{\subsubsection}
+  {\normalfont\headingfont\itshape\normalsize}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus 0.4ex minus 0.2ex}{0.6ex}
+
+% Captions
+% Small sans, bold sans label, visually distinct from the serif body text: the
+% convention most computational/biomedical journals use so a reader can tell caption
+% from running text at a glance. Wording of every caption is set in sections/*.tex and
+% is not touched here.
+\RequirePackage[font={small,sf}, labelfont={bf,sf}, labelsep=period,
+                justification=justified, singlelinecheck=false,
+                skip=8pt, belowskip=2pt]{caption}
+
+% Header / footer
+% Deliberately bare: no running head, no rules, nothing to compete with the text, just
+% an unobtrusive centred page number, which is also applied to the first page of every
+% \section (article.cls otherwise silently forces those onto its own "plain" style).
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\headingfont\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\headingfont\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Title block
+% \title/\author content is set once in main.tex and is not duplicated or altered here;
+% these hooks (from the titling package) only restyle how that content is rendered.
+\RequirePackage{titling}
+\setlength{\droptitle}{-0.4in}
+\pretitle{\begin{center}\headingfont\bfseries\Huge}
+\posttitle{\par\end{center}\vspace{0.5em}}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}\vspace{-0.3em}}
+\predate{\begin{center}\normalsize}
+\postdate{\par\end{center}}
+
+% A single thin rule closes the title block before the abstract: structure, not
+% decoration. Called once from main.tex, immediately after \maketitle. (Named ppHeadRule,
+% not \titlerule, because titlesec already defines \titlerule for its own, different use.)
+\newcommand{\ppHeadRule}{%
+  \noindent\rule{\linewidth}{0.5pt}\par\vspace{0.6em}%
+}
+
+% Abstract
+% Narrower than the full text measure and set in small type, with a sans label left
+% flush rather than article.cls's default centred "Abstract": the layout convention of
+% the journals this template is modelled on. The abstract's own wording is untouched.
+\renewenvironment{abstract}{%
+  \small
+  \list{}{\leftmargin 0.4in \rightmargin 0.4in}%
+  \item\relax
+  {\headingfont\bfseries\abstractname.\ }\ignorespaces
+}{%
+  \endlist
+}
+
+% Links
+% Black, borderless links: clickable in the PDF without introducing colour into a
+% document that otherwise has none.
+\RequirePackage[hidelinks]{hyperref}
+
+\endinput

@@ -1,0 +1,153 @@
+{
+  "seed_vig": {
+    "n_subjects": 21,
+    "loso": {
+      "mean": 0.6547362572540225,
+      "ci_95": [
+        0.6024906483031945,
+        0.7124739069479682
+      ]
+    },
+    "pooled_random": {
+      "mean": 0.7972411999449762,
+      "ci_95": [
+        0.744334541629206,
+        0.8471840490950877
+      ]
+    },
+    "pooled_block": {
+      "mean": 0.7813898526357135,
+      "ci_95": [
+        0.725782452374075,
+        0.8354482179055822
+      ]
+    },
+    "block_minus_loso": {
+      "mean_diff": 0.12665359538169105,
+      "ci_95": [
+        0.07805937385014688,
+        0.1794041816590181
+      ],
+      "wilcoxon_pvalue": 3.147125244140625e-05
+    },
+    "random_minus_loso_for_reference": {
+      "mean_diff": 0.1425049426909538
+    }
+  },
+  "stew_rating": {
+    "n_subjects": 45,
+    "loso": {
+      "mean": 0.6111111111111112,
+      "ci_95": [
+        0.5222222222222223,
+        0.7
+      ]
+    },
+    "pooled_random": {
+      "mean": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ]
+    },
+    "pooled_block": {
+      "mean": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ]
+    },
+    "block_minus_loso": {
+      "mean_diff": 0.3888888888888889,
+      "ci_95": [
+        0.3,
+        0.4777777777777778
+      ],
+      "wilcoxon_pvalue": 1.1868612946809062e-07
+    },
+    "random_minus_loso_for_reference": {
+      "mean_diff": 0.3888888888888889
+    },
+    "unit_metrics": {
+      "loso": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 0.6111111111111112,
+        "balanced_accuracy": 0.5514009661835749,
+        "roc_auc": 0.7762630868062406
+      },
+      "pooled_random": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_block": {
+        "n_units": 90,
+        "chance": 0.4666666666666667,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      }
+    }
+  },
+  "stew_lohi": {
+    "n_subjects": 45,
+    "loso": {
+      "mean": 0.9,
+      "ci_95": [
+        0.8333333333333334,
+        0.9555555555555556
+      ]
+    },
+    "pooled_random": {
+      "mean": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ]
+    },
+    "pooled_block": {
+      "mean": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ]
+    },
+    "block_minus_loso": {
+      "mean_diff": 0.1,
+      "ci_95": [
+        0.044444444444444446,
+        0.16666666666666666
+      ],
+      "wilcoxon_pvalue": 0.002699796063260186
+    },
+    "random_minus_loso_for_reference": {
+      "mean_diff": 0.1
+    },
+    "unit_metrics": {
+      "loso": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.9,
+        "roc_auc": 0.9417283950617283
+      },
+      "pooled_random": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      },
+      "pooled_block": {
+        "n_units": 90,
+        "chance": 0.5,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0
+      }
+    }
+  }
+}

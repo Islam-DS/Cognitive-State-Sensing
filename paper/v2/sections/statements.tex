@@ -1,0 +1,41 @@
+\section*{Preregistration}
+
+The analysis plan (\texttt{PREREG.md}) was committed to the project repository before any label of the confirmatory datasets was opened. It was not deposited with a third-party registry, so the commit history of the repository is the only record of its timing; commit dates are recorded by the author and are not independently time-stamped. The pre-modelling anchor is commit \texttt{5bf8c6b}, which records the inclusion count of Addendum~A.2 before any model was fitted; sign-off was recorded at \texttt{6455147}. Two addenda were committed before the data they concern were modelled, and both clarify rather than add hypotheses:
+\begin{itemize}
+\item Addendum~A fixes the Holm family of seven secondary tests and the dataset for S4 and S5.
+\item Addendum~B defines the COG-BCI replication outside that family.
+\end{itemize}
+Every change made after the pipeline was frozen (tag \texttt{pipeline-frozen-v1}) is listed with its date, reason and the results it affects in \texttt{DEVIATIONS.md}.
+
+\section*{Data and code availability}
+
+The datasets are available from their original distributors:
+\begin{itemize}
+\item the sustained-attention driving recordings of \citet{cao2019}: figshare article 6427334;
+\item the 2021 passive-BCI competition data \citep{hinss2021zenodo}: Zenodo, DOI 10.5281/zenodo.5055046;
+\item the COG-BCI database \citep{hinss2023}: Zenodo record 6923638, version~3;
+\item SEED-VIG \citep{zheng2017}: by application to the BCMI laboratory, Shanghai Jiao Tong University;
+\item STEW \citep{lim2018stew}: IEEE DataPort;
+\item CL-Drive \citep{angkan2024cldrive}: from its authors, as described in the dataset paper.
+\end{itemize}
+
+The repository is at [repository URL to be added on release]. It contains:
+\begin{itemize}
+\item the analysis code;
+\item the preregistration with its addenda;
+\item the deviations and results logs;
+\item every result file, with a SHA-256 manifest;
+\item a script that regenerates all results, tables, figures and quoted numbers (\texttt{reproduce.sh}).
+\end{itemize}
+
+\section*{Ethics}
+
+This study analyses publicly released, de-identified EEG recordings, and no new data were collected. Each dataset was collected under the ethical approval reported in its source publication. For COG-BCI and the 2021 competition data, this is approval by the local ethics committee of the University of Toulouse (CER number 2021-342).
+
+\section*{Funding}
+
+This research received no external funding.
+
+\section*{Competing interests}
+
+The author declares no competing interests.

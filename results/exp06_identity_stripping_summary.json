@@ -1,0 +1,68 @@
+{
+  "seed_vig": {
+    "original": {
+      "mean_loso": 0.6547362572540225,
+      "mean_pooled": 0.7972411999449762,
+      "gap": 0.1425049426909538,
+      "gap_ci_95": [
+        0.09441469261147806,
+        0.1939587952376773
+      ],
+      "wilcoxon_pvalue": 9.5367431640625e-06
+    },
+    "identity_stripped": {
+      "mean_loso": 0.6556221680066605,
+      "mean_pooled": 0.8104447846664151,
+      "gap": 0.15482261665975466,
+      "gap_ci_95": [
+        0.11139315178388336,
+        0.19945131891245643
+      ],
+      "wilcoxon_pvalue": 4.76837158203125e-06
+    }
+  },
+  "stew_rating": {
+    "original": {
+      "mean_loso_balanced_accuracy": 0.5514009661835749,
+      "mean_pooled_balanced_accuracy": 1.0,
+      "gap": 0.3888888888888889,
+      "gap_ci_95": [
+        0.3,
+        0.4777777777777778
+      ],
+      "wilcoxon_pvalue": 1.1868612946809062e-07
+    },
+    "identity_stripped": {
+      "mean_loso_balanced_accuracy": 0.4328778467908903,
+      "mean_pooled_balanced_accuracy": 1.0,
+      "gap": 0.5111111111111111,
+      "gap_ci_95": [
+        0.4222222222222222,
+        0.6
+      ],
+      "wilcoxon_pvalue": 3.78980733776747e-08
+    }
+  },
+  "stew_lohi": {
+    "original": {
+      "mean_loso_balanced_accuracy": 0.9,
+      "mean_pooled_balanced_accuracy": 1.0,
+      "gap": 0.1,
+      "gap_ci_95": [
+        0.044444444444444446,
+        0.16666666666666666
+      ],
+      "wilcoxon_pvalue": 0.002699796063260186
+    },
+    "identity_stripped": {
+      "mean_loso_balanced_accuracy": 0.7555555555555555,
+      "mean_pooled_balanced_accuracy": 1.0,
+      "gap": 0.24444444444444444,
+      "gap_ci_95": [
+        0.17777777777777778,
+        0.32222222222222224
+      ],
+      "wilcoxon_pvalue": 2.7265046561554873e-06
+    }
+  }
+}

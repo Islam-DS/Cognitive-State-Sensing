@@ -1,0 +1,450 @@
+{
+  "experiment": "exp09_buffered_temporal",
+  "git_commit": "e90354c7f09a1deb3aac1d5aa965fb9a3c4a07ee",
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.7"
+  },
+  "timestamp_utc": "2026-10-01T17:53:25.608480+00:00",
+  "block_definition": {
+    "block_size_epochs": 15,
+    "block_size_seconds": 120.0,
+    "epoch_seconds": 8.0
+  },
+  "buffer_definition": {
+    "requested_seconds": [
+      0,
+      30,
+      60,
+      120,
+      240
+    ],
+    "rule": "epoch j excluded iff its distance to the nearest fold-specific train/test block boundary within the same recording is < buffer_seconds; distance is measured in whole epochs (EPOCH_SECONDS each), so guaranteed minimum separation after exclusion is the smallest multiple of EPOCH_SECONDS >= buffer_seconds",
+    "max_data_loss_fraction_threshold_for_240s": 0.5
+  },
+  "within_recording_block_transitions_possible": 1334,
+  "baseline_reproduction": {
+    "loso": {
+      "observed": 0.6547362572540225,
+      "reference": 0.6547362572540225,
+      "diff": 0.0
+    },
+    "pooled_random": {
+      "observed": 0.7972411999449762,
+      "reference": 0.7972411999449762,
+      "diff": 0.0
+    },
+    "pooled_block_0s": {
+      "observed": 0.7813898526357135,
+      "reference": 0.7813898526357135,
+      "diff": 0.0
+    }
+  },
+  "baseline_reproduction_ok": true,
+  "n_subjects_total": 21,
+  "subjects_with_no_tested_epochs_any_condition": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "conditions": {
+    "loso": {
+      "mean": 0.6547362572540225,
+      "ci_95": [
+        0.6024906483031945,
+        0.7124739069479682
+      ],
+      "n_subjects": 21,
+      "subjects_dropped": []
+    },
+    "pooled_random": {
+      "mean": 0.7972411999449762,
+      "ci_95": [
+        0.744334541629206,
+        0.8471840490950877
+      ],
+      "n_subjects": 21,
+      "subjects_dropped": [],
+      "delta_vs_loso": {
+        "mean": 0.1425049426909538,
+        "ci_95": [
+          0.09441469261147806,
+          0.1939587952376773
+        ]
+      },
+      "wilcoxon_p_vs_loso": 9.5367431640625e-06
+    },
+    "block_0s": {
+      "mean": 0.7813898526357135,
+      "ci_95": [
+        0.725782452374075,
+        0.8354482179055822
+      ],
+      "n_subjects": 21,
+      "subjects_dropped": [],
+      "delta_vs_loso": {
+        "mean": 0.12665359538169105,
+        "ci_95": [
+          0.07805937385014688,
+          0.1794041816590181
+        ]
+      },
+      "wilcoxon_p_vs_loso": 3.147125244140625e-05,
+      "recovered_gap_fraction_R": 0.8887663332236898,
+      "delta_temporal_vs_random_pooled": 0.015851347309262742,
+      "random_minus_loso_on_matched_subjects": 0.1425049426909538,
+      "mean_test_epochs_per_subject": 969.2857142857143,
+      "min_test_epochs_per_subject": 885,
+      "fraction_subjects_extreme_score": 0.0,
+      "degenerate_small_sample": false
+    },
+    "block_30s": {
+      "mean": 0.7711178020875111,
+      "ci_95": [
+        0.7139331027007838,
+        0.8269569430408724
+      ],
+      "n_subjects": 21,
+      "subjects_dropped": [],
+      "delta_vs_loso": {
+        "mean": 0.11638154483348853,
+        "ci_95": [
+          0.06902890579338801,
+          0.16993358976630585
+        ]
+      },
+      "wilcoxon_p_vs_loso": 1.811981201171875e-05,
+      "recovered_gap_fraction_R": 0.8166842681792569,
+      "delta_temporal_vs_random_pooled": 0.02612339785746509,
+      "random_minus_loso_on_matched_subjects": 0.1425049426909538,
+      "mean_test_epochs_per_subject": 469.85714285714283,
+      "min_test_epochs_per_subject": 429,
+      "fraction_subjects_extreme_score": 0.0,
+      "degenerate_small_sample": false
+    },
+    "block_60s": {
+      "mean": 0.8757994650851794,
+      "ci_95": [
+        0.8026253343217628,
+        0.9407643613000755
+      ],
+      "n_subjects": 21,
+      "subjects_dropped": [],
+      "delta_vs_loso": {
+        "mean": 0.22106320783115682,
+        "ci_95": [
+          0.14367914949233482,
+          0.29707603675277505
+        ]
+      },
+      "wilcoxon_p_vs_loso": 0.00013065338134765625,
+      "recovered_gap_fraction_R": 1.5512669501616516,
+      "delta_temporal_vs_random_pooled": -0.07855826514020314,
+      "random_minus_loso_on_matched_subjects": 0.1425049426909538,
+      "mean_test_epochs_per_subject": 30.666666666666668,
+      "min_test_epochs_per_subject": 28,
+      "fraction_subjects_extreme_score": 0.47619047619047616,
+      "degenerate_small_sample": true
+    },
+    "block_120s": {
+      "mean": null,
+      "ci_95": null,
+      "n_subjects": 0,
+      "subjects_dropped": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "delta_vs_loso": null,
+      "wilcoxon_p_vs_loso": null
+    },
+    "block_240s": {
+      "mean": null,
+      "ci_95": null,
+      "n_subjects": 0,
+      "subjects_dropped": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "delta_vs_loso": null,
+      "wilcoxon_p_vs_loso": null
+    }
+  },
+  "buffer_conditions": [
+    {
+      "buffer_seconds": 0,
+      "buffer_epochs_each_side": 0,
+      "n_boundaries_total_across_folds": 2622,
+      "n_boundaries_possible_total_across_folds": 2668,
+      "n_epochs_excluded_total_across_folds": 0,
+      "n_train_epochs_total_across_folds": 81420,
+      "n_test_epochs_total_across_folds": 20355,
+      "n_epochs_tested_unique": 20355,
+      "n_subjects_with_valid_score": 21,
+      "fraction_epochs_excluded_from_testing": 0.0,
+      "feasible": true,
+      "infeasibility_reason": null
+    },
+    {
+      "buffer_seconds": 30,
+      "buffer_epochs_each_side": 4,
+      "n_boundaries_total_across_folds": 2622,
+      "n_boundaries_possible_total_across_folds": 2668,
+      "n_epochs_excluded_total_across_folds": 20976,
+      "n_train_epochs_total_across_folds": 70932,
+      "n_test_epochs_total_across_folds": 9867,
+      "n_epochs_tested_unique": 9867,
+      "n_subjects_with_valid_score": 21,
+      "fraction_epochs_excluded_from_testing": 0.5152542372881356,
+      "feasible": true,
+      "infeasibility_reason": null
+    },
+    {
+      "buffer_seconds": 60,
+      "buffer_epochs_each_side": 8,
+      "n_boundaries_total_across_folds": 2622,
+      "n_boundaries_possible_total_across_folds": 2668,
+      "n_epochs_excluded_total_across_folds": 40641,
+      "n_train_epochs_total_across_folds": 60490,
+      "n_test_epochs_total_across_folds": 644,
+      "n_epochs_tested_unique": 644,
+      "n_subjects_with_valid_score": 21,
+      "fraction_epochs_excluded_from_testing": 0.9683615819209039,
+      "feasible": true,
+      "infeasibility_reason": null
+    },
+    {
+      "buffer_seconds": 120,
+      "buffer_epochs_each_side": 15,
+      "n_boundaries_total_across_folds": 2622,
+      "n_boundaries_possible_total_across_folds": 2668,
+      "n_epochs_excluded_total_across_folds": 58995,
+      "n_train_epochs_total_across_folds": 42780,
+      "n_test_epochs_total_across_folds": 0,
+      "n_epochs_tested_unique": 0,
+      "n_subjects_with_valid_score": 0,
+      "fraction_epochs_excluded_from_testing": 1.0,
+      "feasible": false,
+      "infeasibility_reason": "zero epochs survived testing in every fold -- every fold was invalid (empty train or test set after buffering) or had no retained test epochs"
+    },
+    {
+      "buffer_seconds": 240,
+      "buffer_epochs_each_side": 30,
+      "n_boundaries_total_across_folds": 2622,
+      "n_boundaries_possible_total_across_folds": 2668,
+      "n_epochs_excluded_total_across_folds": 90735,
+      "n_train_epochs_total_across_folds": 11040,
+      "n_test_epochs_total_across_folds": 0,
+      "n_epochs_tested_unique": 0,
+      "n_subjects_with_valid_score": 0,
+      "fraction_epochs_excluded_from_testing": 1.0,
+      "feasible": false,
+      "infeasibility_reason": "zero epochs survived testing in every fold -- every fold was invalid (empty train or test set after buffering) or had no retained test epochs"
+    }
+  ],
+  "trustworthy_block_conditions": [
+    0,
+    30
+  ],
+  "degenerate_block_conditions": [
+    60
+  ],
+  "infeasible_block_conditions": [
+    120,
+    240
+  ],
+  "monotonicity": "monotonic decrease as buffer widens",
+  "outcome_classification": "A",
+  "interpretation": "At the largest trustworthy buffer (30 s), balanced accuracy remains close to the 0 s block-pooled value and far from LOSO (recovered-gap fraction R=0.82, versus 0.89 at 0 s). The tested temporal-adjacency mechanism does not explain most of the remaining subject-available advantage over this limited range. This is directionally consistent with, but only weak additional corroboration for, the manuscript's existing reading that subject availability is a major contributor -- it does not newly demonstrate that subject identity is the cause, and it cannot rule out a larger role for temporal adjacency at buffer widths this block size could not sustain. The 30 s estimate itself comes from only 48.5% of epochs (21/21 subjects retained a scoreable epoch), a substantial reduction from the 0 s condition, so it should be weighted as partial corroboration rather than an independent confirmation. Buffer width(s) [60] s produced a feasible but degenerate estimate (balanced accuracy pinned at or near 1.0 for a large fraction of subjects due to collapsed per-subject test-set size) and are excluded from this classification; see buffer_conditions.csv and per_subject.csv. Buffer width(s) [120, 240] s were infeasible outright (zero epochs survived testing in any fold) given the fixed 120 s block size.",
+  "invalid_folds": [
+    {
+      "buffer_seconds": 120,
+      "fold_index": 0,
+      "n_boundaries": 528,
+      "n_train_before_buffer": 16275,
+      "n_test_before_buffer": 4080,
+      "n_excluded_buffer": 11850,
+      "n_train_after_buffer": 8505,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 120.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 120,
+      "fold_index": 1,
+      "n_boundaries": 525,
+      "n_train_before_buffer": 16275,
+      "n_test_before_buffer": 4080,
+      "n_excluded_buffer": 11820,
+      "n_train_after_buffer": 8535,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 120.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 120,
+      "fold_index": 2,
+      "n_boundaries": 522,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 11775,
+      "n_train_after_buffer": 8580,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 120.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 120,
+      "fold_index": 3,
+      "n_boundaries": 522,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 11760,
+      "n_train_after_buffer": 8595,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 120.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 120,
+      "fold_index": 4,
+      "n_boundaries": 525,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 11790,
+      "n_train_after_buffer": 8565,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 120.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 240,
+      "fold_index": 0,
+      "n_boundaries": 528,
+      "n_train_before_buffer": 16275,
+      "n_test_before_buffer": 4080,
+      "n_excluded_buffer": 18210,
+      "n_train_after_buffer": 2145,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 240.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 240,
+      "fold_index": 1,
+      "n_boundaries": 525,
+      "n_train_before_buffer": 16275,
+      "n_test_before_buffer": 4080,
+      "n_excluded_buffer": 18180,
+      "n_train_after_buffer": 2175,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 240.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 240,
+      "fold_index": 2,
+      "n_boundaries": 522,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 18120,
+      "n_train_after_buffer": 2235,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 240.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 240,
+      "fold_index": 3,
+      "n_boundaries": 522,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 18090,
+      "n_train_after_buffer": 2265,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 240.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    },
+    {
+      "buffer_seconds": 240,
+      "fold_index": 4,
+      "n_boundaries": 525,
+      "n_train_before_buffer": 16290,
+      "n_test_before_buffer": 4065,
+      "n_excluded_buffer": 18135,
+      "n_train_after_buffer": 2220,
+      "n_test_after_buffer": 0,
+      "min_separation_achieved_seconds": 240.0,
+      "valid": false,
+      "invalid_reason": "empty train or test set after buffering"
+    }
+  ]
+}

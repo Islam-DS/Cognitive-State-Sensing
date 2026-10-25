@@ -1,0 +1,53 @@
+{
+  "n_epochs": 20355,
+  "n_features": 85,
+  "n_subjects_paired": 21,
+  "subjects_excluded_from_pairing": [],
+  "perclos_cutoff": 0.5,
+  "overall_positive_fraction": 0.3469417833456153,
+  "overall_chance_level": 0.6530582166543847,
+  "per_subject_positive_fraction_range": [
+    0.08135593220338982,
+    0.8361581920903954
+  ],
+  "model": {
+    "type": "HistGradientBoostingClassifier",
+    "max_iter": 200,
+    "random_state": 0,
+    "early_stopping": true
+  },
+  "pooled_split": {
+    "scheme": "stratified k-fold, out-of-fold predictions aggregated per subject",
+    "n_splits": 5,
+    "stratified_on": "label"
+  },
+  "accuracy": {
+    "mean_loso": 0.7159537261232176,
+    "mean_pooled": 0.872935162765671,
+    "mean_gap_pooled_minus_loso": 0.15698143664245356,
+    "bootstrap_ci_95": [
+      0.0990039009954264,
+      0.22757869249394672
+    ],
+    "wilcoxon_statistic": 0.0,
+    "wilcoxon_pvalue": 9.5367431640625e-07
+  },
+  "balanced_accuracy": {
+    "mean_loso": 0.6547362572540225,
+    "mean_pooled": 0.7972411999449762,
+    "mean_gap_pooled_minus_loso": 0.1425049426909538,
+    "bootstrap_ci_95": [
+      0.09441469261147806,
+      0.1939587952376773
+    ],
+    "wilcoxon_statistic": 5.0,
+    "wilcoxon_pvalue": 9.5367431640625e-06
+  },
+  "pooled_split_overall": {
+    "n": 20355,
+    "chance": 0.6530582166543847,
+    "accuracy": 0.8725128960943257,
+    "balanced_accuracy": 0.8407958820546853,
+    "roc_auc": 0.9296901269926916
+  }
+}

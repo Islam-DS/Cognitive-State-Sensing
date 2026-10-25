@@ -1,0 +1,98 @@
+{
+  "S7_theta_ea_rest_cao": {
+    "n": 17,
+    "mean": -0.06161692493892529,
+    "ci95": [
+      -0.10493818355333821,
+      -0.02363262931652614
+    ],
+    "perm_p": 0.0067,
+    "holm_p": 0.0268,
+    "holm_reject_at_05": true,
+    "decision_row": "D"
+  },
+  "S1_theta_ra_cao": {
+    "n": 17,
+    "mean": -0.028930521243610324,
+    "ci95": [
+      -0.059916976512196636,
+      -0.0022767460394465784
+    ],
+    "perm_p": 0.0661,
+    "holm_p": 0.19830000000000003,
+    "holm_reject_at_05": false,
+    "decision_row": "D"
+  },
+  "S2_theta_z_cao": {
+    "n": 17,
+    "mean": 0.010554555257317228,
+    "ci95": [
+      -0.005802706982421058,
+      0.030224867720524906
+    ],
+    "perm_p": 0.3149,
+    "holm_p": 0.6298,
+    "holm_reject_at_05": false,
+    "decision_row": "C"
+  },
+  "S3_identity_rung_reduction_ea_cao": {
+    "n": 17,
+    "mean": -0.07089410964624877,
+    "ci95": [
+      -0.09609039679649198,
+      -0.047910400259795566
+    ],
+    "perm_p": 0.0001,
+    "holm_p": 0.0007,
+    "holm_reject_at_05": true,
+    "decision_row": "D",
+    "fraction": -0.9506423572980638,
+    "fraction_ci95": [
+      -1.4771589174917956,
+      -0.6186478612724753
+    ]
+  },
+  "S4_session_minus_loso_pbci": {
+    "n": 15,
+    "mean": 0.03571961222967935,
+    "ci95": [
+      0.01424310216256528,
+      0.06152311707680832
+    ],
+    "perm_p": 0.005,
+    "holm_p": 0.025,
+    "holm_reject_at_05": true,
+    "decision_row": "A",
+    "inside_pm_0.04": false
+  },
+  "S5_theta_ea_session_pbci": {
+    "n": 15,
+    "mean": -7.457121551080285e-05,
+    "ci95": [
+      -0.022893363161819523,
+      0.024086502609992563
+    ],
+    "perm_p": 0.998,
+    "holm_p": 0.998,
+    "holm_reject_at_05": false,
+    "decision_row": "C"
+  },
+  "S6_eeg_minus_time_on_task_loso_cao": {
+    "n": 17,
+    "mean": 0.246146608611481,
+    "ci95": [
+      0.20604535843672303,
+      0.28405999092089135
+    ],
+    "perm_p": 0.0001,
+    "holm_p": 0.0007,
+    "holm_reject_at_05": true,
+    "decision_row": "A"
+  },
+  "family": {
+    "size": 7,
+    "method": "Holm",
+    "alpha": 0.05,
+    "source": "PREREG Addendum A"
+  }
+}

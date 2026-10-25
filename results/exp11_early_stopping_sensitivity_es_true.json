@@ -1,0 +1,22 @@
+{
+  "seed_vig": {
+    "loso": 0.6547362572540225,
+    "pooled": 0.7972411999449762,
+    "n_subjects": 21
+  },
+  "stew_rating": {
+    "loso": 0.5647342995169082,
+    "pooled": 1.0,
+    "n_units": 90
+  },
+  "stew_lohi": {
+    "loso": 0.9,
+    "pooled": 1.0,
+    "n_units": 90
+  },
+  "cl_drive": {
+    "loso": 0.395636453700936,
+    "pooled": 0.5478131106486477,
+    "n_subjects": 18
+  }
+}

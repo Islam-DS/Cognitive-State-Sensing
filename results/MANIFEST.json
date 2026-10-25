@@ -1,0 +1,576 @@
+{
+ "paper/v2/figures/fig1_cao_paired_slopes.pdf": {
+  "sha256": "5cf2a0eaab162931fc8dfd0afdba8be97409897821b1cce03f36f7e7f2014251",
+  "bytes": 24786,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:13+00:00"
+ },
+ "paper/v2/figures/fig3_cao_baselines.pdf": {
+  "sha256": "180533ea42abd5da5e73296c7e0bb65824e1a0b03e2a59ab9716ed5cb2e5c3c4",
+  "bytes": 17876,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:14+00:00"
+ },
+ "paper/v2/figures/fig5_replication.pdf": {
+  "sha256": "60e7d5123cce9ee14a95b2d34fc6a6c86419f27d94b659f14c96b06336f44264",
+  "bytes": 18544,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:14+00:00"
+ },
+ "paper/v2/figures/fig_effects.pdf": {
+  "sha256": "4033f329f290014e358542e281eb5816d5294f466dc96cfe64116aa5b2e946f2",
+  "bytes": 18379,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:13+00:00"
+ },
+ "paper/v2/figures/fig_overview.pdf": {
+  "sha256": "336ec03a65a499bc28c089d57f9ffebc80794abd3f1cfb1af178c81b5163779e",
+  "bytes": 26460,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:15+00:00"
+ },
+ "paper/v2/figures/fig_protocols.pdf": {
+  "sha256": "cc2acd741b81e4914f1363b9c9fbb042f4c02ae22ac03302f0238d2b583d5202",
+  "bytes": 22087,
+  "writer": "exp20_paper_figures.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:13+00:00"
+ },
+ "paper/v2/numbers.tex": {
+  "sha256": "a26d4d587532085f75ec14b594d79e7b0db1f97e7442a3a423f3edbd069b0a07",
+  "bytes": 11752,
+  "writer": "exp21_paper_numbers.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:16+00:00"
+ },
+ "paper/v2/tables/master_summary.tex": {
+  "sha256": "3696bac7e38eb98dc021e54981500336cda5dc07c089b11f9fe674e3374b671a",
+  "bytes": 5522,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:09+00:00"
+ },
+ "paper/v2/tables/protocol_effects.tex": {
+  "sha256": "0cb032a0e219fd7179166a50926997c9f1670985a8ed787a120ecef793a8804e",
+  "bytes": 1460,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:10+00:00"
+ },
+ "paper/v2/tables/replication.tex": {
+  "sha256": "69631b0ec9578ec63eea345f24d94e9b1a488663d42fd42ad37a8a41cfa9a0be",
+  "bytes": 2197,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:09+00:00"
+ },
+ "paper/v2/tables/secondary_family.tex": {
+  "sha256": "14185842c1cde03af411d3cc9cbd5d95413caec27a196f447f8dbd9e0a1e2f8b",
+  "bytes": 1668,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:09+00:00"
+ },
+ "paper/v2/tables/section10.tex": {
+  "sha256": "a20aff21e75ded32c70aefaba406d3d389aca4e3f327bae1ff7805e749b10c84",
+  "bytes": 2302,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:10+00:00"
+ },
+ "results/cao_inclusion.json": {
+  "sha256": "818d56cb1942f35bf94e7b326c7dae8af32f95b0abfc053ebef219599265a2cd",
+  "bytes": 415,
+  "writer": "exp13_cao_inclusion.py",
+  "commit": "9bfcb85",
+  "written": "2026-10-11T21:22:24+00:00"
+ },
+ "results/cl_drive_per_subject.csv": {
+  "sha256": "9c4592de55baae3bdf7a07f4cf919a7ae85745d147ece2492a3c439f81e1338d",
+  "bytes": 5460,
+  "writer": "exp08_cl_drive.py",
+  "commit": "9cbead4",
+  "written": "2026-10-12T21:17:17+00:00"
+ },
+ "results/cl_drive_plot.png": {
+  "sha256": "519697e198083a8c6bb98f8021fc18c9ed5c1017a64d03d4c8a03e16943c6060",
+  "bytes": 42912,
+  "writer": "exp08_cl_drive.py",
+  "commit": "9cbead4",
+  "written": "2026-10-12T21:17:18+00:00"
+ },
+ "results/cl_drive_summary.json": {
+  "sha256": "6ec346bfcb958a7a793811f9969ecc3c0463d53cd2908e50f5796655e7a5ddfd",
+  "bytes": 1210,
+  "writer": "exp08_cl_drive.py",
+  "commit": "9cbead4",
+  "written": "2026-10-12T21:17:17+00:00"
+ },
+ "results/cogbci_preflight.json": {
+  "sha256": "8b6e7aee10cb1ae456d6029814589c44bd9204bb4810401fa9164e24c404c060",
+  "bytes": 630,
+  "writer": "exp18_cogbci_replication.py",
+  "commit": "4c18c87",
+  "written": "2026-10-13T06:05:10+00:00"
+ },
+ "results/cogbci_replication_summary.json": {
+  "sha256": "e111ecb5875cb727b2bf5867c2e60ed0c4dea3a2ff10cddc72eb2c26144f65d6",
+  "bytes": 4936,
+  "writer": "exp18_cogbci_replication.py",
+  "commit": "cea5519",
+  "written": "2026-10-13T09:28:44+00:00"
+ },
+ "results/exp04_channel_reduction_plot.png": {
+  "sha256": "9a27016eef40f7e610b62b3fdc9a2c716f7fdc35a566cd37defcc1bf6aaa1464",
+  "bytes": 66823,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:30+00:00"
+ },
+ "results/exp04_gbt_vs_eegnet_plot.png": {
+  "sha256": "3ce642e3463aa23060cd599aca472ec146756291a442eb3afa432a82b86411fb",
+  "bytes": 34461,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:30+00:00"
+ },
+ "results/exp04_per_subject.csv": {
+  "sha256": "b47ed3be5b1825e35a4f5ca77c2f803e15df0f9e73494c1eee4bbd06409f2532",
+  "bytes": 16586,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:30+00:00"
+ },
+ "results/exp04_stopping_epoch_hist.png": {
+  "sha256": "eb2adbbcc7c5ef5cda055c38e3582c1f528f7b3ccfa6738fb6adb86e28dfbfc3",
+  "bytes": 38984,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:30+00:00"
+ },
+ "results/exp04_summary.json": {
+  "sha256": "620b89575fdc7a286f3713415e1b984f0a43cae23da24289859bf19393c9f261",
+  "bytes": 3890,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:31+00:00"
+ },
+ "results/exp06_identity_stripping_summary.json": {
+  "sha256": "57fa4d935c97d8b3fab743ef0b57ddf384a5eca9422ebdb602b3407e5f8831de",
+  "bytes": 1811,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:31+00:00"
+ },
+ "results/exp07_block_split_summary.json": {
+  "sha256": "baafb4ccd67d84d97161714be71ddc0b02f54aa16fb5bc27d3cc9d9128ce58e0",
+  "bytes": 3269,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:31+00:00"
+ },
+ "results/exp09_buffered_temporal/audit.json": {
+  "sha256": "0ba7ce434fc1354851f7210c5d06a9fc9aa687beb4a518a1545736730005fe77",
+  "bytes": 5705,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:31+00:00"
+ },
+ "results/exp09_buffered_temporal/buffer_conditions.csv": {
+  "sha256": "2dff45dbfeb42ea4caf661e4ec51a6c70a6a15f9c71626e1e1a51edb6f0dc6f9",
+  "bytes": 890,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:31+00:00"
+ },
+ "results/exp09_buffered_temporal/fold_details.csv": {
+  "sha256": "713d162508be0bd824c4530db7ff2ffb29eb560e2d93a7ea5de622c7cffcd8d2",
+  "bytes": 1755,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:33+00:00"
+ },
+ "results/exp09_buffered_temporal/per_subject.csv": {
+  "sha256": "ad06841155bf1c7c18783f74aba4418695a39bdb73f13bae027335e79fc0cbce",
+  "bytes": 1974,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:34+00:00"
+ },
+ "results/exp09_buffered_temporal/summary.json": {
+  "sha256": "2cc286e6d769ac9d1b2fa3046635af89dd4824f8e33584af6270144253f6c486",
+  "bytes": 14501,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:34+00:00"
+ },
+ "results/exp11_early_stopping_sensitivity_es_false.json": {
+  "sha256": "00fe7cf4105a6d3d758d28d0a437564c321d2f63cf6f5618fdc8ce954709658a",
+  "bytes": 407,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:34+00:00"
+ },
+ "results/exp11_early_stopping_sensitivity_es_true.json": {
+  "sha256": "1f15540733256a098ef03f5954dbcb92e969a4688e361241039d44a456f66746",
+  "bytes": 407,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:34+00:00"
+ },
+ "results/exp12_cl_drive_stats.json": {
+  "sha256": "b59e70c4efa5b4559ff662ec22350ce1823ec47cbdaadde0ac0ccf7816268c0a",
+  "bytes": 766,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:34+00:00"
+ },
+ "results/exp12_stew_lohi_stats.json": {
+  "sha256": "b210a4606291fec44ea456ead09071ec241148093de7579e7d48458214c2fc08",
+  "bytes": 745,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/exp12_stew_rating_stats.json": {
+  "sha256": "f87a52bfb0ac7ff44b53cd866155a2b6ff05b16cc05a5f3fc4e40bba01313c98",
+  "bytes": 755,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/ladder_cao_group.csv": {
+  "sha256": "dbbdaa1393f28f2ad857b61e98ceb013ed2c805974722ebcb13159deb171e842",
+  "bytes": 4089,
+  "writer": "exp14_ladder.py",
+  "commit": "6455147",
+  "written": "2026-10-12T14:43:03+00:00"
+ },
+ "results/ladder_cao_per_subject.csv": {
+  "sha256": "4a45567709a15f68889901339515fa33f7668aca732980f06564ec0165bb1e74",
+  "bytes": 67587,
+  "writer": "exp14_ladder.py",
+  "commit": "6455147",
+  "written": "2026-10-12T14:43:03+00:00"
+ },
+ "results/ladder_cao_summary.json": {
+  "sha256": "c97140aa805d75db52165a89f1cccff058b65e785a8c1f7b207581f793e3d668",
+  "bytes": 9926,
+  "writer": "exp14_ladder.py",
+  "commit": "6455147",
+  "written": "2026-10-12T14:43:03+00:00"
+ },
+ "results/ladder_cl_drive_group.csv": {
+  "sha256": "86269cf5b2fdeeec1b028acbe3901dd4018117965e66575caef1e01de6480533",
+  "bytes": 1261,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:11:13+00:00"
+ },
+ "results/ladder_cl_drive_per_subject.csv": {
+  "sha256": "f981a175365fac5ad974f77a30e17d73cdd5ca9433dd73c2e45c7173ef74bc3a",
+  "bytes": 25263,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:11:13+00:00"
+ },
+ "results/ladder_cogbci_group.csv": {
+  "sha256": "9ebfa5f0f3207c5066db74dc4546d7fa8d611feeab3ba05115701541db7dca53",
+  "bytes": 1481,
+  "writer": "exp18_cogbci_replication.py",
+  "commit": "cea5519",
+  "written": "2026-10-13T09:26:32+00:00"
+ },
+ "results/ladder_cogbci_per_subject.csv": {
+  "sha256": "f819d8659171753bd6f52b1410fbd037b56e4781b6c1938341889e2f3521ef08",
+  "bytes": 45536,
+  "writer": "exp18_cogbci_replication.py",
+  "commit": "cea5519",
+  "written": "2026-10-13T09:26:32+00:00"
+ },
+ "results/ladder_pbci_group.csv": {
+  "sha256": "bf073a6d72ec81efefe7a1b0d7576af7099937327e41f70aa87781457c621cab",
+  "bytes": 1480,
+  "writer": "exp14_ladder.py",
+  "commit": "ec10905",
+  "written": "2026-10-12T17:11:32+00:00"
+ },
+ "results/ladder_pbci_per_subject.csv": {
+  "sha256": "641de829b8656b314c65fdffb9ec7dd9872495da752dcf1eb4fcd438e0ead0bf",
+  "bytes": 23310,
+  "writer": "exp14_ladder.py",
+  "commit": "ec10905",
+  "written": "2026-10-12T17:11:32+00:00"
+ },
+ "results/ladder_seed_vig_group.csv": {
+  "sha256": "ad2b12f5866bb3481dfe3f2ae1315b1dbae68555b3742a9ff09e076fc826d92f",
+  "bytes": 4090,
+  "writer": "exp14_ladder.py",
+  "commit": "40273b8",
+  "written": "2026-10-11T22:02:06+00:00"
+ },
+ "results/ladder_seed_vig_per_subject.csv": {
+  "sha256": "9c324826540534f515d80942ac7bcac209fe901b59f4bfca6936653f1f6b4f81",
+  "bytes": 77061,
+  "writer": "exp14_ladder.py",
+  "commit": "40273b8",
+  "written": "2026-10-11T22:00:50+00:00"
+ },
+ "results/ladder_seed_vig_summary.json": {
+  "sha256": "869a2173f7764cdd609e415228a352fbe14b30a12759d5b54b7d2834dacb7757",
+  "bytes": 8859,
+  "writer": "exp14_ladder.py",
+  "commit": "40273b8",
+  "written": "2026-10-11T22:02:06+00:00"
+ },
+ "results/ladder_stew_lohi_group.csv": {
+  "sha256": "39741e8ed408a9fea94221721b2c2042514f4a8e9e227dc613cccdd891ce54cd",
+  "bytes": 1253,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:17:13+00:00"
+ },
+ "results/ladder_stew_lohi_per_subject.csv": {
+  "sha256": "4545cd763096b5b5f33e3383cdae3b902c5a2779203219b196b7fe7b8f37a55b",
+  "bytes": 57752,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:17:13+00:00"
+ },
+ "results/ladder_stew_rating_group.csv": {
+  "sha256": "3e4ebcb45015baaf0caf68571a433de9fe43b1dda998e80b0c7fd63ccac6687e",
+  "bytes": 1272,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:26:41+00:00"
+ },
+ "results/ladder_stew_rating_per_subject.csv": {
+  "sha256": "845172973bddb76c899c2df5ae37c8d1ce21d1ada67c35f31b84dd1bd03d4ee3",
+  "bytes": 58058,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:26:41+00:00"
+ },
+ "results/paper_master_summary.csv": {
+  "sha256": "120b4948c3fd63bcefb84589861c65250c2602f6d1e6a804524f7a483d96f34f",
+  "bytes": 14714,
+  "writer": "exp19_paper_tables.py",
+  "commit": "52f43f8",
+  "written": "2026-10-25T20:02:09+00:00"
+ },
+ "results/posthoc_alignment_cao.json": {
+  "sha256": "2dfc57cdf9f8934d7da2a36bda12e100a527fa502eb1c6d4e7638a5efd3b3958",
+  "bytes": 1444,
+  "writer": "exp16_posthoc_alignment.py",
+  "commit": "689692d",
+  "written": "2026-10-12T21:00:43+00:00"
+ },
+ "results/posthoc_alignment_cao_per_subject.csv": {
+  "sha256": "d90e286b3e4193e672d8d7402a88ef45aca084a6c9a8f931ae5bad2681e73591",
+  "bytes": 5324,
+  "writer": "exp16_posthoc_alignment.py",
+  "commit": "689692d",
+  "written": "2026-10-12T21:00:43+00:00"
+ },
+ "results/review_checks.json": {
+  "sha256": "0ca5d0456010a59472a2c3dfef481d00c16e6c32e9a298cd13698ec319ac9f6c",
+  "bytes": 12965,
+  "writer": "exp22_review_checks.py",
+  "commit": "a0a561b+dirty",
+  "written": "2026-10-13T14:43:28+00:00"
+ },
+ "results/review_checks_balanced_reference.json": {
+  "sha256": "7870c0a9314560a9c7e7f8e97e9e055a187e18715bdda9b6485ba2077d3ea238",
+  "bytes": 5392,
+  "writer": "exp27_balanced_reference.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-10-24T03:15:21+00:00"
+ },
+ "results/review_checks_causal_filter.json": {
+  "sha256": "f6046a6b7d26ceba4877d060f5a16a2e30bd3ddee459691bbfb36cf480fe9c98",
+  "bytes": 806,
+  "writer": "exp24_causal_filter_cao.py",
+  "commit": "1c87cf3+dirty",
+  "written": "2026-10-13T15:57:38+00:00"
+ },
+ "results/review_checks_reference_composition.json": {
+  "sha256": "fe6793d324236e917125b526334295041f4d8f1377f38e5b11ab1b27a252a96e",
+  "bytes": 9391,
+  "writer": "exp26_reference_composition.py",
+  "commit": "35bd5dd+dirty",
+  "written": "2026-10-15T17:31:49+00:00"
+ },
+ "results/review_checks_robust_reference.json": {
+  "sha256": "3f1c7ab2a2099de57d1c587d689801d1a08aac5c647d48d3084e2cad75a408cc",
+  "bytes": 8502,
+  "writer": "exp25_robust_reference.py",
+  "commit": "1765be0+dirty",
+  "written": "2026-10-15T16:50:09+00:00"
+ },
+ "results/review_checks_round2.json": {
+  "sha256": "9e4562170f3d1289b6b3661664cc0ee893b36c054394e69aac6396cd5fe1c646",
+  "bytes": 8100,
+  "writer": "exp23_review_checks_round2.py",
+  "commit": "e811862+dirty",
+  "written": "2026-10-13T15:32:43+00:00"
+ },
+ "results/rq2_seed_vig.json": {
+  "sha256": "3ff4034d4d623176e7cbf8d1ec0755ebad37ff38710c4485001d190ce433d425",
+  "bytes": 402,
+  "writer": "exp17_section10.py",
+  "commit": "9cbead4",
+  "written": "2026-10-12T21:16:27+00:00"
+ },
+ "results/rq2_seed_vig_per_subject.csv": {
+  "sha256": "29405c395a6dda30512982754a7b9cbbbbe794450e4527db7757f7a1dd56d2c9",
+  "bytes": 883,
+  "writer": "exp17_section10.py",
+  "commit": "9cbead4",
+  "written": "2026-10-12T21:16:27+00:00"
+ },
+ "results/scored_epochs_per_subject.csv": {
+  "sha256": "3ff163705e8a967012000282a0d480c58083bf7ec52d82e3401f4902ec8410e7",
+  "bytes": 3166,
+  "writer": "check_numbers.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-10-25T20:00:55+00:00"
+ },
+ "results/secondary_family.json": {
+  "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",
+  "bytes": 2181,
+  "writer": "exp15_secondary.py",
+  "commit": "ec10905",
+  "written": "2026-10-12T17:11:51+00:00"
+ },
+ "results/section10_summary.json": {
+  "sha256": "d08f2168996dbfd5302f90a13157fb0875d19f7acb908ca1459de5a8bef66256",
+  "bytes": 5682,
+  "writer": "exp17_section10.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:26:46+00:00"
+ },
+ "results/seed_vig_channel_reduction_per_subject.csv": {
+  "sha256": "fbb69cc4bdb8544973a1344f755f06bcc4a8f6e9268d26b62e37c7e31d206fde",
+  "bytes": 14538,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_channel_reduction_plot.png": {
+  "sha256": "eaf3e60452040272b2b9bc4bbf769bcadc8fbfa967a8f7cd0a8ea17ca1dd3554",
+  "bytes": 58994,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_channel_reduction_summary.json": {
+  "sha256": "ea963d6d399cc7d5a2ab4a4dd5ad512648782cccdd07c594748edcdc82bdf1a7",
+  "bytes": 4587,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_identity_probe_plot.png": {
+  "sha256": "011f57063c863908e2b128f86691254af27244ed31a08e07574c561c5079abdd",
+  "bytes": 92983,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_identity_probe_summary.json": {
+  "sha256": "a723784ef17c04657651f4ceb43db274aebb337e089750a1c688eb894aa33fa6",
+  "bytes": 2816,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_per_subject.csv": {
+  "sha256": "f3810a24413afd5d312a3180e5489c572e7015de70a5d1d80098eea46561e815",
+  "bytes": 3564,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_per_subject_es_false.csv": {
+  "sha256": "01425f60d047bfae49098d63793f4022385c872d5eafb25fe4c358fd0b8f8b3c",
+  "bytes": 3563,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_per_subject_es_true.csv": {
+  "sha256": "f3810a24413afd5d312a3180e5489c572e7015de70a5d1d80098eea46561e815",
+  "bytes": 3564,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_plot.png": {
+  "sha256": "4a00d1aec76fcae115e89a78dc50c498151907c52de67fbef7dc050b1d28e909",
+  "bytes": 140295,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_plot_es_false.png": {
+  "sha256": "d9acde9e07e15e9e80cb33d2b9185f0fc196f7e091534a308233a83cbfbd3391",
+  "bytes": 138979,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_plot_es_true.png": {
+  "sha256": "4a00d1aec76fcae115e89a78dc50c498151907c52de67fbef7dc050b1d28e909",
+  "bytes": 140295,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_partition_gap_summary.json": {
+  "sha256": "255e62af325eeff889aef7ccf32f56ce83162d9b668bbafbc1efc0cbd5a091f6",
+  "bytes": 1467,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "results/seed_vig_partition_gap_summary_es_false.json": {
+  "sha256": "124c54c50e4e23a11d8f22b440dba497d93da1e89576d65d9a5a989a33f33f6b",
+  "bytes": 1498,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "results/seed_vig_partition_gap_summary_es_true.json": {
+  "sha256": "b3dc5d9744e9a8ac1f10cb42aff184901b11e42c7669f6cf9c24105d2b127d86",
+  "bytes": 1496,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "results/stew_partition_gap_per_subject.csv": {
+  "sha256": "b707ec3e63d2146ec48bea248be0a1013cd0e99377835c3139ac2fbe1a9deabc",
+  "bytes": 1651,
+  "writer": "exp05_stew_partition_gap.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:14:54+00:00"
+ },
+ "results/stew_partition_gap_plot.png": {
+  "sha256": "42783a716e44406c3bb3278c8cee764702fd8219b634ffa2a54e6149bf79f12b",
+  "bytes": 41917,
+  "writer": "exp05_stew_partition_gap.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:14:55+00:00"
+ },
+ "results/stew_partition_gap_summary.json": {
+  "sha256": "00842fefe76d5f47ec2d63f30ae9bdf38c715ffb0ab5b2d95509f76ec60c61de",
+  "bytes": 8103,
+  "writer": "exp05_stew_partition_gap.py",
+  "commit": "21bdd2d",
+  "written": "2026-10-12T22:14:54+00:00"
+ }
+}

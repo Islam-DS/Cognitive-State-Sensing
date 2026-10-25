@@ -1,0 +1,108 @@
+{
+  "n_epochs": 20355,
+  "n_subjects": 21,
+  "test_size": 0.2,
+  "uniform_chance_21way": 0.047619047619047616,
+  "majority_class_baseline_21way": 0.08695652173913043,
+  "full_feature_model": {
+    "accuracy": 0.993367722918202,
+    "balanced_accuracy": 0.9927360774818401
+  },
+  "per_channel": {
+    "FT7": {
+      "accuracy": 0.4979120609186932,
+      "balanced_accuracy": 0.48789346246973375
+    },
+    "FT8": {
+      "accuracy": 0.5052812576762467,
+      "balanced_accuracy": 0.4869518428840462
+    },
+    "T7": {
+      "accuracy": 0.5664455907639401,
+      "balanced_accuracy": 0.5525961797148238
+    },
+    "T8": {
+      "accuracy": 0.5480225988700564,
+      "balanced_accuracy": 0.5325531342480495
+    },
+    "TP7": {
+      "accuracy": 0.5467943994104643,
+      "balanced_accuracy": 0.5305353779930051
+    },
+    "TP8": {
+      "accuracy": 0.5485138786538933,
+      "balanced_accuracy": 0.532687651331719
+    },
+    "CP1": {
+      "accuracy": 0.5809383443871284,
+      "balanced_accuracy": 0.5769437718590259
+    },
+    "CP2": {
+      "accuracy": 0.6231884057971014,
+      "balanced_accuracy": 0.602502017756255
+    },
+    "P1": {
+      "accuracy": 0.6305576025546549,
+      "balanced_accuracy": 0.620527306967985
+    },
+    "PZ": {
+      "accuracy": 0.6256448047162859,
+      "balanced_accuracy": 0.6150121065375302
+    },
+    "P2": {
+      "accuracy": 0.6376811594202898,
+      "balanced_accuracy": 0.623352165725047
+    },
+    "PO3": {
+      "accuracy": 0.576271186440678,
+      "balanced_accuracy": 0.5642991659940813
+    },
+    "POZ": {
+      "accuracy": 0.5580938344387129,
+      "balanced_accuracy": 0.5421038471885931
+    },
+    "PO4": {
+      "accuracy": 0.5423728813559322,
+      "balanced_accuracy": 0.5286521388216304
+    },
+    "O1": {
+      "accuracy": 0.5539179562760992,
+      "balanced_accuracy": 0.5359160613397902
+    },
+    "OZ": {
+      "accuracy": 0.5475313190862195,
+      "balanced_accuracy": 0.5376647834274954
+    },
+    "O2": {
+      "accuracy": 0.5423728813559322,
+      "balanced_accuracy": 0.5279795534032823
+    }
+  },
+  "per_band": {
+    "delta": {
+      "accuracy": 0.9201670351265046,
+      "balanced_accuracy": 0.9152542372881356
+    },
+    "theta": {
+      "accuracy": 0.962662736428396,
+      "balanced_accuracy": 0.959375840731773
+    },
+    "alpha": {
+      "accuracy": 0.9587324981577008,
+      "balanced_accuracy": 0.9552058111380143
+    },
+    "beta": {
+      "accuracy": 0.9808400884303611,
+      "balanced_accuracy": 0.9791498520312077
+    },
+    "gamma": {
+      "accuracy": 0.9825595676737903,
+      "balanced_accuracy": 0.980898574118913
+    }
+  },
+  "model": {
+    "type": "HistGradientBoostingClassifier",
+    "max_iter": 200,
+    "random_state": 0
+  }
+}

@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+
+Decoders that estimate vigilance or mental workload from EEG are meant for people they have not seen. Their accuracy, however, is often measured with splits that pool epochs across participants, so that every test participant also contributes training data. That this inflates accuracy is well documented \citep{saeb2017,little2017,kamrud2021,kapoor2023,brookshire2024,delpup2025}, and recent audits measure the resulting gap between pooled and subject-disjoint accuracy \citep{jeong2026,pandilova2026}.
+
+Subject-alignment methods are the standard remedy for differences between people. Euclidean alignment (EA) \citep{he2020}, Riemannian re-centering \citep{zanini2018,rodrigues2019} and per-session feature normalisation exist to help a decoder generalise to new people, and a recent review reports EA's effectiveness across 13 BCI paradigms \citep{wu2025}. Such methods are usually judged under one protocol at a time. We ask what a method does to both at once: does it close the gap between pooled and subject-disjoint accuracy, and which of the two scores moves? The answer matters whenever the two protocols are reported side by side or compared across studies, and a change is plausible: re-centering methods are sensitive to differences in class proportions between domains \citep{li2024spdim}.
+
+We answer with a preregistered protocol ladder (Fig.~\ref{fig:protocols}): the same band-power decoder, on the same epochs, scored under pooled, reduced-adjacency, held-out-day or held-out-session, and leave-one-subject-out (LOSO) splits, with and without alignment. The preregistered quantity is the change in the pooled-minus-LOSO gap, $\theta$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_protocols.pdf}
+\caption{The protocol ladder on a toy recording of four subjects (S1 and S2 recorded on two days). Each split differs only in which epochs are tested together, and so in what the training set can share with the test person. $\theta$ compares the pooled-minus-LOSO gap with and without an alignment method.}
+\label{fig:protocols}
+\end{figure}
+
+Our contributions are:
+\begin{itemize}
+\item A preregistered test on a sustained-attention driving dataset in which, contrary to the prediction, transductive EA before a band-power decoder widened the gap (Section~\ref{sec:res-primary}). Post hoc, the widening came from a fall in subject-disjoint accuracy that pooled evaluation did not show. It held with an alignment reference taken from a never-scored calibration prefix, with a class-balanced reference, which does not support class mix as the main cause, and, smaller, with one that excludes high-variance epochs.
+\item On related workload data, which are supporting evidence rather than an independent replication, EA widened the gap by a different route, a pooled rise on block-design data. On both kinds of data a pooled-only evaluation of this pipeline would have misjudged the method (Fig.~\ref{fig:effects}).
+\item On workload data recorded a week apart, training on the same person's other session improves accuracy over training on other people alone, and two non-EEG baselines, time on task and per-subject class priors, show what the scores can be explained by without EEG.
+\end{itemize}
+Neither the ladder nor a difference-in-differences estimand is new (Section~\ref{sec:related}). What is new is a preregistered test of how a standard alignment method changes the two protocols, on vigilance and workload data. No mechanism is claimed.
