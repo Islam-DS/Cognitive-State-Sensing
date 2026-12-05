@@ -1,0 +1,75 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Sustained attention and mental workload are central to a wide range of applied settings ---
+driving, studying, operating machinery --- where a lapse in vigilance or a period of overload
+has direct behavioural consequences. EEG provides a non-invasive measure of ongoing neural
+activity that can be used to estimate such latent cognitive states, and a substantial body of
+work has trained machine learning models to classify vigilance or workload from EEG. Recent
+studies on widely used EEG benchmark datasets have reported high performance under particular
+evaluation protocols, including 83.46\% accuracy on SEED-VIG, a vigilance dataset
+labelled with the percentage of eyelid closure (PERCLOS), and 95.93\% and 95.35\% accuracy
+for two- and three-class STEW formulations, respectively, a workload dataset built
+around a self-reported 1--9 rating \citep{siddhad2026modified}. Such performance levels are
+relevant to efforts toward compact, wearable, ear-adjacent EEG sensing, where a small number
+of electrodes near the ear canal could in principle support similar low-channel
+state-estimation tasks outside the laboratory. The original STEW study reported a
+substantially lower figure ($\sim$69\%) for three workload levels
+\citep{lim2018stew}; this paper does not assume the gap between that figure and later, higher
+ones is attributable to any single cause, since the results below show that evaluation
+protocol is only one of several factors that separately move such numbers.
+
+A reported accuracy is informative about deployment only to the extent that it reflects
+performance on people the model did not see during training. Much of the published
+literature on SEED-VIG and STEW evaluates models on data partitions where epochs from the
+same subject appear on both sides of the train/test split --- a subject-available, or
+``pooled,'' evaluation protocol, typically implemented as a random or stratified split over
+all epochs regardless of who produced them. Under this protocol, a classifier can in principle
+achieve high accuracy by learning to recognise stable characteristics of the specific
+individuals present in the dataset, rather than by learning the state-dependent signal the
+task is nominally about. This concern is not hypothetical: recent work has demonstrated
+substantial performance changes when EEG models are evaluated under subject-independent
+rather than segment-level partitioning \citep{brookshire2024leakage}, and, in a comparable
+drowsiness-classification task, \citet{cui2021drowsiness} reported 78.35\% mean accuracy
+under leave-one-subject-out evaluation, compared with 53.40--72.68\% for conventional
+baselines. Whether, and how much, this distinction matters specifically for EEG vigilance and
+workload classification on SEED-VIG and STEW is the question this paper investigates
+directly, rather than assumes by analogy.
+
+An apparently high pooled-evaluation accuracy could reflect several distinct and separable
+factors, not all of which are artefacts of evaluation design. Subject-specific EEG structure
+can be sufficiently strong to support individual identification from the same features used
+for state classification, which could in principle allow a model to key on identity rather
+than state. A pooled random split can additionally place temporally adjacent, near-duplicate
+epochs from the same continuous recording on both sides of a fold --- a distinct leakage
+channel from subject identity, since it operates even when subject-level information is
+otherwise controlled for. Separately from either leakage channel, how a task is framed --- for
+instance, a coarse rest-versus-task distinction compared with a graded, self-reported workload
+rating --- can change how easy the underlying classification problem is on its own terms,
+independent of how the data are subsequently split. A recent, large-scale analysis of
+data-partitioning schemes across cross-subject EEG classification tasks found that
+subject-based, and particularly nested, partitioning strategies provide more reliable
+performance estimates than sample-based alternatives in the tasks they studied
+\citep{delpup2025partitioning}; however, that study did not examine SEED-VIG, STEW, or task
+framing. Disentangling these factors, rather than reporting a single ``honest'' number in
+their place, is necessary to know what an observed evaluation gap actually reflects.
+
+This paper evaluates EEG vigilance and workload classification under matched
+subject-available and subject-disjoint protocols across three datasets --- SEED-VIG, STEW, and
+CL-Drive, the last recorded on genuine consumer-grade, ear-adjacent EEG hardware --- and
+separates these factors rather than reporting only their combined effect. Three contributions
+follow. First, subject-available evaluation yields higher apparent balanced accuracy relative
+to subject-disjoint (leave-one-subject-out) evaluation consistently across all three datasets
+and both STEW task framings. Second, a three-way comparison that separates the two candidate
+sources of the evaluation gap --- subject availability and temporal adjacency between train and
+test, via leave-one-subject-out, block-wise pooled, and randomly pooled evaluation --- shows
+that the gap largely survives removal of temporal adjacency, which is more consistent with
+subject-specific specialisation than with near-duplicate-epoch leakage, without identifying a
+specific physiological source for that specialisation. Third, useful subject-disjoint signal
+survives substantial channel reduction toward earable-compatible channel configurations,
+including a two-channel configuration, while the specific benefit of ear-adjacent electrode
+placement is dataset-, model-, and channel-count-dependent, with direct --- though cautious,
+given a limited sample --- support from genuine consumer Muse hardware in CL-Drive.
+Together, these results reframe the question a high reported EEG accuracy should invite: not
+only whether it is high, but how much of it is genuine signal, how much is an artefact of
+evaluation design, and how much follows from how the task itself was framed.

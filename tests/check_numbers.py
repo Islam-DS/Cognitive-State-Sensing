@@ -4,7 +4,8 @@ The prose quotes results only through macros in paper/v2/numbers.tex, and the ta
 generated files. The check fails if:
 1. numbers.tex differs from what experiments/exp21_paper_numbers.py generates from the
    current results files;
-2. any of the five generated tables differs from what experiments/exp19_paper_tables.py generates;
+2. any of the five generated tables differs from what experiments/exp19_paper_tables.py generates,
+   or the Mathematics version's macros or simulation table differ from exp30's output;
 3. any literal decimal number or percentage remains in the prose, other than the design
    constants listed below, each with its source.
 """
@@ -19,6 +20,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 
 import exp19_paper_tables as tables  # noqa: E402
 import exp21_paper_numbers as numbers  # noqa: E402
+import exp30_mathematics_outputs as extra  # noqa: E402
 
 PAPER = ROOT / "paper" / "v2"
 CONSTANTS = {  # literal values allowed in prose: design constants, not results
@@ -37,14 +39,19 @@ CONSTANTS = {  # literal values allowed in prose: design constants, not results
     # package versions named in the methods (requirements.txt)
     "3.14": "Python version", "1.13": "MNE version", "1.8": "scikit-learn version", "2.3": "NumPy and pandas versions",
     "1.16": "SciPy version", "0.14": "statsmodels version", "0.12": "pyRiemann version",
+    "5.5": "software version named in the use-of-tools statement (Mathematics version)",
+    "1.96": "standard normal 97.5% quantile (Mathematics version, Corollary 1)",
 }
 PERCENT_CONSTANTS = {"95": "CI level", "70": "Jeong audit README", "5": "alert-RT percentile",
-                     "50": "Welch segment overlap (SciPy default)"}
+                     "50": "Welch segment overlap (SciPy default)",
+                     "90": "interval of two one-sided equivalence tests at the 5% level"}
 
 
 def literal_failures():
     failures = []
-    for tex in sorted((PAPER / "sections").glob("*.tex")):
+    # the Mathematics and journal-neutral (q1) versions have their own prose but quotes the same macros
+    sections = list((PAPER / "sections").glob("*.tex")) + list((ROOT / "paper" / "mathematics" / "sections").glob("*.tex")) + list((ROOT / "paper" / "q1" / "sections").glob("*.tex")) + list((ROOT / "paper" / "springer" / "sections").glob("*.tex"))
+    for tex in sorted(sections):
         text = re.sub(r"(?<!\\)%.*", " ", tex.read_text(encoding="utf-8"))
         text = re.sub(r"\\(?:ref|label|cite[tp]?|texttt)\{[^}]*\}", " ", text)
         text = re.sub(r"DOI\s+\S+", " ", text)  # identifiers, not results
@@ -71,6 +78,11 @@ def generated_failures():
                         ("section10.tex", tables.section10_tex())):
         if (PAPER / "tables" / fname).read_text(encoding="utf-8") != text:
             failures.append(f"tables/{fname} differs from what the results files generate")
+    math = ROOT / "paper" / "mathematics"
+    if (math / "numbers_extra.tex").read_text(encoding="utf-8") != extra.tex():
+        failures.append("mathematics/numbers_extra.tex differs from what the results files generate")
+    if (math / "tables" / "simulation.tex").read_text(encoding="utf-8") != extra.simulation_table():
+        failures.append("mathematics/tables/simulation.tex differs from what the results files generate")
     return failures
 
 

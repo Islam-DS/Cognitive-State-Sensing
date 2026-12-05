@@ -1,0 +1,669 @@
+{
+  "label": "descriptive planning figures, exact under normality; DEVIATIONS.md 21",
+  "power": 0.8,
+  "alpha": 0.05,
+  "rhos": [
+    1.0,
+    2.8970295292649904,
+    5.252067658207801
+  ],
+  "effects": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.3,
+    1.35,
+    1.4,
+    1.45,
+    1.5
+  ],
+  "curves": {
+    "paired": [
+      90,
+      67,
+      52,
+      41,
+      34,
+      28,
+      24,
+      21,
+      19,
+      16,
+      15,
+      13,
+      12,
+      11,
+      10,
+      10,
+      9,
+      9,
+      8,
+      8,
+      7,
+      7,
+      7,
+      6,
+      6
+    ],
+    "1.00": [
+      88,
+      65,
+      50,
+      39,
+      32,
+      27,
+      22,
+      19,
+      17,
+      15,
+      13,
+      11,
+      10,
+      9,
+      8,
+      8,
+      7,
+      7,
+      6,
+      6,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "2.90": [
+      160,
+      118,
+      91,
+      72,
+      58,
+      48,
+      41,
+      35,
+      30,
+      26,
+      23,
+      21,
+      18,
+      17,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      9,
+      8,
+      8,
+      7
+    ],
+    "5.25": [
+      244,
+      180,
+      138,
+      109,
+      88,
+      73,
+      62,
+      53,
+      46,
+      40,
+      35,
+      31,
+      28,
+      25,
+      23,
+      21,
+      19,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      11
+    ]
+  },
+  "plug_in": [
+    {
+      "dataset": "cao",
+      "method": "ea",
+      "rho": 5.252067658207801,
+      "sd_theta": 0.05436902839729347,
+      "needed": {
+        "0.03": {
+          "paired": 28,
+          "random_intercept": 73
+        },
+        "0.05": {
+          "paired": 12,
+          "random_intercept": 27
+        },
+        "0.09": {
+          "paired": 6,
+          "random_intercept": 9
+        }
+      }
+    },
+    {
+      "dataset": "cao",
+      "method": "ea_rest",
+      "rho": 2.501850641637738,
+      "sd_theta": 0.08834848207233885,
+      "needed": {
+        "0.03": {
+          "paired": 71,
+          "random_intercept": 114
+        },
+        "0.05": {
+          "paired": 27,
+          "random_intercept": 42
+        },
+        "0.09": {
+          "paired": 10,
+          "random_intercept": 13
+        }
+      }
+    },
+    {
+      "dataset": "cao",
+      "method": "ra",
+      "rho": 3.453028304111707,
+      "sd_theta": 0.06237828187358409,
+      "needed": {
+        "0.03": {
+          "paired": 36,
+          "random_intercept": 71
+        },
+        "0.05": {
+          "paired": 15,
+          "random_intercept": 26
+        },
+        "0.09": {
+          "paired": 6,
+          "random_intercept": 9
+        }
+      }
+    },
+    {
+      "dataset": "cao",
+      "method": "z",
+      "rho": 6.778657959343803,
+      "sd_theta": 0.039112410222091706,
+      "needed": {
+        "0.03": {
+          "paired": 16,
+          "random_intercept": 46
+        },
+        "0.05": {
+          "paired": 7,
+          "random_intercept": 17
+        },
+        "0.09": {
+          "paired": 4,
+          "random_intercept": 6
+        }
+      }
+    },
+    {
+      "dataset": "seed_vig",
+      "method": "ea",
+      "rho": 3.124735762621769,
+      "sd_theta": 0.0778846656143528,
+      "needed": {
+        "0.03": {
+          "paired": 55,
+          "random_intercept": 103
+        },
+        "0.05": {
+          "paired": 22,
+          "random_intercept": 38
+        },
+        "0.09": {
+          "paired": 9,
+          "random_intercept": 12
+        }
+      }
+    },
+    {
+      "dataset": "seed_vig",
+      "method": "ea_rest",
+      "rho": 3.9216538945496406,
+      "sd_theta": 0.07880233923384751,
+      "needed": {
+        "0.03": {
+          "paired": 57,
+          "random_intercept": 123
+        },
+        "0.05": {
+          "paired": 22,
+          "random_intercept": 45
+        },
+        "0.09": {
+          "paired": 9,
+          "random_intercept": 14
+        }
+      }
+    },
+    {
+      "dataset": "seed_vig",
+      "method": "ra",
+      "rho": 2.7328487961824526,
+      "sd_theta": 0.08141587080339069,
+      "needed": {
+        "0.03": {
+          "paired": 60,
+          "random_intercept": 103
+        },
+        "0.05": {
+          "paired": 23,
+          "random_intercept": 38
+        },
+        "0.09": {
+          "paired": 9,
+          "random_intercept": 12
+        }
+      }
+    },
+    {
+      "dataset": "seed_vig",
+      "method": "z",
+      "rho": 2.5366231212634807,
+      "sd_theta": 0.08615558522774411,
+      "needed": {
+        "0.03": {
+          "paired": 67,
+          "random_intercept": 109
+        },
+        "0.05": {
+          "paired": 26,
+          "random_intercept": 40
+        },
+        "0.09": {
+          "paired": 10,
+          "random_intercept": 13
+        }
+      }
+    },
+    {
+      "dataset": "pbci",
+      "method": "ea",
+      "rho": 1.785067101116369,
+      "sd_theta": 0.08811764902430837,
+      "needed": {
+        "0.03": {
+          "paired": 70,
+          "random_intercept": 92
+        },
+        "0.05": {
+          "paired": 27,
+          "random_intercept": 34
+        },
+        "0.09": {
+          "paired": 10,
+          "random_intercept": 11
+        }
+      }
+    },
+    {
+      "dataset": "pbci",
+      "method": "ea_rest",
+      "rho": 1.1970330410119288,
+      "sd_theta": 0.09782438066871828,
+      "needed": {
+        "0.03": {
+          "paired": 86,
+          "random_intercept": 92
+        },
+        "0.05": {
+          "paired": 33,
+          "random_intercept": 33
+        },
+        "0.09": {
+          "paired": 12,
+          "random_intercept": 11
+        }
+      }
+    },
+    {
+      "dataset": "pbci",
+      "method": "ra",
+      "rho": 2.823574921339751,
+      "sd_theta": 0.07825555372045777,
+      "needed": {
+        "0.03": {
+          "paired": 56,
+          "random_intercept": 97
+        },
+        "0.05": {
+          "paired": 22,
+          "random_intercept": 35
+        },
+        "0.09": {
+          "paired": 9,
+          "random_intercept": 11
+        }
+      }
+    },
+    {
+      "dataset": "pbci",
+      "method": "z",
+      "rho": 4.785526770697885,
+      "sd_theta": 0.05065265702912986,
+      "needed": {
+        "0.03": {
+          "paired": 25,
+          "random_intercept": 59
+        },
+        "0.05": {
+          "paired": 11,
+          "random_intercept": 22
+        },
+        "0.09": {
+          "paired": 5,
+          "random_intercept": 7
+        }
+      }
+    },
+    {
+      "dataset": "cogbci",
+      "method": "ea",
+      "rho": 3.3559938488975947,
+      "sd_theta": 0.08549551942143246,
+      "needed": {
+        "0.03": {
+          "paired": 66,
+          "random_intercept": 130
+        },
+        "0.05": {
+          "paired": 25,
+          "random_intercept": 47
+        },
+        "0.09": {
+          "paired": 10,
+          "random_intercept": 15
+        }
+      }
+    },
+    {
+      "dataset": "cogbci",
+      "method": "ea_rest",
+      "rho": 3.969336000910763,
+      "sd_theta": 0.08501603289870743,
+      "needed": {
+        "0.03": {
+          "paired": 65,
+          "random_intercept": 144
+        },
+        "0.05": {
+          "paired": 25,
+          "random_intercept": 53
+        },
+        "0.09": {
+          "paired": 10,
+          "random_intercept": 17
+        }
+      }
+    },
+    {
+      "dataset": "cogbci",
+      "method": "ra",
+      "rho": 2.7517899175900795,
+      "sd_theta": 0.1011734374225669,
+      "needed": {
+        "0.03": {
+          "paired": 92,
+          "random_intercept": 159
+        },
+        "0.05": {
+          "paired": 35,
+          "random_intercept": 58
+        },
+        "0.09": {
+          "paired": 12,
+          "random_intercept": 18
+        }
+      }
+    },
+    {
+      "dataset": "cogbci",
+      "method": "z",
+      "rho": 2.1141393559665778,
+      "sd_theta": 0.07368896821287294,
+      "needed": {
+        "0.03": {
+          "paired": 50,
+          "random_intercept": 72
+        },
+        "0.05": {
+          "paired": 20,
+          "random_intercept": 26
+        },
+        "0.09": {
+          "paired": 8,
+          "random_intercept": 9
+        }
+      }
+    },
+    {
+      "dataset": "stew_lohi",
+      "method": "ea",
+      "rho": 1.3976669384819933,
+      "sd_theta": 0.16925384214042383,
+      "needed": {
+        "0.03": {
+          "paired": 252,
+          "random_intercept": 296
+        },
+        "0.05": {
+          "paired": 92,
+          "random_intercept": 107
+        },
+        "0.09": {
+          "paired": 30,
+          "random_intercept": 33
+        }
+      }
+    },
+    {
+      "dataset": "stew_lohi",
+      "method": "ra",
+      "rho": 1.9199862661111822,
+      "sd_theta": 0.1346744262402741,
+      "needed": {
+        "0.03": {
+          "paired": 161,
+          "random_intercept": 224
+        },
+        "0.05": {
+          "paired": 59,
+          "random_intercept": 81
+        },
+        "0.09": {
+          "paired": 20,
+          "random_intercept": 26
+        }
+      }
+    },
+    {
+      "dataset": "stew_lohi",
+      "method": "z",
+      "rho": 3.4720199774294795,
+      "sd_theta": 0.10266145701085182,
+      "needed": {
+        "0.03": {
+          "paired": 94,
+          "random_intercept": 191
+        },
+        "0.05": {
+          "paired": 36,
+          "random_intercept": 69
+        },
+        "0.09": {
+          "paired": 13,
+          "random_intercept": 22
+        }
+      }
+    },
+    {
+      "dataset": "stew_rating",
+      "method": "ea",
+      "rho": 1.33465777108416,
+      "sd_theta": 0.2603351798268666,
+      "needed": {
+        "0.03": {
+          "paired": 593,
+          "random_intercept": 683
+        },
+        "0.05": {
+          "paired": 215,
+          "random_intercept": 246
+        },
+        "0.09": {
+          "paired": 68,
+          "random_intercept": 76
+        }
+      }
+    },
+    {
+      "dataset": "stew_rating",
+      "method": "ra",
+      "rho": 2.54807567013877,
+      "sd_theta": 0.17822992440972185,
+      "needed": {
+        "0.03": {
+          "paired": 279,
+          "random_intercept": 467
+        },
+        "0.05": {
+          "paired": 102,
+          "random_intercept": 169
+        },
+        "0.09": {
+          "paired": 33,
+          "random_intercept": 53
+        }
+      }
+    },
+    {
+      "dataset": "stew_rating",
+      "method": "z",
+      "rho": 3.1859952192213474,
+      "sd_theta": 0.15347480315401568,
+      "needed": {
+        "0.03": {
+          "paired": 208,
+          "random_intercept": 402
+        },
+        "0.05": {
+          "paired": 76,
+          "random_intercept": 145
+        },
+        "0.09": {
+          "paired": 25,
+          "random_intercept": 45
+        }
+      }
+    },
+    {
+      "dataset": "cl_drive",
+      "method": "ea",
+      "rho": 4.309654998567418,
+      "sd_theta": 0.09441280990377388,
+      "needed": {
+        "0.03": {
+          "paired": 80,
+          "random_intercept": 189
+        },
+        "0.05": {
+          "paired": 30,
+          "random_intercept": 69
+        },
+        "0.09": {
+          "paired": 11,
+          "random_intercept": 22
+        }
+      }
+    },
+    {
+      "dataset": "cl_drive",
+      "method": "ra",
+      "rho": 2.8970295292649904,
+      "sd_theta": 0.12192537025532695,
+      "needed": {
+        "0.03": {
+          "paired": 132,
+          "random_intercept": 238
+        },
+        "0.05": {
+          "paired": 49,
+          "random_intercept": 86
+        },
+        "0.09": {
+          "paired": 17,
+          "random_intercept": 27
+        }
+      }
+    },
+    {
+      "dataset": "cl_drive",
+      "method": "z",
+      "rho": 3.340473236612166,
+      "sd_theta": 0.09962603640727608,
+      "needed": {
+        "0.03": {
+          "paired": 89,
+          "random_intercept": 175
+        },
+        "0.05": {
+          "paired": 34,
+          "random_intercept": 64
+        },
+        "0.09": {
+          "paired": 12,
+          "random_intercept": 20
+        }
+      }
+    }
+  ],
+  "ratio_random_intercept_to_paired": {
+    "0.03": {
+      "median": 1.803030303030303,
+      "min": 1.069767441860465,
+      "max": 2.875,
+      "pairs": 25
+    },
+    "0.05": {
+      "median": 1.7272727272727273,
+      "min": 1.0,
+      "max": 2.4285714285714284,
+      "pairs": 25
+    },
+    "0.09": {
+      "median": 1.5,
+      "min": 0.9166666666666666,
+      "max": 2.0,
+      "pairs": 25
+    }
+  }
+}

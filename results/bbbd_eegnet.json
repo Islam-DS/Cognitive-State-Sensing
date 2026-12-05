@@ -1,0 +1,23 @@
+{
+  "label": "BBBD EEGNet, attentive versus distracted, two-ear T7-T8",
+  "channels": [
+    "T7-T8"
+  ],
+  "loso": {
+    "mean_ba": 0.5283625730994153,
+    "ci95": [
+      0.49589912280701753,
+      0.5605263157894738
+    ],
+    "n": 57,
+    "median_stopping_epoch": 45.0
+  },
+  "pooled": {
+    "mean_ba": 0.5152046783625731,
+    "ci95": [
+      0.49546783625730995,
+      0.535233918128655
+    ],
+    "n": 57
+  }
+}

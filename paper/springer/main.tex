@@ -1,0 +1,81 @@
+\documentclass[sn-mathphys-ay]{sn-jnl}% author-year references, as cited with \citet and \citep
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+\usepackage[title]{appendix}
+
+% Number macros, tables and figures are shared with paper/q1, paper/mathematics and paper/v2,
+% so every number is generated from the result files and tests/ check this version too.
+\makeatletter
+\def\input@path{{./}{../mathematics/}{../v2/}}
+\makeatother
+\graphicspath{{../mathematics/figures/}{../v2/figures/}}
+\input{numbers}
+\input{numbers_extra}
+
+\theoremstyle{thmstyleone}
+\newtheorem{Lemma}{Lemma}
+\newtheorem{Proposition}{Proposition}
+\newtheorem{Corollary}{Corollary}
+\theoremstyle{thmstylethree}
+\newtheorem{Definition}{Definition}
+\newtheorem{Remark}{Remark}
+
+% sn-jnl wraps every table in threeparttable, which breaks the generated tabularx tables; its
+% saved copy of the standard environment is used instead. Pinned [H] placement becomes [htbp].
+\renewenvironment{table}[1][]{\begin{tableorg}[htbp]}{\end{tableorg}}
+\let\stdfigure\figure \let\endstdfigure\endfigure
+\renewenvironment{figure}[1][]{\stdfigure[htbp]}{\endstdfigure}
+
+\raggedbottom
+
+\begin{document}
+
+\title[When Pooled Evaluation Hides a Loss]{When Pooled Evaluation Hides a Loss: Method-by-Protocol Interactions in Machine-Learning Evaluation, with a Preregistered Study of Euclidean Alignment in EEG Decoding}
+
+\author*{\fnm{Md. Mahbubul} \sur{Islam}}\email{islam\_md\_mahbubul@live.kaznu.kz}
+
+\affil*{\orgname{Al-Farabi Kazakh National University}, \orgaddress{\city{Almaty}, \country{Kazakhstan}}}
+
+\abstract{\input{sections/abstract}}
+
+\keywords{cross-validation, data leakage, subject-independent evaluation, interaction contrast, linear mixed model, preregistration, Euclidean alignment, EEG}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/theory}
+\input{sections/simulation}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\backmatter
+
+\bmhead{Supplementary information}
+A completed REFORMS reporting checklist \citep{kapoor2024reforms} accompanies this article.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding.} This research received no external funding.
+\item \textbf{Competing interests.} The author declares no competing interests.
+\item \textbf{Ethics approval and consent to participate.} Not applicable: the study analyses publicly released, de-identified EEG recordings, and no new data were collected. Each dataset was collected under the ethical approval reported in its source publication; for COG-BCI and the 2021 competition data, this is approval by the local ethics committee of the University of Toulouse (CER number 2021-342).
+\item \textbf{Data availability.} The sustained-attention driving recordings of \citet{cao2019} are figshare article 6427334; the 2021 passive-BCI competition data \citep{hinss2021zenodo} are on Zenodo (DOI 10.5281/zenodo.5055046); the COG-BCI database \citep{hinss2023} is Zenodo record 6923638, version~3; SEED-VIG \citep{zheng2017} is available by application to the BCMI laboratory, Shanghai Jiao Tong University; STEW \citep{lim2018stew} is on IEEE DataPort; and CL-Drive \citep{angkan2024cldrive} is available from its authors.
+\item \textbf{Code availability.} The analysis code, the preregistration with its addenda and deviation log, every result file with a SHA-256 manifest, a script that regenerates all results, tables, figures and quoted numbers, and a single-file Python module (\texttt{src/interaction.py}, NumPy and SciPy only) that computes $\theta$, its components, $\hat\rho$, the exact coverage and the power of both tests from any table of per-subject scores are available at \url{https://github.com/Islam-DS/Cognitive-State-Sensing}.
+\item \textbf{Use of generative AI.} Described in Section~\ref{sec:genai}.
+\item \textbf{Author contribution.} M.M.I. is the sole author.
+\end{itemize}
+
+\begin{appendices}
+\input{sections/appendix}
+\end{appendices}
+
+\bibliography{../v2/refs,../mathematics/refs_extra}
+
+\end{document}

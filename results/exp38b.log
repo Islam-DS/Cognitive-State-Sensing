@@ -1,0 +1,6 @@
+full64 attention {'pooled': (0.89, [0.82, 0.947]), 'loso': (0.583, [0.53, 0.64])}
+full64 isc {'attentive_minus_distracted': 0.0288, 'ci95': [0.023488208030328837, 0.03417208979652603], 'wilcoxon_p': 0.0, 'n': 30, 'memory_rho_within_video': 0.2204, 'p': 0.0079, 'n_rows': 144, 'memory_rho_subject_means': 0.373, 'p_subject': 0.0463}
+ear6 attention {'pooled': (0.768, [0.698, 0.837]), 'loso': (0.651, [0.59, 0.714])}
+ear6 isc {'attentive_minus_distracted': 0.0539, 'ci95': [0.04521730047366521, 0.06243165514098326], 'wilcoxon_p': 0.0, 'n': 30, 'memory_rho_within_video': 0.2516, 'p': 0.0024, 'n_rows': 144, 'memory_rho_subject_means': 0.3498, 'p_subject': 0.0628}
+ear2 attention {'pooled': (0.641, [0.579, 0.707]), 'loso': (0.573, [0.523, 0.63])}
+ear2 isc {'attentive_minus_distracted': 0.0564, 'ci95': [0.04784154612715353, 0.06502002061740506], 'wilcoxon_p': 0.0, 'n': 30, 'memory_rho_within_video': 0.2694, 'p': 0.0011, 'n_rows': 144, 'memory_rho_subject_means': 0.3558, 'p_subject': 0.0582}

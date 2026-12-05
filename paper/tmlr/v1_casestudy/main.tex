@@ -1,0 +1,53 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+% Camera-ready: \usepackage[accepted]{tmlr}, and set \month, \year and \openreview below.
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+
+% The text, tables, figures and number macros are shared with paper/v2, so the checks in
+% tests/ cover this version too.
+\makeatletter
+\def\input@path{{../v2/}}
+\makeatother
+\graphicspath{{../v2/figures/}}
+\input{numbers}
+
+\title{When Pooled Evaluation Hides a Loss: A Preregistered Case\\
+Study of Euclidean Alignment in EEG Vigilance and\\
+Workload Decoding}
+
+% Hidden while tmlr is loaded without [accepted] or [preprint].
+\author{\name Md.\ Mahbubul Islam \email islam\_md\_mahbubul@live.kaznu.kz \\
+      \addr Al-Farabi Kazakh National University}
+
+\def\month{MM}
+\def\year{YYYY}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+\input{sections/statements_anonymous}
+
+\bibliography{../v2/refs}
+\bibliographystyle{tmlr}
+
+\end{document}

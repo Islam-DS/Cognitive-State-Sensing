@@ -1,0 +1,81 @@
+\section[\appendixname~\thesection]{Proofs}
+\label{app:proof}
+
+Order subject $i$'s observations as in Equation~\eqref{eq:contrasts}. Model~\eqref{eq:mixed} has the fixed-effects design $X = \mathbf{1}_n \otimes D$, where $D \in \mathbb{R}^{4 \times 4}$, with columns for the intercept, protocol, method and interaction, is invertible, so the model places no restriction on the four cell means. The covariance of the observations is $V = I_n \otimes \Sigma_0$ with $\Sigma_0 = \sigma^2 I_4 + \sigma_u^2 J_4$, where $J_4$ is the matrix of ones.
+
+\emph{Part (i).} The generalised least-squares estimator is $\hat\beta = (X^\top V^{-1} X)^{-1} X^\top V^{-1} y = (n D^\top \Sigma_0^{-1} D)^{-1} D^\top \Sigma_0^{-1} \sum_i y_i = D^{-1} \bar y$ with $\bar y = n^{-1} \sum_i y_i$, because $D$ is square and invertible. The estimate does not depend on $\sigma^2$ or $\sigma_u^2$ and reproduces the cell means. With treatment coding, $\gamma = \mu_{\text{pooled},m} - \mu_{\text{pooled},m_0} - \mu_{\mathrm{LOSO},m} + \mu_{\mathrm{LOSO},m_0}$, so $\hat\gamma = c^\top \bar y$ with $c = (-1, 1, 1, -1)$, and since $c^\top y_i = -\theta_i$, $\hat\gamma = -\bar\theta$.
+
+\emph{Part (ii).} Because $c^\top \mathbf{1}_4 = 0$, the subject effect cancels and $\operatorname{Var}(\hat\gamma) = c^\top \Sigma_0 c / n = 4\sigma^2 / n$. In this balanced design the REML estimates coincide with the analysis-of-variance estimates whenever the latter are positive, so $\hat\sigma^2$ is the residual mean square of the subjects-by-cells layout, with $3(n - 1)$ degrees of freedom. Its sum of squares splits into three orthogonal parts, one for each within-subject contrast $d \in \{(1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1)\}$, each equal to $\sum_i (d^\top y_i - d^\top \bar y)^2 / (d^\top d) = (n - 1)\, s_d^2 / 4$. Hence $\hat\sigma^2 = (s_a^2 + s_b^2 + s_\theta^2)/12$ and the estimated variance of $\hat\gamma$ is $4\hat\sigma^2/n = (s_a^2 + s_b^2 + s_\theta^2)/(3n)$. \qed
+
+\emph{Random slopes.} If independent random slopes for protocol and method are added, their variance components absorb the first two parts of the residual sum of squares, so that, again when the estimates are positive, $\hat\sigma^2 = s_\theta^2/4$ and the estimated variance of $\hat\gamma$ is $s_\theta^2/n$, the paired value. On the primary dataset the fitted random-intercept model reproduces both parts of the proposition for all four methods to within $10^{-6}$; the check is a test in the public repository.
+
+\emph{Proof of Theorem~\ref{thm:exact}.} Write $w_i = C y_i = (a_i, b_i, \theta_i)^\top$, which are independent $N_3(C\mu, \Omega)$. For normal samples the sample mean $\bar w$ is independent of the sample covariance $S$, and $(n - 1) S \sim W_3(n - 1, \Omega)$. Hence $\bar\theta - \theta = \sigma_\theta Z/\sqrt{n}$ with $Z \sim N(0, 1)$, independent of $Q = s_a^2 + s_b^2 + s_\theta^2 = \operatorname{tr} S$. Let $\Omega = U \Lambda U^\top$ with $\Lambda = \operatorname{diag}(\omega_1, \omega_2, \omega_3)$. Then $(n - 1) S = \Omega^{1/2} W_0\, \Omega^{1/2}$ with $W_0 \sim W_3(n - 1, I_3)$, and $(n - 1)\operatorname{tr} S = \operatorname{tr}(\Lambda\, U^\top W_0 U) = \sum_k \omega_k X_k$, where $X_k$ is the $k$th diagonal element of $U^\top W_0 U \sim W_3(n - 1, I_3)$; these are independent $\chi^2_{n-1}$ variables, because each is the sum of squares of a different coordinate of $n - 1$ independent standard normal vectors. The event $\theta \in I_c$ is $\sigma_\theta^2 Z^2/n \leq c^2 Q/(3n)$, which is the event in Equation~\eqref{eq:exact}. Under sphericity, $\sum_k \omega_k X_k = \omega\,\chi^2_{3(n-1)}$ and $\sigma_\theta^2 = \omega$, so $Z/\{\chi^2_{3(n-1)}/(3(n-1))\}^{1/2}$ has the $t_{3(n-1)}$ distribution and $I_c$ with $c = t_{3(n-1),1-\alpha/2}$ has coverage $1 - \alpha$. \qed
+
+The formula is evaluated with the inversion integral of \citet{imhof1961} and agrees with Monte Carlo draws from multivariate normal models in both the conservative and the anti-conservative case; this check is also a test in the public repository.
+
+\section[\appendixname~\thesection]{Datasets and Preregistered Tests}
+\label{app:data}
+
+\begin{table}[H]
+\caption{Datasets. The alignment unit is the set of epochs that shares one reference; on the workload datasets each unit holds all difficulty levels. Expl.-conf., exploratory-confirmatory.\label{tab:data}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\fulllength}{@{}l*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+ & \textbf{Cao (primary)} & \textbf{SEED-VIG} & \textbf{pBCI 2021} & \textbf{COG-BCI} & \textbf{STEW} & \textbf{CL-Drive} \\
+\midrule
+Status & confirmatory & expl.-conf. & confirmatory (S4, S5) & replication & expl.-conf. & expl.-conf. \\
+Participants & 17 of 27 & 21 & 15 & 29 & 45 & 18 \\
+Channels, rate & 30, 500 Hz & 17, 200 Hz & 61, 250 Hz & 58, 500 Hz & 14, 128 Hz & 4, 256 Hz \\
+Signal & raw & raw & ICA-cleaned & raw & raw & raw \\
+Epoch & 3 s before each deviation & 8 s & 2 s & 2 s & 4 s & 10 s \\
+Label & reaction-time rule & PERCLOS & MATB level & MATB level & lo/hi; rating & load rating \\
+Alignment unit & recording & recording & subject-session & subject-session & participant & participant \\
+EA-rest reference & first 300 s & first 300 s & resting state & eyes-open rest & none & none \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+On SEED-VIG an epoch is drowsy when PERCLOS $\geq 0.5$. STEW has one recording at rest and one during a multitasking test per participant, framed as rest against task (lo/hi) or by self-rating grouped as 1--3, 4--6 and 7--9. CL-Drive has 10-s windows at nine driving complexity levels labelled by the same grouping of the following load rating. pBCI~2021 is used as released, already band-passed, average-referenced and cleaned with independent component analysis; COG-BCI is used from raw signal with the 58 channels common to all recordings. The preregistration specified only subject-disjoint effects for STEW, on a premise of an exact pooled ceiling that did not hold, so its $\theta$ values are descriptive. Table~\ref{tab:secondary} gives the seven preregistered secondary tests, Table~\ref{tab:replication} the COG-BCI replication and Table~\ref{tab:section10} the datasets analysed before the preregistration. On the \nCaoMultiN{} primary subjects with two recording days, held-out day minus LOSO was $\nCaoDayMinusLoso$ [$\nCaoDayMinusLosoLo$, $\nCaoDayMinusLosoHi$], with no evidence of a cross-day subject component; on pBCI~2021, training on the same subject's other session improved accuracy over training on other people alone by $\nPbciSession$ [$\nPbciSessionLo$, $\nPbciSessionHi$].
+
+\input{tables/secondary_family}
+
+\input{tables/replication}
+
+\input{tables/section10}
+
+\section[\appendixname~\thesection]{Robustness of the Primary Result}
+\label{app:robust}
+
+The checks in Table~\ref{tab:robust} are post hoc, were requested by internal and pre-submission review, and carry no multiplicity control. Features are dropped after alignment, so these rows are not artefact-free tests. Without artefact rejection, the 5\% of epochs with the most variance supplied a median of \nCaoTopShareMedian\% of each recording's reference trace; those epochs were selected by variance, not identified as artefacts. Figure~\ref{fig:slopes} shows every subject.
+
+\begin{table}[H]
+\caption{Post hoc robustness of $\theta$ for EA on the primary dataset, with 95\% subject-bootstrap intervals. Each row is read against the primary estimate, except the class-balanced row, a diagnostic that uses the labels, which is read against its size-matched control. The last column is EEG minus time on task under LOSO.\label{tab:robust}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+\textbf{Change} & \textbf{$\theta$ for EA} & \textbf{EEG $-$ time on task} \\
+\midrule
+None (primary, refitted) & $\nCaoThetaEAAll$ & \\
+Without delta and gamma features & $\nCaoThetaEANoDG$ [$\nCaoThetaEANoDGLo$, $\nCaoThetaEANoDGHi$] & \\
+Without frontopolar and temporal channels & $\nCaoThetaEANoFT$ [$\nCaoThetaEANoFTLo$, $\nCaoThetaEANoFTHi$] & \\
+Without epochs overlapping a steering movement & $\nCaoThetaEANoMove$ [$\nCaoThetaEANoMoveLo$, $\nCaoThetaEANoMoveHi$] & $\nCaoEEGminusTotNoMove$ [$\nCaoEEGminusTotNoMoveLo$, $\nCaoEEGminusTotNoMoveHi$] \\
+Causal (minimum-phase) band-pass & $\nCaoThetaEACausal$ [$\nCaoThetaEACausalLo$, $\nCaoThetaEACausalHi$] & $\nCaoEEGminusTotCausal$ [$\nCaoEEGminusTotCausalLo$, $\nCaoEEGminusTotCausalHi$] \\
+Reference without high-variance epochs & $\nCaoThetaEARobust$ [$\nCaoThetaEARobustLo$, $\nCaoThetaEARobustHi$] & \\
+Class-balanced reference (diagnostic) & $\nCaoThetaEABal$ [$\nCaoThetaEABalLo$, $\nCaoThetaEABalHi$] & \\
+Size-matched random reference (its control) & $\nCaoThetaEASize$ [$\nCaoThetaEASizeLo$, $\nCaoThetaEASizeHi$] & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{fig1_cao_paired_slopes.pdf}
+\end{adjustwidth}
+\caption{Per-subject balanced accuracy on the primary dataset under pooled (left of each panel) and LOSO (right) evaluation, one panel per method. Each grey line joins one subject's two scores, so its slope is that subject's gap; diamonds are means with 95\% subject-bootstrap intervals, and the horizontal line marks chance. Under EA the lines are steeper than without alignment because their right-hand ends fall.}
+\label{fig:slopes}
+\end{figure}

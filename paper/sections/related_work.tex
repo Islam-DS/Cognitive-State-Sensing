@@ -1,0 +1,69 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{EEG vigilance and mental workload estimation}
+
+EEG-based vigilance and mental workload estimation is typically framed as classifying
+spectral or temporal features against a behavioural or self-reported label ---
+PERCLOS-derived vigilance state on SEED-VIG, and a self-reported 1--9 workload rating
+collected during a multitasking task on STEW \citep{lim2018stew}. Recent studies have
+reported high accuracy on both datasets under particular evaluation protocols
+\citep{siddhad2026modified}. Because such figures depend on the specific partition, feature
+set, and label definition used to produce them, cross-study comparison requires knowing
+which of these choices differed --- the question this paper addresses directly rather than
+assumes.
+
+\subsection{Subject-independent evaluation and EEG subject specificity}
+
+A central methodological concern in EEG classification is whether reported accuracy
+reflects generalization to new individuals or only to new segments from already-seen
+individuals. Subject-available (pooled) evaluation, where segments from one subject can
+appear on both sides of a split, is common in the EEG deep-learning literature;
+subject-disjoint (leave-one-subject-out) evaluation is comparatively uncommon: in a survey
+of 63 published translational EEG studies, \citet{brookshire2024leakage} found that only
+27.0\% unambiguously used a subject-disjoint split. Reproducing two published EEG
+classifiers under both protocols, the same study found an Alzheimer's-diagnosis model's
+accuracy fell from 99.8\% (95\% CI 99.1--100.0\%) under segment-based holdout to 53.0\%
+(95\% CI 43.1--64.8\%, spanning chance) under subject-based holdout, and a seizure-detection
+model fell from 79.1\% to 65.1\%. This is consistent with EEG carrying subject-specific
+structure detailed enough to support individual identification from features not designed
+to encode it, which pooled evaluation can exploit alongside, or instead of, target-related
+signal.
+
+\subsection{Temporal dependence and task framing}
+
+Two further factors are relevant and separable from subject availability. First, a pooled
+split can place temporally adjacent or overlapping segments from the same recording into
+both training and test sets --- a leakage channel that operates independently of subject
+identity. \citet{delpup2025partitioning} identify cross-validation design as a general
+concern for cross-subject EEG deep learning and find that subject-based, and particularly
+nested, partitioning gives more reliable performance estimates than sample-based
+alternatives across the tasks they examined. Second, independent of either leakage channel,
+how a task is framed changes its intrinsic difficulty. The original STEW study trained a
+support vector regression model to predict continuous workload ratings, using a single
+subject-based split --- 36 subjects for feature selection and training, 9 held out as test
+subjects, with no subject in both --- then discretized the continuous predictions into
+three workload classes for evaluation, reporting 69\% classification accuracy and Cohen's
+$\kappa = 0.46$ \citep{lim2018stew}. The extent to which task framing contributes to
+differences between reported STEW results therefore remains insufficiently characterized.
+
+\subsection{Low-channel and earable EEG}
+
+Reducing EEG sensing to a small number of electrodes positioned near or in the ear is a
+recurring goal in moving laboratory findings toward wearable use. Recent feasibility work
+has demonstrated single-channel in-ear EEG for cross-subject stress classification and
+binary mental-workload classification, with workload accuracies of approximately 70--80\% on
+several tasks \citep{fu2026inear}. SEED-VIG's 17-channel montage includes electrodes
+positioned near the ear (e.g., T7, T8) but was recorded with a laboratory cap, not ear-worn
+hardware; among the datasets used here, only CL-Drive is recorded on genuine consumer,
+ear-adjacent EEG hardware.
+
+Individually, each of these findings is established: EEG encodes vigilance/workload-relevant
+information; EEG also encodes strong subject-specific information; segment-based evaluation
+can overestimate subject-level generalization; temporal adjacency is a separable contributor
+to that overestimate; task framing shapes apparent difficulty; and useful
+signal can survive substantial channel reduction. The literature therefore leaves open a
+combined question: how large the subject-available/subject-disjoint gap is across SEED-VIG,
+STEW, and consumer-hardware CL-Drive; how much of it separates into subject availability
+versus temporal adjacency; how far task framing shifts its magnitude; and whether useful
+subject-independent performance survives reduction toward earable-compatible channel counts.

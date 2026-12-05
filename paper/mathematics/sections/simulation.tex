@@ -1,0 +1,37 @@
+\section{Numerical Study}
+\label{sec:simulation}
+
+\subsection{Design}
+
+The simulation asks three questions at the sample sizes of the application: how close to nominal the subject-bootstrap and paired $t$ intervals are, whether Corollary~\ref{cor:coverage} describes the mixed-model interval at finite $n$, and how often the decision rule of Definition~\ref{def:rule} reads each row. Its design was recorded in the project's deviation log before it was run, and it is post hoc with respect to the preregistration.
+
+Four generators produce the per-subject contrasts. The \emph{plasmode} generator \citep{franklin2014} resamples with replacement the observed four-cell vectors $y_i$ of the primary dataset (Section~\ref{sec:application}) and adds the same multiple of $(1, -1, -1, 1)/4$ to each, which shifts every $\theta_i$ so that the population mean equals a chosen value while keeping the observed joint distribution of $a_i$, $b_i$ and $\theta_i$. Three parametric generators draw $\theta_i$ directly from a normal, a $t_3$ and a centred lognormal distribution, each scaled to the observed standard deviation of $\theta_i$ (\nCaoThetaSD), which add a heavy-tailed and a strongly skewed case. The true contrast was $0$, $\delta$ or the observed $\bar\theta$, and $n$ was 14, 15, 17 or 29, the sample sizes of the datasets analysed. Each condition used \nSimReps{} replications, with $10{,}000$ bootstrap resamples and $10{,}000$ sign flips per replication, exactly as in the analysis; the mixed-model interval was computed for the plasmode generator from the closed form of Proposition~\ref{prop:mixed}.
+
+\subsection{Results}
+
+Under the plasmode generator and a true contrast of zero, the percentile bootstrap interval covered $\theta$ in \nSimCovBootMin\% to \nSimCovBootMax\% of replications across the four sample sizes, slightly below the nominal 95\%, while the paired $t$ interval was within simulation error of nominal (\nSimCovT\% at $n = 17$; Figure~\ref{fig:simulation}). The sign-flip test rejected at a rate of \nSimTypeOne\% at $n = 17$. The normal and $t_3$ generators gave the same picture. The skewed lognormal generator degraded every procedure: bootstrap coverage fell to between \nSimLognCovBootMin\% and \nSimLognCovBootMax\%, and the sign-flip test, whose symmetry assumption fails there, rejected in \nSimLognTypeOneMin\% to \nSimLognTypeOneMax\% of replications.
+
+The mixed-model interval covered $\theta$ in at least \nSimCovMixedMin\% of plasmode replications at every sample size, close to the value \nCovExactPrimary{} that Theorem~\ref{thm:exact} gives at $n = 17$ for the observed contrast covariance and to the limit \nCorCoverEA{} of Corollary~\ref{cor:coverage}, although the plasmode draws are not normal. With the observed variance components, the random-intercept analysis is therefore not a safer choice than the paired one but a less powerful one: on the primary data its interval was about twice as wide (Section~\ref{sec:res-primary}).
+
+Table~\ref{tab:simulation} gives the decision rule's behaviour. With no true change and $n = 17$, it reported a widening (row D) in \nSimFalseD\% and a closing (row A) in \nSimFalseA\% of replications, and it read equivalence (row C) in \nSimRowC\%. Under this generator, a contrast equal to the observed one was read as row D in \nSimPowerD\% of replications at every sample size. Below $n = 15$, where rows B and C are unavailable by design, a null contrast was almost always read as inconclusive. The slight undercoverage of the bootstrap interval is the main qualification for the application: the primary interval may be a little too narrow, so the paired $t$ interval is reported alongside it.
+
+\input{tables/simulation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_simulation.pdf}
+\caption{Coverage and size of the inference for $\theta$ when the true contrast is zero, against the number of subjects, for four generators of the per-subject contrasts (\nSimReps{} replications per point). (\textbf{a}) Percentile subject-bootstrap interval. (\textbf{b}) Paired $t$ interval, with the random-intercept mixed-model interval for the plasmode generator (dashed), which over-covers as Corollary~\ref{cor:coverage} predicts. (\textbf{c}) Rejection rate of the sign-flip test at the 5\% level. Horizontal lines mark the nominal values.}
+\label{fig:simulation}
+\end{figure}
+
+\subsection{Where Evaluation-Protocol Data Lie}
+\label{sec:plugin}
+
+Theorem~\ref{thm:exact} and Corollary~\ref{cor:coverage} reduce the behaviour of the random-intercept interval to the variance ratio $\rho$ of Equation~\eqref{eq:rho}. To see which side of $\rho = 1$ real evaluation-protocol data fall on, $\rho$ was estimated for every dataset and method of the study with all four cells, \nCovPairs{} pairs from \nCovDatasets{} EEG datasets (Section~\ref{sec:application} and Appendix~\ref{app:data}), and the exact coverage was computed at each dataset's sample size with the sample covariance in place of $\Omega$. All \nCovAbove{} pairs lay on the conservative side, with $\hat\rho$ between \nCovRhoMin{} and \nCovRhoMax{} and predicted coverage between \nCovExactMin{} and \nCovExactMax{} for a nominal 95\% interval (Figure~\ref{fig:coverage}). In these data the gap between pooled and subject-disjoint accuracy varies across subjects more than any method's effect on it, so a random-intercept analysis of a method-by-protocol interaction is consistently underpowered rather than too liberal. These are plug-in estimates with sampling error, from one family of decoders, and the pairs within a dataset share subjects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_coverage.pdf}
+\caption{Coverage of the nominal 95\% random-intercept interval for the interaction against the variance ratio $\rho$. Curves: exact coverage under normality from Theorem~\ref{thm:exact} for $n = 10$ and $n = 17$, with equal protocol and method variances and uncorrelated contrasts, and the limit of Corollary~\ref{cor:coverage}. Points: plug-in exact coverage for each of \nCovPairs{} dataset--method pairs at its own sample size, from the sample covariance of its three contrasts; the four methods on the primary dataset are filled. Every pair lies to the right of $\rho = 1$, where the interval is conservative.}
+\label{fig:coverage}
+\end{figure}

@@ -1,0 +1,13 @@
+experiment 2 cached
+experiment 3 cached
+experiment 4 cached
+experiment 5 cached
+experiment 2: CorrCA folds done
+experiment 3: CorrCA folds done
+G:\Cognitive State Sensing\experiments\exp43_bbbd_corrca.py:97: RuntimeWarning: invalid value encountered in sqrt
+  den = np.sqrt(np.einsum("dk,de,ek->k", W, Cii, W) * np.einsum("dk,de,ek->k", W, Cmm, W))
+G:\Cognitive State Sensing\experiments\exp43_bbbd_corrca.py:98: RuntimeWarning: divide by zero encountered in divide
+  return float((num / den).sum())
+experiment 4: CorrCA folds done
+experiment 5: CorrCA folds done
+{'label': 'BBBD 64-channel CorrCA, projection fitted leave-one-student-out', 'gamma': 0.5, 'n_components': 3, 'memory': {'rho_subject': 0.3013491824196011, 'p_subject': 0.00021883356200950543, 'n_subjects': 146, 'per_experiment': {'2': 0.4606930293332374, '3': 0.5241379310344827, '4': 0.2368501578586675, '5': 0.12671332436548072}}, 'attention_isc': {'attentive_minus_distracted': 0.19342696263680645, 'ci95': [0.16855716807413226, 0.21854320304355118], 'wilcoxon_p': 7.865381911292032e-11, 'n': 57, 'share_positive': 0.9824561403508771}, 'isc_loso_attention': {'mean_ba': 0.835672514619883, 'ci95': [0.7992690058479531, 0.8713450292397661], 'n': 57}}

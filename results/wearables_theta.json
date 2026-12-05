@@ -1,0 +1,60 @@
+{
+  "label": "post hoc, exploratory; DEVIATIONS.md 23",
+  "wisdm": {
+    "n": 45,
+    "theta": {
+      "mean": -0.027722116862623717,
+      "ci95_bootstrap": [
+        -0.04046119181900276,
+        -0.015331788394175462
+      ],
+      "ci95_paired_t": [
+        -0.04080885246486258,
+        -0.014635381260384855
+      ],
+      "share_of_subjects_below_zero": 0.7555555555555555,
+      "perm_p": 0.0001
+    },
+    "pooled_effect": {
+      "mean": 0.03951374712346876,
+      "ci95_bootstrap": [
+        0.03368251853403018,
+        0.04522185776829395
+      ]
+    },
+    "subject_disjoint_effect": {
+      "mean": 0.011791630260845036,
+      "ci95_bootstrap": [
+        -0.0023121800089507135,
+        0.024909559631339687
+      ]
+    },
+    "random_intercept": {
+      "rho": 24.751003194628115,
+      "direction": "conservative",
+      "se_ratio_to_paired": 4.102926044879687,
+      "coverage_of_nominal_95_z": 0.9999999998491838,
+      "coverage_of_nominal_95_t": 0.9999999998844518
+    },
+    "mean_ba": {
+      "loso/none": 0.7036941462900471,
+      "loso/z": 0.7154857765508921,
+      "pooled/none": 0.8703052527848438,
+      "pooled/z": 0.9098189999083126
+    },
+    "candidates_chosen_z": {
+      "loso": {
+        "0": 23,
+        "1": 9,
+        "2": 2,
+        "3": 11
+      },
+      "pooled": {
+        "0": 0,
+        "1": 0,
+        "2": 16,
+        "3": 9
+      }
+    }
+  }
+}

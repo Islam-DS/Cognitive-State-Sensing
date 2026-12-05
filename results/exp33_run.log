@@ -1,0 +1,96 @@
+online reference s01_051017m
+online reference s01_060227n
+online reference s01_060926_1n
+online reference s01_060926_2n
+online reference s01_061102n
+online reference s05_051120m
+online reference s05_060308n
+online reference s05_061019m
+online reference s05_061101n
+online reference s11_060920_1n
+online reference s22_080513m
+online reference s22_090825n
+online reference s22_090922m
+online reference s22_091006m
+online reference s31_061020m
+online reference s31_061103n
+online reference s35_070115m
+online reference s35_070322n
+online reference s40_070124n
+online reference s40_070131m
+online reference s41_061225n
+online reference s41_080520m
+online reference s41_080530n
+online reference s41_090813m
+online reference s41_091104n
+online reference s42_061229n
+online reference s42_070105n
+online reference s43_070202m
+online reference s43_070205n
+online reference s43_070208n
+online reference s44_070126m
+online reference s44_070205n
+online reference s44_070209m
+online reference s44_070325n
+online reference s45_070307n
+online reference s45_070321n
+online reference s48_080501n
+online reference s49_080522n
+online reference s49_080527n
+online reference s49_080602m
+online reference s50_080725n
+online reference s50_080731m
+online reference s52_081017n
+online reference s53_081018n
+online reference s53_090918n
+online reference s53_090925m
+fitted pooled
+fitted loso
+{
+ "theta": {
+  "n": 17,
+  "mean": -0.07774419685510632,
+  "ci95": [
+   -0.09359579231183468,
+   -0.06050727291575316
+  ],
+  "perm_p": 0.0001,
+  "decision_row_if_read_as_primary": "D"
+ },
+ "pooled_effect": {
+  "n": 17,
+  "mean": 0.0003031961588973159,
+  "ci95": [
+   -0.032777891820205546,
+   0.030406279100997028
+  ],
+  "perm_p": 0.9866
+ },
+ "loso_effect": {
+  "n": 17,
+  "mean": -0.077441000696209,
+  "ci95": [
+   -0.10639715706946004,
+   -0.05187959320730782
+  ],
+  "perm_p": 0.0001
+ },
+ "online_minus_primary_theta": {
+  "n": 17,
+  "mean": 0.012373590877583985,
+  "ci95": [
+   -0.011706746791809636,
+   0.037753989859084854
+  ],
+  "perm_p": 0.3685
+ },
+ "mean_ba": {
+  "loso/ea": 0.6895521610752775,
+  "loso/ea_online": 0.6879544200498734,
+  "loso/none": 0.7653954207460825,
+  "pooled/ea": 0.8697460205163918,
+  "pooled/ea_online": 0.8557746886134038,
+  "pooled/none": 0.8554714924545065
+ },
+ "reading": "the online reference keeps the widening"
+}

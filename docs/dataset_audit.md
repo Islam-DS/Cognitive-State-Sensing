@@ -239,3 +239,49 @@ sessions, and substantial NaN contamination) and would need explicit,
 documented exclusion or imputation rules before use. None of these prevent
 starting RQ1–RQ4; RQ5 can proceed on CL-Drive now, with CLARE usable later
 if its gaps are resolved or explicitly excluded subject-by-subject.
+
+## BBBD, Experiment 2 (audited 2026-11-28)
+
+Source: Brain, Body, and Behaviour Dataset 1.2.0 (Madsen, Kuppa and Parra, Scientific Data 2026,
+doi:10.1038/s41597-026-07215-1), CC BY 4.0, BIDS 1.10.0. Archive `experiment2.zip`, 4.54 GB, from
+fcp-indi S3. The EEG and phenotype files were extracted to `D:\Datasets\BBBD\experiment2` (3.3 GB),
+which is outside this repository because G: is short of space. Site metadata (`recordings.csv`,
+`experiments.csv`, the electrode table) is in `Datasets/BBBD/meta/`.
+
+- 30 subjects with EEG. Session 1 is the attentive condition and session 2 the distracted one
+  (silent counting backwards in steps of 7 from a random prime). All 30 have both sessions: 149
+  attentive files and 142 distracted files, one per subject and video. There are five videos of
+  143 to 389 s, 19.9 h of EEG in total.
+- Each file is BioSemi `.bdf`, 64 EEG channels at 128 Hz, with names stored in the files.
+  FT7, FT8, T7, T8, TP7 and TP8 are present, the same ear-adjacent six as SEED-VIG; TP9 and TP10
+  are not. The data are already filtered: 0.3 Hz high-pass and a 60 Hz notch, both 5th-order
+  Butterworth, with no re-reference. They are cut to each video's start and end and are not
+  epoched further.
+- No NaNs and no flat channels in any of the 291 files. Median channel SD is 6.6 to 82.5 uV.
+  sub-30 is the outlier (36 to 83 uV on four files) and should be inspected before use.
+- Quiz: `phenotype/stimuli_questionnaire_scores.tsv`, 29 subjects by 5 videos (145 rows),
+  covering the attentive session only. It holds counts of memory and domain questions correct.
+  Memory accuracy averages 0.55 (SD 0.21); the between-subject SD of 0.155 is close to the
+  within-subject SD across videos of 0.15. `participants.tsv` holds age, sex, occupation,
+  self-rated tiredness, study time, GPA and caffeine. ASRS and digit span are separate tables.
+- Design facts that shape any analysis:
+  - The distracted session always came second, so condition is confounded with session order,
+    repeated viewing and time on task.
+  - The distracted condition is a mental-arithmetic dual task, so a classifier may detect the
+    arithmetic rather than inattention as such.
+  - The README contradicts itself on whether questions came after each video or all at the end
+    (it calls the design incidental learning). This cannot be settled from the files.
+
+## BBBD, Experiments 3 to 5 (audited 2026-11-29)
+
+Downloaded from the same S3 bucket. Each zip was tested and then deleted after extraction. EEG, EOG, phenotype, derivatives and root files were kept, at D:\Datasets\BBBD\experimentN.
+
+Experiment 3 has 29 subjects. In ses-01 (attentive, intentional learning) subjects watched six videos and took a quiz after each one. In ses-02 (distracted, counting backwards by 7, no quiz) they watched the same videos again in the same order. The folder holds 332 EEG files and 332 EOG files. The quiz score in `stimuli_questionnaire_scores.tsv` is fractional: the column is `score` out of 12, and the file does not say how the fraction arises. There are 174 rows, 29 subjects × 6 videos.
+
+Experiment 4 has 43 subjects. Both sessions are attentive. In ses-01 subjects watched stimuli 4 to 6 with no quiz. In ses-02 they watched stimuli 1 to 3 and took a quiz afterwards. The folder holds 256 EEG files and 258 EOG files. The quiz has 129 rows, with `total_correct` out of 12.
+
+Experiment 5 has 48 subjects, with 47 of them in the EEG. In ses-01 subjects watched stimuli 1 to 3 attentively. In ses-02 they watched the same videos again after an intervention: they were shown the questions beforehand and paid for each correct answer. The quiz followed ses-02. The folder holds 279 EEG files and 288 EOG files. The quiz has 144 rows, with `total_correct` out of 12.
+
+For Experiments 4 and 5 the README's description of ses-02 is copied from the distracted-condition text. It contradicts the summary at the top of the same file. This audit follows the summary, which also matches the quiz table.
+
+Subject identifiers are numbered within each experiment. Nothing in the release says whether the same person took part in more than one experiment, so subjects are treated as distinct per experiment. That cannot be verified from the files.

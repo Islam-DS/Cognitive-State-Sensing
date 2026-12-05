@@ -1,0 +1,18 @@
+\section{Numerical Study}
+\label{sec:simulation}
+
+A post hoc simulation checked the inference at the sample sizes of the application ($n$ = 14, 15, 17 and 29). A \emph{plasmode} generator \citep{franklin2014} resampled the observed four-cell vectors of the primary dataset and shifted every $\theta_i$ to a chosen mean; normal, $t_3$ and lognormal generators drew $\theta_i$ with the observed standard deviation. Each condition used \nSimReps{} replications.
+
+With a true contrast of zero, the bootstrap interval covered $\theta$ in \nSimCovBootMin\% to \nSimCovBootMax\% of plasmode replications, slightly below nominal, while the paired $t$ interval was close to nominal (\nSimCovT\% at $n = 17$), so it is reported alongside. The sign-flip test rejected in \nSimTypeOne\% at $n = 17$; only the skewed lognormal generator degraded the procedures. The mixed-model interval covered $\theta$ in at least \nSimCovMixedMin\% of replications, close to the value \nCovExactPrimary{} from Proposition~\ref{thm:exact}. With no true change the decision rule reported a widening in \nSimFalseD\% of replications at $n = 17$, and a contrast equal to the observed one was read as row D in \nSimPowerD\% (Appendix~\ref{app:simulation}).
+
+\subsection{Where Evaluation-Protocol Data Lie}
+\label{sec:plugin}
+
+To see which side of $\rho = 1$ real data fall on, $\rho$ was estimated for every dataset and method of the study with all four cells, \nCovPairs{} pairs from \nCovDatasets{} EEG datasets, and the exact coverage was computed at each sample size. All \nCovAbove{} pairs lay on the conservative side, with $\hat\rho$ between \nCovRhoMin{} and \nCovRhoMax{} and coverage between \nCovExactMin{} and \nCovExactMax{} for a nominal 95\% interval (Figure~\ref{fig:coverage}). These are plug-in estimates, and pairs within a dataset share subjects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_coverage.pdf}
+\caption{Coverage of the nominal 95\% random-intercept interval against $\rho$. Curves: exact coverage under normality (Proposition~\ref{thm:exact}) for $n = 10$ and $n = 17$, and the limit of Corollary~\ref{cor:coverage}. Points: plug-in exact coverage for each of \nCovPairs{} dataset--method pairs; the primary dataset is filled. Every pair lies where the interval is conservative.}
+\label{fig:coverage}
+\end{figure}

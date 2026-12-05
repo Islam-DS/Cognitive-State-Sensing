@@ -1,0 +1,109 @@
+pooled seed 1 none fold 2: config 0
+pooled seed 1 none fold 3: config 7
+pooled seed 1 none fold 4: config 1
+pooled seed 1 ea fold 0: config 0
+pooled seed 1 ea fold 1: config 0
+pooled seed 1 ea fold 2: config 7
+pooled seed 1 ea fold 3: config 7
+pooled seed 1 ea fold 4: config 7
+pooled seed 2 none fold 0: config 1
+pooled seed 2 none fold 1: config 3
+pooled seed 2 none fold 2: config 5
+pooled seed 2 none fold 3: config 1
+pooled seed 2 none fold 4: config 3
+pooled seed 2 ea fold 0: config 7
+pooled seed 2 ea fold 1: config 3
+pooled seed 2 ea fold 2: config 3
+pooled seed 2 ea fold 3: config 7
+pooled seed 2 ea fold 4: config 7
+pooled seed 3 none fold 0: config 7
+pooled seed 3 none fold 1: config 1
+pooled seed 3 none fold 2: config 3
+pooled seed 3 none fold 3: config 7
+pooled seed 3 none fold 4: config 3
+pooled seed 3 ea fold 0: config 5
+pooled seed 3 ea fold 1: config 6
+pooled seed 3 ea fold 2: config 3
+pooled seed 3 ea fold 3: config 5
+pooled seed 3 ea fold 4: config 7
+pooled seed 4 none fold 0: config 2
+pooled seed 4 none fold 1: config 3
+pooled seed 4 none fold 2: config 1
+pooled seed 4 none fold 3: config 0
+pooled seed 4 none fold 4: config 0
+pooled seed 4 ea fold 0: config 3
+pooled seed 4 ea fold 1: config 2
+pooled seed 4 ea fold 2: config 3
+pooled seed 4 ea fold 3: config 3
+pooled seed 4 ea fold 4: config 2
+loso seed 0 none fold 0: config 1
+loso seed 0 none fold 1: config 4
+loso seed 0 none fold 2: config 7
+loso seed 0 none fold 3: config 2
+loso seed 0 none fold 4: config 7
+loso seed 0 none fold 5: config 3
+loso seed 0 none fold 6: config 1
+loso seed 0 none fold 7: config 1
+loso seed 0 none fold 8: config 1
+loso seed 0 none fold 9: config 0
+loso seed 0 none fold 10: config 2
+loso seed 0 none fold 11: config 0
+loso seed 0 none fold 12: config 2
+loso seed 0 none fold 13: config 6
+loso seed 0 none fold 14: config 7
+loso seed 0 none fold 15: config 2
+loso seed 0 none fold 16: config 0
+loso seed 0 ea fold 0: config 7
+loso seed 0 ea fold 1: config 7
+loso seed 0 ea fold 2: config 3
+loso seed 0 ea fold 3: config 7
+loso seed 0 ea fold 4: config 7
+loso seed 0 ea fold 5: config 7
+loso seed 0 ea fold 6: config 7
+loso seed 0 ea fold 7: config 7
+loso seed 0 ea fold 8: config 5
+loso seed 0 ea fold 9: config 2
+loso seed 0 ea fold 10: config 6
+loso seed 0 ea fold 11: config 6
+loso seed 0 ea fold 12: config 3
+loso seed 0 ea fold 13: config 2
+loso seed 0 ea fold 14: config 6
+loso seed 0 ea fold 15: config 4
+loso seed 0 ea fold 16: config 2
+{
+ "theta": {
+  "n": 17,
+  "mean": -0.02751795032450586,
+  "ci95": [
+   -0.0669904400307794,
+   0.017533756650085414
+  ],
+  "perm_p": 0.25,
+  "decision_row_if_read_as_primary": "E"
+ },
+ "pooled_effect": {
+  "n": 17,
+  "mean": -0.00015692850813068195,
+  "ci95": [
+   -0.013421551414236534,
+   0.01419513822940663
+  ],
+  "perm_p": 0.983
+ },
+ "loso_effect": {
+  "n": 17,
+  "mean": -0.027674878832636543,
+  "ci95": [
+   -0.0699159324819489,
+   0.020119897887433215
+  ],
+  "perm_p": 0.2764
+ },
+ "mean_ba": {
+  "loso/ea": 0.7136654154574211,
+  "loso/none": 0.7413402942900577,
+  "pooled/ea": 0.8507568172919682,
+  "pooled/none": 0.8509137458000988
+ },
+ "reading": "does not replicate the widening"
+}

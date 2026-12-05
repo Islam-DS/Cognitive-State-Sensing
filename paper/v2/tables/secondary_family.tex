@@ -1,6 +1,6 @@
 \begin{table}[htbp]\centering\small
 \caption{Secondary family: preregistered predictions and outcomes, Holm-adjusted over seven tests (PREREG Addendum A; S4 and S5 were moved from COG-BCI to pBCI 2021 by that addendum). Estimates in balanced accuracy; 95\% subject-bootstrap CIs; permutation $p$. $\Delta$ by EA: the reduction under EA, so a negative value is an increase. $^{a}$Rejected in the direction opposite to the predicted reduction; the fraction removed is negative and its CI lies wholly below the preregistered .25 bound. $^{b}$Rejected, but negative: opposite to the prediction. S2 and S5 have intervals inside $\pm$0.04, a descriptive reading, since no equivalence decision was preregistered for the secondary tests.}\label{tab:secondary}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{llllrlrrl}\toprule
+\ifdefined\widetablestart\widetablestart\fi\setlength{\tabcolsep}{3pt}\begin{tabular}{llllrlrrl}\toprule
 Test & Estimand & Data & Prediction & Est. & 95\% CI & $p$ & Holm $p$ & Decision \\ \midrule
 S7 & $\theta$, EA-rest & Cao & $> 0$ & -0.062 & [-0.105, -0.024] & 0.0067 & 0.0268 & reject$^{b}$ \\
 S1 & $\theta$, RA & Cao & $> 0$ & -0.029 & [-0.060, -0.002] & 0.0661 & 0.1983 & retain \\
@@ -9,4 +9,4 @@ S3 & red.\ adj.\ $-$ LOSO, $\Delta$ by EA & Cao & fraction $\geq$ .5 & -0.071 & 
 S4 & held-out session $-$ LOSO & pBCI & $> 0$ & +0.036 & [+0.014, +0.062] & 0.0050 & 0.0250 & reject \\
 S5 & S4, $\Delta$ by EA & pBCI & $> 0$ & -0.0001 & [-0.023, +0.024] & 0.9980 & 0.9980 & retain \\
 S6 & EEG $-$ time on task & Cao & $> 0$ & +0.246 & [+0.206, +0.284] & 0.0001 & 0.0007 & reject \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}\ifdefined\widetableend\widetableend\fi\end{table}

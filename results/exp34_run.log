@@ -1,0 +1,12 @@
+pooled seed 0 none fold 0: config 1
+pooled seed 0 none fold 1: config 1
+pooled seed 0 none fold 2: config 7
+pooled seed 0 none fold 3: config 7
+pooled seed 0 none fold 4: config 1
+pooled seed 0 ea fold 0: config 7
+pooled seed 0 ea fold 1: config 3
+pooled seed 0 ea fold 2: config 7
+pooled seed 0 ea fold 3: config 7
+pooled seed 0 ea fold 4: config 0
+pooled seed 1 none fold 0: config 2
+pooled seed 1 none fold 1: config 3

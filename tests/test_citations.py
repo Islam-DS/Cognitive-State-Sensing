@@ -1,6 +1,7 @@
-"""Citation check for the manuscript draft. Run: python tests/test_citations.py
+"""Citation check for the manuscripts. Run: python tests/test_citations.py
 
-1. Every \\cite key in paper/v2 exists in paper/v2/refs.bib.
+1. Every \\cite key in each manuscript (paper/v2, and paper/mathematics when present) exists in
+   that manuscript's bibliography files.
 2. Every cited bib entry is traceable to a verified source: an entry in related_work_log.md
    (matched by DOI, else by normalised title), or, for the two datasets verified outside the
    log, DATASETS.md.
@@ -14,7 +15,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAPER = ROOT / "paper" / "v2"
+# each manuscript folder with the bibliography files it uses (the Mathematics version adds a
+# few statistical references to the shared list)
+PAPERS = {ROOT / "paper" / "v2": ["refs.bib"],
+          ROOT / "paper" / "mathematics": ["../v2/refs.bib", "refs_extra.bib"],
+          ROOT / "paper" / "q1": ["../v2/refs.bib", "../mathematics/refs_extra.bib"],
+          ROOT / "paper" / "springer": ["../v2/refs.bib", "../mathematics/refs_extra.bib"],
+          ROOT / "paper" / "bbbd": ["refs.bib"]}
 OUTSIDE_LOG = {"cao2019": "10.1038/s41597-019-0027-4", "hinss2021zenodo": "5055046"}
 
 
@@ -22,8 +29,8 @@ def norm(text):
     return re.sub(r"[^a-z0-9]", "", re.sub(r"\\['\"`^~]|[{}]", "", text.lower()))
 
 
-def bib_entries():
-    text = (PAPER / "refs.bib").read_text(encoding="utf-8")
+def bib_entries(paper, files):
+    text = "\n".join((paper / f).read_text(encoding="utf-8") for f in files)
     entries = {}
     for block in re.split(r"\n(?=@)", text):
         m = re.match(r"@\w+\{(\w+),", block.strip())
@@ -38,9 +45,9 @@ def log_paragraphs():
     return [p for p in re.split(r"\n\s*\n", text) if p.lstrip().startswith("**")]
 
 
-def cited_keys():
+def cited_keys(paper):
     keys = set()
-    for tex in PAPER.rglob("*.tex"):
+    for tex in paper.rglob("*.tex"):
         for group in re.findall(r"\\cite[tp]?\*?(?:\[[^\]]*\])*\{([^}]*)\}", tex.read_text(encoding="utf-8")):
             keys.update(k.strip() for k in group.split(","))
     return keys
@@ -52,12 +59,24 @@ def unresolved_verify(paragraph):
 
 
 def main():
-    bib, paras, failures = bib_entries(), log_paragraphs(), []
+    paras, failures, checked = log_paragraphs(), [], 0
     datasets = (ROOT / "DATASETS.md").read_text(encoding="utf-8")
-    keys = cited_keys()
+    for paper, files in PAPERS.items():
+        if paper.exists():
+            checked += check(paper, files, paras, datasets, failures)
+    print(f"{checked} cited keys checked")
+    if failures:
+        print("FAIL\n" + "\n".join(failures))
+        sys.exit(1)
+    print("all citations trace to a verified source")
+
+
+def check(paper, files, paras, datasets, failures):
+    bib, keys = bib_entries(paper, files), cited_keys(paper)
+    where = paper.relative_to(ROOT).as_posix()
     for key in sorted(keys):
         if key not in bib:
-            failures.append(f"{key}: cited but not in refs.bib")
+            failures.append(f"{where}: {key}: cited but not in its bibliography")
             continue
         entry = bib[key]
         if "VERIFY" in entry["raw"]:
@@ -74,12 +93,8 @@ def main():
         elif all(unresolved_verify(p) for p in match):
             failures.append(f"{key}: log entry carries an unresolved [VERIFY]")
     for key in sorted(set(bib) - keys):
-        print(f"note: {key} is in refs.bib but not cited")
-    print(f"{len(keys)} cited keys checked")
-    if failures:
-        print("FAIL\n" + "\n".join(failures))
-        sys.exit(1)
-    print("all citations trace to a verified source")
+        print(f"note: {where}: {key} is in the bibliography but not cited")
+    return len(keys)
 
 
 if __name__ == "__main__":

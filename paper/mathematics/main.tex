@@ -1,0 +1,107 @@
+\documentclass[mathematics,article,submit,pdftex,oneauthor]{Definitions/mdpi}
+
+% Results, tables and figures are shared with paper/v2: every number in the prose is a macro
+% generated from the result files, and tests/ check this version too.
+\makeatletter
+\def\input@path{{../v2/}}
+\makeatother
+\graphicspath{{figures/}{../v2/figures/}}
+\input{numbers}
+\input{numbers_extra}
+% generated wide tables may use the left margin, as the class intends for wide floats
+\newcommand{\widetablestart}{\begin{adjustwidth}{-\extralength}{0cm}\centering}
+\newcommand{\widetableend}{\end{adjustwidth}}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+
+\Title{Asymptotic Coverage of Random-Intercept Wald Intervals for the Interaction in Complete Two-by-Two Repeated-Measures Designs}
+\TitleCitation{Asymptotic Coverage of Random-Intercept Wald Intervals for the Interaction in Complete Two-by-Two Repeated-Measures Designs}
+
+\newcommand{\orcidauthorA}{0009-0009-1910-1980}
+\Author{Md. Mahbubul Islam \orcidA{}}
+\AuthorNames{Md. Mahbubul Islam}
+\AuthorCitation{Islam, M.M.}
+\address{Al-Farabi Kazakh National University, Almaty 050040, Kazakhstan}
+\corres{Correspondence: islam\_md\_mahbubul@live.kaznu.kz}
+
+% The class copies the abstract into the PDF metadata, where an \input cannot be expanded,
+% so the file is read into a macro first.
+\usepackage{catchfile}
+\CatchFileDef{\abstracttext}{sections/abstract.tex}{}
+\abstract{\abstracttext}
+
+\keyword{linear mixed model; random intercept; interaction contrast; repeated-measures design; asymptotic coverage; Wald interval; generalised least squares; bootstrap; cross-validation; machine learning}
+
+\MSC{62P10; 62G09; 62J10; 62J15; 68T05}
+
+\begin{document}
+
+\input{sections/introduction}
+\input{sections/theory}
+\input{sections/simulation}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\vspace{6pt}
+
+\supplementary{The following supporting information is available with this article: Table S1, the completed REFORMS checklist for machine-learning-based science~\citep{kapoor2024reforms}, with the location in this article or in the repository of every item.}
+
+\authorcontributions{Conceptualization, M.M.I.; methodology, M.M.I.; software, M.M.I.; validation, M.M.I.; formal analysis, M.M.I.; investigation, M.M.I.; data curation, M.M.I.; writing---original draft preparation, M.M.I.; writing---review and editing, M.M.I.; visualization, M.M.I. The author has read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Ethical review and approval were waived for this study because it is a secondary analysis of publicly released, de-identified EEG datasets. Each dataset was collected under the ethical approval reported in its source publication; for the COG-BCI database and the 2021 passive-BCI competition data, this is approval by the local ethics committee of the University of Toulouse (CER number 2021-342).}
+
+\informedconsent{Informed consent was obtained from all participants by the original data collectors, as reported in the source publications of each dataset. No new data were collected for this study.}
+
+\dataavailability{The datasets are available from their original distributors: the sustained-attention driving recordings of Cao et al.\ as figshare article 6427334; the 2021 passive-BCI competition data on Zenodo (DOI 10.5281/zenodo.5055046); the COG-BCI database as Zenodo record 6923638, version~3; SEED-VIG by application to the BCMI laboratory, Shanghai Jiao Tong University; STEW on IEEE DataPort; and CL-Drive from its authors. The analysis code, the simulation, the preregistration with its addenda and deviation log, every result file with a SHA-256 manifest, and a script that regenerates all results, tables, figures and quoted numbers are available at \url{https://github.com/Islam-DS/Cognitive-State-Sensing}.}
+
+\acknowledgments{During the preparation of this study, the author used Claude (Anthropic; Claude Code with Claude Opus 5.5 and Claude Sonnet 5) for the purposes described in Section~\ref{sec:genai}. The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
+
+\conflictsofinterest{The author declares no conflicts of interest.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+BA & Balanced accuracy\\
+BCI & Brain--computer interface\\
+CI & Confidence interval\\
+EA & Euclidean alignment\\
+EEG & Electroencephalography\\
+GBT & Gradient-boosted trees\\
+LOSO & Leave-one-subject-out\\
+MATB & Multi-Attribute Task Battery\\
+RA & Riemannian alignment (re-centering)\\
+REML & Restricted maximum likelihood
+\end{tabular}
+}
+
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\input{sections/appendix}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+
+\reftitle{References}
+\bibliography{../v2/refs,refs_extra}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

@@ -1,0 +1,8 @@
+uci_har {'subjects_released': 30, 'subjects_with_every_class': 30, 'windows': 10299, 'features': 561, 'classes': 6, 'chance': 0.16666666666666666}
+  none pooled seed 0: mean BA 0.994
+  none pooled seed 1: mean BA 0.993
+  none pooled seed 2: mean BA 0.994
+  none pooled seed 3: mean BA 0.993
+  none pooled seed 4: mean BA 0.994
+  none loso seed 0: mean BA 0.956
+uci_har {'pooled_mean_ba': 0.9935120308115455, 'loso_mean_ba': 0.9563204468279763, 'passed': False, 'failed': 'pooled accuracy at the ceiling'}

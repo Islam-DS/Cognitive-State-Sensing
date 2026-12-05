@@ -1,0 +1,10 @@
+experiment 2: 264 files
+experiment 3: 332 files
+experiment 4: 256 files
+  r = (a * ref).sum(0) / np.sqrt((a**2).sum(0) * (ref**2).sum(0))
+  r = (a * ref).sum(0) / np.sqrt((a**2).sum(0) * (ref**2).sum(0))
+  r = (a * ref).sum(0) / np.sqrt((a**2).sum(0) * (ref**2).sum(0))
+experiment 5: 279 files
+unilateral_T7TP7_T8TP8 {'rho_subject': 0.22307829511539423, 'p_subject': 0.006799872717503761, 'n_subjects': 146, 'rho_rows': nan, 'p_rows': nan, 'per_experiment': {2: 0.25003816502579285, 3: 0.44088669950738907, 4: 0.18122740221604489, 5: 0.20658146719922277}, 'mean_isc_tested': 0.07298084837034864} {'attentive_minus_distracted': 0.02407883379005212, 'ci95': [0.017970233964914185, 0.03074097275114768], 'wilcoxon_p': 3.314576091223033e-09, 'n': 57, 'share_positive': 0.8947368421052632}
+unilateral_FT7TP7_FT8TP8 {'rho_subject': 0.17134759166984997, 'p_subject': 0.03864717132315071, 'n_subjects': 146, 'rho_rows': nan, 'p_rows': nan, 'per_experiment': {2: 0.1645550316836415, 3: 0.47044334975369445, 4: 0.19853393895811086, 5: 0.025793766621179555}, 'mean_isc_tested': 0.09924339515724928} {'attentive_minus_distracted': 0.04004492555896082, 'ci95': [0.03125463995462088, 0.04897166047994645], 'wilcoxon_p': 2.1226556716998307e-10, 'n': 57, 'share_positive': 0.9298245614035088}
+crosshead_T7T8 {'rho_subject': 0.22509315106398142, 'p_subject': 0.006303168887195779, 'n_subjects': 146, 'rho_rows': nan, 'p_rows': nan, 'per_experiment': {2: 0.40512899266083907, 3: 0.37586206896551716, 4: 0.22831025108201483, 5: 0.023306923650976145}, 'mean_isc_tested': 0.1438532223625832} {'attentive_minus_distracted': 0.07895292574670834, 'ci95': [0.0659515040836677, 0.09184051169607413], 'wilcoxon_p': 1.0787530770973697e-10, 'n': 57, 'share_positive': 0.9824561403508771}

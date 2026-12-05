@@ -3,24 +3,38 @@
 % Camera-ready: \usepackage[accepted]{tmlr}, and set \month, \year and \openreview below.
 
 \usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
 \usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{url}
 
-% The text, tables, figures and number macros are shared with paper/v2, so the checks in
-% tests/ cover this version too.
+% The sections, tables, figures and number macros are those of paper/q1 (and, through it,
+% paper/mathematics and paper/v2), so the checks in tests/ cover this version too. Files in
+% this folder's sections/ take precedence: only the anonymous statements differ.
 \makeatletter
-\def\input@path{{../v2/}}
+\def\input@path{{./}{../q1/}{../mathematics/}{../v2/}}
 \makeatother
-\graphicspath{{../v2/figures/}}
+\graphicspath{{../mathematics/figures/}{../v2/figures/}}
 \input{numbers}
+\input{numbers_extra}
 
-\title{When Pooled Evaluation Hides a Loss: A Preregistered Case\\
-Study of Euclidean Alignment in EEG Vigilance and\\
-Workload Decoding}
+\theoremstyle{plain}
+\newtheorem{Lemma}{Lemma}
+\newtheorem{Proposition}{Proposition}
+\newtheorem{Corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{Definition}{Definition}
+\newtheorem{Remark}{Remark}
+
+\title{When Pooled Evaluation Hides a Loss: Method-by-Protocol\\
+Interactions in Machine-Learning Evaluation, with a\\
+Preregistered Study of Euclidean Alignment in EEG Decoding}
 
 % Hidden while tmlr is loaded without [accepted] or [preprint].
 \author{\name Md.\ Mahbubul Islam \email islam\_md\_mahbubul@live.kaznu.kz \\
@@ -39,15 +53,17 @@ Workload Decoding}
 \end{abstract}
 
 \input{sections/introduction}
-\input{sections/related_work}
-\input{sections/methods}
-\input{sections/results}
+\input{sections/theory}
+\input{sections/simulation}
+\input{sections/application}
 \input{sections/discussion}
-\input{sections/limitations}
-\input{sections/conclusion}
+\input{sections/conclusions}
 \input{sections/statements_anonymous}
 
-\bibliography{../v2/refs}
+\bibliography{../v2/refs,../mathematics/refs_extra}
 \bibliographystyle{tmlr}
+
+\appendix
+\input{sections/appendix}
 
 \end{document}

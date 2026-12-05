@@ -1,7 +1,18 @@
-# Euclidean alignment and the pooled versus subject-disjoint gap in EEG vigilance and workload decoding
+# Cognitive state sensing from EEG under subject-wise evaluation
 
-Code, preregistration and results for the paper "When Pooled Evaluation Hides a Loss: A
-Preregistered Case Study of Euclidean Alignment in EEG Vigilance and Workload Decoding".
+This repository holds the code, results and manuscripts of two papers.
+
+1. **"Two Earbuds and a Shared Video: Training-Free Neural Synchrony Tracks Attention and
+   Learning in New Viewers"** (`paper/bbbd/`). Inter-subject correlation from a two-ear EEG
+   derivation, computed against a reference of other viewers' attentive viewing, classifies
+   attentive versus distracted viewing of educational video in participants never seen before.
+   Every reference is rebuilt inside each leave-one-participant-out fold. Scripts, data and the
+   order to run them are under "Ear-level ISC on BBBD" below; the version submitted is tagged
+   `bbbd-submission-v1`.
+2. **"When Pooled Evaluation Hides a Loss: A Preregistered Case Study of Euclidean Alignment in
+   EEG Vigilance and Workload Decoding"** (`paper/v2/`), described next.
+
+## Euclidean alignment paper
 
 The study asks whether subject-alignment methods change the gap between pooled and
 subject-disjoint accuracy. On a sustained-attention driving dataset, and contrary to the
@@ -21,6 +32,7 @@ while pooled accuracy barely moved.
 | `tests/` | Label-rule test, number-consistency check and citation check |
 | `paper/v2/` | Manuscript sources; tables, figures and `numbers.tex` are generated |
 | `paper/tmlr/` | The same manuscript in the TMLR template |
+| `paper/bbbd/` | The ear-level ISC manuscript, with its generated numbers, tables, figures and the responses to review |
 | `docs/` | Project plan, dataset audit, decision record, the log of a full reproduction and the original commit list |
 
 ## Reproduction
@@ -33,6 +45,31 @@ Python 3.14.0 with the versions pinned in `requirements.txt`.
 Each regenerated file is compared bit for bit with `results/MANIFEST.json`. Every number in the
 manuscript is a macro in `paper/v2/numbers.tex`, generated from the result files, and
 `tests/check_numbers.py` fails if a result is typed by hand.
+
+## Ear-level ISC on BBBD
+
+`paper/bbbd/` holds a second manuscript, "Two Earbuds and a Shared Video: Training-Free Neural
+Synchrony Tracks Attention and Learning in New Viewers". It uses Experiments 2 to 5 of the Brain,
+Body, and Behaviour Dataset (https://doi.org/10.15387/fcp_indi.retro.bbbd, CC BY 4.0). Download
+the BIDS release and set `BBBD_DATA` to its folder; the default is `D:\Datasets\BBBD`. Run the
+scripts in this order:
+
+| Script | Writes | What it does |
+|---|---|---|
+| `exp39_bbbd_full.py` | `bbbd_full.json` | Preprocessing, ISC against the recording reference, quiz scores, 64-channel band-power decoder |
+| `exp40_bbbd_bipolar.py` | `bbbd_bipolar.json`, `bbbd_isc_bipolar.csv` | Ear-level derivations and quiz association |
+| `exp41_bbbd_practical.py` | `bbbd_practical.json` | ISC attention classifier and boosted-tree comparator per ear-level derivation |
+| `exp43_bbbd_corrca.py` | `bbbd_corrca.json`, cache | 32 Hz cache and CorrCA with filters fitted leave-one-participant-out |
+| `exp44_bbbd_eegnet.py` | `bbbd_eegnet.json` | EEGNet, leave-one-participant-out and pooled |
+| `exp45_bbbd_reference.py` | `bbbd_reference.json` | Attentive reference, EOG ablation, quiz permutation, time course |
+| `exp46_bbbd_reference_montages.py` | `bbbd_reference_montages.json` | Other montages against the same reference |
+| `exp47_bbbd_foldwise.py` | `bbbd_foldwise.json` | Every accuracy with references rebuilt inside each fold; cluster bootstrap and full-pipeline permutation |
+| `exp48_bbbd_omission.py` | `bbbd_omission.json` | Two-ear and CorrCA accuracy averaged over 100 draws of the omitted reference participant; every omission; no omission |
+| `exp49_seed_vig_ear_ladder.py` | `seed_vig_ear_ladder.json` | SEED-VIG ear-adjacent subsets with the same pipeline as the 17-channel result (needs `exp14_ladder.py seed_vig` first) |
+| `exp42_bbbd_paper.py` | `paper/bbbd/numbers.tex`, tables, figures | Everything the manuscript quotes |
+
+`python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 26 to 30).
 
 ## Data
 

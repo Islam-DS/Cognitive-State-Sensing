@@ -1,0 +1,23 @@
+\section{Discussion}
+\label{sec:discussion}
+
+Asking whether a method still helps for new subjects is asking about a difference between two effects, and $\theta$ tests that difference directly \citep{gelman2006}. Its two components carry the practical meaning: EA widened the gap on driving and on workload data by similar amounts, but only on driving data did new users lose accuracy. Reported alone, $\theta$ would have made the two cases look the same.
+
+The variance results change how such contrasts should be analysed. The random-intercept model and the paired analysis agree on the estimate, so a wider mixed-model interval is not evidence of a weaker effect. Whether that interval errs, and in which direction, depends on one ratio $\rho$. The anti-conservative case, $\rho < 1$, motivates the usual advice to keep random-effects structures maximal \citep{barr2013}; every dataset--method pair of this study fell in the conservative case, where the random-intercept analysis gives up power. Adding random slopes for protocol and method reproduces the paired standard error (Appendix~\ref{app:proof}).
+
+The primary result is a preregistered finding that ran against the prediction. It held for a second classifier on the same features but not for a covariance-based decoder or EEGNet, so it qualifies, for band-power features, the view that EA's output suits any Euclidean-space method \citep{he2020}. The same pattern appeared on one wearable dataset, so it is not specific to brain signals.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+The primary result rests on one dataset of 17 drivers, selected by a rule that favours drivers whose state changed. The workload evidence is not an independent replication: set~(a) contains the pBCI~2021 participants, and the block design lets the pooled protocol learn run identity. No artefact rejection was applied. The decoder and reference analyses are post hoc without multiplicity control, and EEGNet was run in one untuned configuration. The theory assumes every subject is observed in all four cells. The preregistration was not deposited with a third-party registry.
+
+\subsection{Recommendations for Practice}
+
+Methods meant to help a model generalise to new people should be reported as follows, compatibly with the REFORMS checklist \citep{kapoor2024reforms}.
+\begin{enumerate}
+\item Report the subject-disjoint effect as the primary result; if a pooled score is also shown, report $\theta$ and both effects.
+\item Test the interaction with a paired analysis or a model with random slopes, and budget subjects for the paired test. A single-file Python module accompanying this article computes $\theta$, its components, $\hat\rho$, the exact coverage and the power of both tests from a table of per-subject scores.
+\item Report method effects separately for each feature space and decoder family.
+\item Report a baseline without the signal, such as each subject's class prior, under each protocol; on the primary dataset, base rates alone reached a pooled balanced accuracy of \nCaoPriorGroupPooled.
+\end{enumerate}

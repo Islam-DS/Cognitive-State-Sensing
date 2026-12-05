@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amsthm} % before newtxmath, which the style loads
+\usepackage{../journal_neutral_style}
+\usepackage{orcidlink}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+
+% Results, tables and figures are shared with paper/v2 and paper/mathematics: every number in
+% the prose is a macro generated from the result files, and tests/ check this version too.
+\makeatletter
+\def\input@path{{../mathematics/}{../v2/}}
+\makeatother
+\graphicspath{{../mathematics/figures/}{../v2/figures/}}
+\input{numbers}
+\input{numbers_extra}
+\bibliographystyle{apalike}
+
+\theoremstyle{plain}
+\newtheorem{Lemma}{Lemma}
+\newtheorem{Proposition}{Proposition}
+\newtheorem{Corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{Definition}{Definition}
+\newtheorem{Remark}{Remark}
+
+\title{When Pooled Evaluation Hides a Loss: Method-by-Protocol Interactions in Machine-Learning Evaluation, with a Preregistered Study of Euclidean Alignment in EEG Decoding}
+\author{Md. Mahbubul Islam~\orcidlink{0009-0009-1910-1980}\thanks{Corresponding author. Email: islam\_md\_mahbubul@live.kaznu.kz} \\ Al-Farabi Kazakh National University, Almaty, Kazakhstan}
+\date{}
+
+\begin{document}
+
+\maketitle
+\ppHeadRule
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} cross-validation; data leakage; subject-independent evaluation; interaction contrast; linear mixed model; sphericity; preregistration; Euclidean alignment; EEG; machine learning
+
+\input{sections/introduction}
+\input{sections/theory}
+\input{sections/simulation}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/conclusions}
+\input{sections/statements}
+
+\bibliography{../v2/refs,../mathematics/refs_extra}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

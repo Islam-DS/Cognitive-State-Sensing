@@ -1,0 +1,131 @@
+% References for "Honest Evaluation of EEG-Based Vigilance and Mental Workload for
+% Earable-Compatible Sensing". Entries whose "note" field says VERIFY are incomplete or not
+% yet independently confirmed against the primary source -- do not treat them as final
+% before compiling a submission-ready reference list. See docs/paper_ground_truth.md and
+% docs/audit_checklist_answers.md for what has and has not been live-verified.
+
+% Verified against the arXiv abstract: title, all four authors, and the reported metric
+% (accuracy, not balanced accuracy) confirmed directly. Journal DOI, volume, and issue
+% confirmed directly against the Crossref DOI registry record for 10.1007/s00521-026-12086-z
+% (container-title, volume, issue, article-number, and publication date all read from the
+% registry response itself, not inferred or carried from a secondary citation).
+@article{siddhad2026modified,
+  author  = {Siddhad, Gourav and Singh, Anurag and Saini, Rajkumar and Roy, Partha Pratim},
+  title   = {Modified {TSception} for Analyzing Driver Drowsiness and Mental Workload from {EEG}},
+  journal = {Neural Computing and Applications},
+  volume  = {38},
+  number  = {10},
+  pages   = {article 360},
+  year    = {2026},
+  note    = {DOI: 10.1007/s00521-026-12086-z. Also arXiv:2512.21747.}
+}
+
+% Fully verified against the primary PDF (IEEE Xplore / author copy): title, author order,
+% venue, volume/issue/pages, and the exact classification methodology all confirmed directly.
+@article{lim2018stew,
+  author  = {Lim, W. L. and Sourina, O. and Wang, L. P.},
+  title   = {{STEW}: Simultaneous Task {EEG} Workload Data Set},
+  journal = {IEEE Transactions on Neural Systems and Rehabilitation Engineering},
+  volume  = {26},
+  number  = {11},
+  pages   = {2106--2114},
+  year    = {2018},
+}
+
+% Fully verified against the primary PDF (frontiersin.org). Title, all ten authors, exact
+% venue/volume/article number, and the specific quantitative claims used in this paper
+% (99.8%/53.0% figures with their CIs, and the 63-study/27.0% survey statistic) all
+% confirmed directly from the published text, not carried forward from secondary memory.
+@article{brookshire2024leakage,
+  author  = {Brookshire, Geoffrey and Kasper, Jake and Blauch, Nicholas M. and
+             Wu, Yunan Charles and Glatt, Ryan and Merrill, David A. and Gerrol, Spencer and
+             Yoder, Keith J. and Quirk, Colin and Lucero, Ch{\'e}},
+  title   = {Data Leakage in Deep Learning Studies of Translational {EEG}},
+  journal = {Frontiers in Neuroscience},
+  volume  = {18},
+  pages   = {article 1373515},
+  year    = {2024},
+  note    = {DOI: 10.3389/fnins.2024.1373515.}
+}
+
+% Verified against the arXiv abstract and the published journal record: title, all four
+% authors, venue, and DOI confirmed. Volume, issue, pages, and publication date confirmed
+% directly against the Crossref DOI registry record for 10.1109/TNNLS.2022.3147208 (volume
+% 34, issue 10, pp. 7921-7933, October 2023) -- the "2022" in the DOI string is IEEE's
+% Early Access year, not the final issue year; year below is corrected to match the
+% confirmed issue date rather than the DOI string. The 78.35% figure is the proposed CNN's
+% own cross-subject accuracy, not a metric attributed to the field generally.
+@article{cui2021drowsiness,
+  author  = {Cui, Jian and Lan, Zirui and Sourina, Olga and M{\"u}ller-Wittig, Wolfgang},
+  title   = {{EEG}-Based Cross-Subject Driver Drowsiness Recognition with an Interpretable
+             Convolutional Neural Network},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume  = {34},
+  number  = {10},
+  pages   = {7921--7933},
+  year    = {2023},
+  note    = {DOI: 10.1109/TNNLS.2022.3147208. Also arXiv:2107.09507.}
+}
+
+% Verified against the published journal record (ScienceDirect, article S001048252500959X):
+% title, all six authors, journal, volume, part, and article number confirmed directly.
+% Journal DOI not independently confirmed; arXiv DOI used as the confirmed identifier.
+@article{delpup2025partitioning,
+  author  = {{Del Pup}, Federico and Zanola, Andrea and Tshimanga, Louis Fabrice and
+             Bertoldo, Alessandra and Finos, Livio and Atzori, Manfredo},
+  title   = {The Role of Data Partitioning on the Performance of {EEG}-Based Deep Learning
+             Models in Supervised Cross-Subject Analysis: A Preliminary Study},
+  journal = {Computers in Biology and Medicine},
+  volume  = {196},
+  number  = {Part A},
+  pages   = {article 110608},
+  year    = {2025},
+  note    = {Also arXiv:2505.13021, DOI: 10.48550/arXiv.2505.13021.}
+}
+
+% Verified against the PubMed record (title, authors, venue, volume/pages, DOI); abstract
+% states that alpha oscillation changes reflect different levels of wakefulness, with a
+% parieto-occipital pattern linked to drowsiness. Full text not independently read.
+@article{knaut2019alpha,
+  author  = {Knaut, Paul and von Wegner, Frederic and Morzelewski, Astrid and Laufs, Helmut},
+  title   = {{EEG}-Correlated f{MRI} of Human Alpha ({D}e-){S}ynchronization},
+  journal = {Clinical Neurophysiology},
+  volume  = {130},
+  number  = {8},
+  pages   = {1375--1386},
+  year    = {2019},
+  note    = {DOI: 10.1016/j.clinph.2019.04.715}
+}
+
+% Verified against the PMC full text (PMC12845603): title, all seven authors, venue,
+% volume/issue/article number, and DOI confirmed. Workload classification confirmed
+% cross-subject (group shuffle split by subject, i.e. K-subject-out, Table 3).
+@article{fu2026inear,
+  author  = {Fu, Zhibo and So, Kam Pang and Wu, Xiaoli and Khotsaenlee, Arthit and
+             Wong, Savio W. H. and Tin, Chung and Chan, Rosa H. M.},
+  title   = {A Feasibility Study of Using an In-Ear {EEG} System for a Quantitative
+             Assessment of Stress and Mental Workload},
+  journal = {Sensors},
+  volume  = {26},
+  number  = {2},
+  pages   = {442},
+  year    = {2026},
+  note    = {DOI: 10.3390/s26020442.}
+}
+
+% Verified against the Crossref DOI registry record for 10.1109/TITS.2023.3345846: title,
+% all seven authors, journal, volume, issue, pages, and publication date confirmed
+% directly. Used to confirm CL-Drive's 256 Hz sampling rate against the source paper
+% (AUDIT.md, P20), not inferred from file timestamps alone.
+@article{angkan2024cldrive,
+  author  = {Angkan, Prithila and Behinaein, Behnam and Mahmud, Zunayed and Bhatti, Anubhav and
+             Rodenburg, Dirk and Hungler, Paul and Etemad, Ali},
+  title   = {Multimodal Brain--Computer Interface for In-Vehicle Driver Cognitive Load
+             Measurement: Dataset and Baselines},
+  journal = {IEEE Transactions on Intelligent Transportation Systems},
+  volume  = {25},
+  number  = {6},
+  pages   = {5949--5964},
+  year    = {2024},
+  note    = {DOI: 10.1109/TITS.2023.3345846. Also arXiv:2304.04273.}
+}

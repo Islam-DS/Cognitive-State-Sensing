@@ -1,0 +1,148 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Evaluation protocol changes apparent performance}
+\label{sec:res-gap}
+
+Subject-available (pooled) evaluation yielded higher balanced accuracy (BA) than subject-disjoint (LOSO) evaluation in all three datasets and both STEW task framings, with magnitudes that differed substantially across datasets.
+
+On SEED-VIG, mean BA was .655 under LOSO (chance .500) and .797 under pooled evaluation, a partition gap of $\Delta = +.143$ (95\% bootstrap CI [.094, .194]; Wilcoxon $p = 9.5\times10^{-6}$). The gap had the same direction in 20 of 21 subjects.
+
+On STEW under the rating framing, unit-level BA was .551 under LOSO and 1.000 under pooled evaluation, a group-level difference of $\Delta_{BA} = +.449$. This is not the quantity used for inference: a unit's balanced accuracy is not separately defined per subject, so the paired comparison instead uses each subject's own accuracy across their units, which averages .611 under LOSO and 1.000 under pooled (every subject reaches exact ceiling in the pooled arm); the resulting paired per-subject accuracy gap, on which the confidence interval and test are based (Section~\ref{sec:stats}), was $\Delta = +.389$ (95\% CI [.300, .478]; $p = 1.2\times10^{-7}$). Under the lo/hi framing, LOSO BA was .900 and pooled BA 1.000, giving $\Delta = +.100$ (95\% CI [.044, .167]; $p = .0027$). This $p$-value does not meet the Bonferroni threshold defined in Section~\ref{sec:stats} ($0.05/26 \approx 0.0019$) and is reported as an uncorrected result.
+
+On CL-Drive, LOSO BA was .408 (three-class chance .333) and pooled BA .562, giving $\Delta = +.154$ (95\% CI [.093, .211]; $p = .0005$). Subject-disjoint performance on this dataset was therefore above chance but modest, and the pooled estimate was higher by a margin comparable to that on SEED-VIG.
+
+Fig.~\ref{fig:gap} shows these paired LOSO-versus-pooled scores for every subject across all four dataset/framing combinations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_the_gap.pdf}
+\caption{Subject-available and subject-disjoint evaluation produce substantially different performance estimates on every dataset tested, in every label framing. Balanced accuracy of an identical gradient-boosted-tree baseline, evaluated two ways on the same features: leave-one-subject-out (LOSO) and stratified pooled cross-validation. Each point is one subject; thin lines connect the same subject's LOSO and pooled score; diamonds are the group mean $\pm$ 95\% CI; the dashed line is chance. (a) SEED-VIG, drowsy-vs-alert ($n=21$ subjects): 0.655 $\to$ 0.797, $\Delta=+0.143$ (95\% CI [0.094, 0.194]), $p=9.5\times10^{-6}$. (b) STEW, 3-level workload rating ($n=45$ subjects): unit-level BA 0.551 $\to$ 1.000 (group-level $\Delta_{BA}=+0.449$); the paired per-subject accuracy gap plotted here and used for the significance test was $\Delta=+0.389$ (95\% CI [0.300, 0.478]), $p=1.2\times10^{-7}$ (Section~\ref{sec:res-gap}); the pooled arm reaches exact ceiling. (c) STEW, rest-vs-task (lo/hi) framing of the same 45 subjects: 0.900 $\to$ 1.000, $\Delta=+0.100$ (95\% CI [0.044, 0.167]), nominal $p=0.0027$, labelled ``uncorrected'' rather than starred because it does not meet the Bonferroni threshold defined in Section~\ref{sec:stats}. (d) CL-Drive, 3-level cognitive load while driving, 4-channel consumer Muse hardware ($n=18$ subjects): 0.408 $\to$ 0.562, $\Delta=+0.154$ (95\% CI [0.093, 0.211]), $p=0.0005$.}
+\label{fig:gap}
+\end{figure}
+
+Across all comparisons, the subject-available arm produced higher apparent performance estimates than the subject-disjoint arm, while the magnitude of the difference varied by dataset and task framing. These results establish the evaluation gap but do not identify its source; later sections address the mechanism.
+
+Each of these four partition effects was re-tested directly on per-epoch (SEED-VIG, CL-Drive) or per-unit (STEW) binary correctness using a cluster-robust GEE and a sign-flip permutation test (Section~\ref{sec:stats}), rather than relying solely on the Wilcoxon test applied to the pre-aggregated per-subject summary above. Every effect remained significant and in the same direction under both methods ($p<10^{-6}$ by permutation in three of four cases, $p=.0038$ for STEW lo/hi), and the permutation test's observed mean differences exactly reproduced the paired per-subject figures already reported. STEW's GEE coefficients are not interpreted as effect sizes, because the pooled arm's exact ceiling puts the fit under perfect separation (Section~\ref{sec:stats}); the converged mixed-effects model is used there instead. Full numbers are in \texttt{DELTA\_LOG.md}.
+
+\subsection{Subject-specific information is highly recoverable}
+\label{sec:res-identity}
+
+To test whether subject identity is recoverable from the features used in the main SEED-VIG analysis, a 21-way subject-identity classifier was trained on the same band-power features and evaluated on a within-subject held-out split (every subject contributes epochs to both partitions). This is not a cross-subject evaluation. Identity was recovered with 99.3\% accuracy (balanced accuracy 99.3\%), far above both the uniform 21-way chance level of 4.8\% (1/21, the reference for balanced accuracy used throughout this study) and the majority-class baseline of 8.7\% (the largest subject's share of the test split, a distinct, raw-accuracy-appropriate quantity; Section~\ref{sec:stats}).
+
+The full result was not attributable to any single channel. Single-channel identity accuracy was highest for P2, P1, PZ, and CP2 (approximately 62--64\%). The six ear-adjacent channels (FT7, FT8, T7, T8, TP7, TP8) ranged from 49.8\% to 56.6\%, all below the strongest posterior channels. Combining all 17 channels reached 99.3\%. The signal was also broadband: a single frequency band across all channels gave approximately 92--98\%.
+
+Fig.~\ref{fig:identity} shows the full-feature result alongside this per-channel breakdown.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig5_identity_probe.pdf}
+\caption{Subject identity is almost perfectly recoverable from the exact features used for the vigilance task, and least recoverable from the ear-adjacent channels specifically. SEED-VIG, 21-way subject classification on the same band-power feature matrix used throughout, within-subject held-out epochs (not leave-one-subject-out --- the question is whether identity is recoverable at all). (a) Full 17-channel feature vector reaches 99.3\% accuracy against a uniform 21-way chance level of 4.8\% (1/21) and a majority-class baseline of 8.7\%. (b) Single-channel identity accuracy, every channel, sorted; the six ear-adjacent channels (teal: FT7, FT8, T7, T8, TP7, TP8) sit in the lower half of the ranking (49.8--56.6\%), each below every one of the four strongest channels (P1, P2, PZ, CP2, all parietal; 62--64\%), though several non-ear occipital and parieto-occipital channels show individually similar or lower accuracy, so the ear-adjacent set is not uniquely the weakest; the full 99.3\% emerges only from the combination across all 17. This motivates the block-split mechanism analysis (Fig.~\ref{fig:mechanism}): identity is not concentrated in a single channel or band, so isolating whether it, rather than temporal adjacency, drives the partition gap required a split design that holds identity constant while removing adjacency, not a channel-removal test.}
+\label{fig:identity}
+\end{figure}
+
+The identity task is separate from the vigilance task, and its accuracy is not comparable to the vigilance balanced accuracy reported above. What the result shows is that, under the same feature representation, subject-specific information is highly recoverable. Subject identity is therefore available to a classifier trained on pooled data, which makes it a plausible contributor to the pooled--LOSO gap in Section~\ref{sec:res-gap}. This experiment does not show that identity causes the gap; that requires the comparisons that follow.
+
+The lower identity accuracy of ear-adjacent channels should not be read as stronger vigilance information. It indicates only that these channels carry less recoverable subject-specific information, which may reduce one source of subject-specific signal without implying that vigilance-related signal is greater.
+
+\subsection{The gap is not explained by temporal adjacency alone}
+\label{sec:res-block}
+
+To partially distinguish subject availability from temporal adjacency, SEED-VIG was evaluated under three protocols with the same features and model. Mean BA was .655 under LOSO, .781 under block-pooled evaluation, and .797 under random-pooled evaluation. LOSO removes both subject availability and, between train and test, temporal adjacency. Random-pooled evaluation retains both. Block-pooled evaluation retains subject availability while grouping contiguous epochs into fixed blocks, reducing within-block temporal adjacency.
+
+Block-pooled BA exceeded LOSO BA by .127 (95\% bootstrap CI [.078, .179]; Wilcoxon $p = 3.1\times10^{-5}$). This recovers 89\% of the full random-pooled $-$ LOSO gap (.143), leaving block-pooled performance much closer to random-pooled than to LOSO.
+
+Fig.~\ref{fig:mechanism} shows all three conditions for every subject.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig3_mechanism.pdf}
+\caption{Reducing within-block temporal adjacency leaves the gap largely intact: subject-specific information, not only nearby-in-time epochs, contributes to what the pooled split exploits. SEED-VIG, same gradient-boosted-tree baseline and features as Fig.~\ref{fig:gap}, three splits holding different variables constant: leave-one-subject-out (no identity, no adjacency available to train on), block-pooled (subject identity available, 120-second contiguous blocks reduce the chance that a test epoch has a training epoch drawn from nearby in the same recording, though no buffer separates neighboring blocks, so adjacency is reduced rather than eliminated), and random-pooled (both available). LOSO 0.655; block-pooled 0.781, $\Delta$ from LOSO $=+0.127$ (95\% CI [0.078, 0.179]), $p=3.1\times10^{-5}$; random-pooled 0.797, $\Delta$ from LOSO $=+0.143$. Block-pooled recovers 89\% of the full random-pooled gap despite reducing near-epoch adjacency, and its 95\% CI overlaps substantially with random-pooled's. $n=21$ subjects, all three conditions.}
+\label{fig:mechanism}
+\end{figure}
+
+This pattern is consistent with subject availability being a major contributor to the pooled--LOSO gap, because most of the gap persisted when contiguous epochs were held out together. It does not show that temporal dependence is absent. The block-pooled design uses no temporal buffer between blocks, so epochs at block boundaries can remain adjacent to training epochs, and block length was fixed a priori without a sensitivity analysis. Block-pooled evaluation should therefore not be regarded as temporally independent, and the remaining 11\% of the gap cannot be attributed to any specific source.
+
+Nor does this comparison show that subject identity is the only mechanism, or identify a specific physiological source of the subject-specific information involved. It supports the narrower conclusion that, in SEED-VIG, the gap is not explained by within-block temporal adjacency alone and that subject-specific information is a plausible major contributor.
+
+A supplementary analysis tested the no-buffer limitation above directly, excluding epochs within a fixed temporal distance of each train/test block boundary (same blocks, features, and model). A 30-second buffer reduced block-pooled BA only modestly, from .781 to .771 ($\Delta$ from LOSO $=+.116$, 95\% CI [.069, .170]; $p=1.8\times10^{-5}$), recovering 82\% of the random-pooled $-$ LOSO gap, close to the 89\% recovered with no buffer, and leaving performance well above LOSO. Wider buffers could not be evaluated reliably with this fixed 120-second block size: a 60-second buffer collapsed per-subject test sets to a mean of 31 epochs, producing an unstable estimate (ten of 21 subjects scored a perfect 1.000) that is not treated as evidence either way, and 120- and 240-second buffers left no valid test data in any fold, because excluding a buffer this wide around a boundary consumes an entire block. This reflects how densely packed the boundaries are: 98.3\% of the within-recording block-to-block transitions in this design are themselves train/test boundaries under the five-fold block split, a design-structure observation rather than evidence of cause. The buffered analysis is therefore consistent with, but does not independently establish, subject availability as a major contributor, and it does not isolate temporal adjacency as a mechanism one way or the other beyond the one buffer width this design could sustain.
+
+A parallel block-pooled manipulation was also run on STEW (20-second, 5-epoch blocks, same definition as Methods~\ref{sec:protocols}), but it cannot test the same question: block-pooled BA stayed at exact ceiling (1.000) for both framings, identical to random-pooled, because STEW's pooled arm is already saturated by whole-recording label lookup (Section~\ref{sec:res-gap}) whether epochs are shuffled individually or kept in contiguous blocks. There is no room between block-pooled and random-pooled for a temporal-adjacency contribution to appear, so this comparison is reported for completeness rather than as evidence about mechanism. Separately, a 0.5-second-step overlapping-epoch arm (87.5\% overlap, the literature-standard epoching for STEW, Methods~\ref{sec:protocols}) was run to check whether finer epoching changes subject-disjoint performance: under LOSO, accuracy moved by $+0.033$ (95\% CI [.000, .078]; $p=.083$) for the rating framing and $-0.022$ (95\% CI [$-$.078, .033]; $p=.480$) for lo/hi, opposite in sign and non-significant in both cases, indicating no reliable overlap effect once partition leakage is absent.
+
+\subsection{The evaluation gap persists across model families}
+\label{sec:res-eegnet}
+
+To test whether the gap depends on the feature-based pipeline, the full 17-channel SEED-VIG comparison was repeated with EEGNet trained end-to-end on filtered signal. EEGNet reached a mean BA of .643 under LOSO and .762 under pooled evaluation, a partition gap of $+.119$ (95\% CI [.086, .154]; $p < .0001$). For comparison, the gradient-boosted-tree (GBT) pipeline gave .655 (LOSO) and .797 (pooled), a gap of $+.143$. The two model families therefore show the same direction of effect, with a somewhat smaller gap for EEGNet. The evaluation gap is not specific to the GBT pipeline in this dataset.
+
+Fig.~\ref{fig:modelrobust} shows the paired LOSO-versus-pooled scores for both model families.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig6_model_robustness.pdf}
+\caption{The partition gap is not specific to one feature representation. SEED-VIG, leave-one-subject-out vs.\ pooled cross-validation, same 21 subjects, two model families on the same task. (a) Band-power features with a gradient-boosted tree: 0.655 $\to$ 0.797, $\Delta=+0.143$, $p=9.5\times10^{-6}$. (b) EEGNet on raw filtered signal, no hand-built features: 0.643 $\to$ 0.762, $\Delta=+0.119$ (95\% CI [0.086, 0.154]), $p=1.9\times10^{-6}$. The gap is of comparable magnitude and significant for both model families; the LOSO ceiling itself did not rise (0.643 vs.\ 0.655, not significantly different), consistent with the observed level of subject-disjoint performance not being resolved by switching model families, though this does not by itself establish a task ceiling.}
+\label{fig:modelrobust}
+\end{figure}
+
+Subject-disjoint performance was similar across the two families (EEGNet .643, GBT .655). Under this study's preprocessing and label definition, changing model family therefore did not materially increase subject-independent performance. This is consistent with the observed level of subject-disjoint performance not being obviously resolved by switching model families, but it does not establish a task ceiling, and it does not show that the two models are equivalent or that representation and architecture are irrelevant. Only two model families were examined, both on SEED-VIG.
+
+EEGNet also detected a channel-location difference that GBT did not. With six channels, ear-adjacent BA was .659 and matched non-ear BA .607 (difference $+.052$, 95\% CI [.029, .076]; $p = .0004$). With two channels the values were .633 and .632 (difference $+.001$, 95\% CI [$-$.036, .039]; $p = .79$). This indicates that model sensitivity can affect whether an anatomical difference is detected; the channel-reduction results are reported in full in Section~\ref{sec:res-channels}.
+
+\subsection{Task framing changes apparent difficulty}
+\label{sec:res-framing}
+
+The same 45 STEW subjects were evaluated under two label definitions. Under the rating framing (three classes, low/moderate/high; 42/23/25 units, majority fraction 46.7\%), LOSO BA was .551. Under the lo/hi framing (binary rest versus task; 45/45 units, chance .500), LOSO BA was .900. Both pooled conditions reached BA 1.000, so the framings differed in subject-disjoint performance but not in pooled performance.
+
+Fig.~\ref{fig:framing} shows this alongside the partition effect for each framing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig2_framing_effect.pdf}
+\caption{The question asked can move the number by as much as, or more than, the split does. STEW, LOSO evaluation only, no partition leakage in either bar shown for the framing effect. The three bars show change in performance by distinct quantities, not one uniform metric: partition effect (pooled $-$ LOSO) is shown separately for each label framing, and the framing effect is a separate, descriptive group-level balanced-accuracy (BA) difference, the LOSO lo/hi BA minus the LOSO rating BA, same 45 subjects, same model. Partition effect, rating framing: $+0.389$, the paired per-subject accuracy gap on which that comparison's significance test is based ($p=1.2\times10^{-7}$); the corresponding group-level BA difference is larger, $+0.449$ (Section~\ref{sec:res-gap}). Partition effect, lo/hi framing: $+0.100$ (nominal $p=0.0027$, labelled ``uncorrected'' here because it does not meet the Bonferroni threshold defined in Section~\ref{sec:stats}; BA and paired per-subject accuracy coincide for this balanced binary framing). Framing effect, LOSO evaluation only: $+0.349$ (a descriptive group-level BA difference, not a partition effect and not itself tested here), larger than the partition effect on the easier (lo/hi) framing and close in size to, but not the same quantity as, the paired per-subject accuracy partition effect on the harder (rating) framing. The paired per-subject accuracy version of the framing effect ($+0.2889$, 95\% CI [0.2111, 0.3667], $p=8.9\times10^{-7}$) is the quantity on which Section~\ref{sec:res-framing}'s significance test is based; the $+0.349$ shown here is a separate descriptive statistic.}
+\label{fig:framing}
+\end{figure}
+
+The descriptive difference in LOSO BA between framings was .349. Because BA is a group-level statistic and cannot be paired by subject, the paired comparison used per-subject accuracy across each subject's units (Section~\ref{sec:stats}). Under LOSO this was .900 for lo/hi and .611 for rating, a paired difference of $+.2889$ (95\% CI [.2111, .3667]; Wilcoxon $p = 8.9\times10^{-7}$). The two figures differ because the rating framing's class imbalance affects raw accuracy differently from BA; both point in the same direction.
+
+The framing comparison was pre-specified to attribute apparent performance to its sources, but the direction and magnitude of the effect were not predicted in advance, and it is not presented as an a priori directional hypothesis.
+
+These results show that, in these STEW formulations, the choice of label definition changes the apparent difficulty of the subject-disjoint task, and therefore how a reported performance number should be interpreted. The two framings differ in several respects at once, including the number of classes, the class distribution, and whether the label derives from a self-report rating or from task condition, so the comparison does not identify which of these, or which physiological factor, accounts for the difference. The conclusion is restricted to these two STEW formulations and does not imply that three-class workload tasks are inherently harder.
+
+\subsection{Useful information survives channel reduction}
+\label{sec:res-channels}
+
+Under GBT with LOSO evaluation, mean BA across the seven pre-specified SEED-VIG montages (the full 17-channel set and the six anatomically defined ear-adjacent and matched non-ear subsets) lay between .645 and .665. The montages were fixed by anatomy before any experiment and were not selected from the data.
+
+Matched ear-adjacent and non-ear montages showed no statistically detectable difference. With two channels (T7/T8 versus O1/O2), $\Delta = -.017$ (95\% CI [$-$.047, .014]; $p = .338$); with six channels, $\Delta = +.014$ (95\% CI [$-$.017, .043]; $p = .179$). Reduction from the full montage also produced no detectable change: 17 channels versus ear-adjacent 2 channels, $\Delta = +.010$ (95\% CI [$-$.020, .038]; $p = .304$); versus non-ear 2 channels, $\Delta = -.007$ (95\% CI [$-$.044, .028]; $p = .865$); and versus ear-adjacent 6 channels, $\Delta = -.010$ (95\% CI [$-$.035, .016]; $p = .432$). These channel comparisons are exploratory (Section~\ref{sec:stats}).
+
+Reducing from 17 channels to two ear-adjacent channels therefore produced no detectable BA loss under this analysis. This absence of a detectable difference does not establish equivalence. The narrow range across montages may reflect preserved useful information, or limited sensitivity of the feature-based model and of a 21-subject sample to differences that exist; the confidence intervals do not exclude differences of a few BA points.
+
+The EEGNet analysis (Section~\ref{sec:res-eegnet}) qualifies the location comparison. With six channels, ear-adjacent BA was .659 versus .607 for the matched non-ear set ($\Delta = +.052$, 95\% CI [.029, .076]; $p = .0004$), a difference GBT did not detect, so whether a location effect is found depends on model sensitivity. With two channels, EEGNet gave .633 versus .632 ($\Delta = +.001$, 95\% CI [$-$.036, .039]; $p = .79$), consistent with the GBT result at that channel count.
+
+Fig.~\ref{fig:montage}a shows where these ear-adjacent and non-ear channels physically sit on the SEED-VIG montage, and Fig.~\ref{fig:earbud}a shows the EEGNet channel/location comparison discussed above.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig7_montage_schematic.pdf}
+\caption{Where the ear-adjacent and contrast channels physically sit on each montage used in this study. Schematic electrode layouts, approximate 10-20/10-10 positions viewed from above (nose up), not to clinical digitisation scale. (a) SEED-VIG's 17-channel research cap: the six ear-adjacent channels used throughout (teal: FT7, FT8, T7, T8, TP7, TP8) and the six-channel posterior/occipital contrast (amber: CP1, CP2, PO3, PO4, O1, O2); the remaining five channels (grey) were recorded but used in neither contrast set. (b) CL-Drive's 4-channel consumer Muse montage: the true behind-ear pair (teal: TP9, TP10) and the true frontal pair (amber: AF7, AF8), compared directly in Fig.~\ref{fig:earbud}b --- the only channel-location comparison in this study performed directly on consumer EEG hardware rather than on a research-cap electrode subset.}
+\label{fig:montage}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig4_earbud_channels.pdf}
+\caption{Two channels showed no detectable difference from the full montage in SEED-VIG; the consumer-hardware location comparison produced a higher behind-ear point estimate, but the confidence interval included zero. (a) SEED-VIG, EEGNet, leave-one-subject-out, 21 subjects, five channel/location conditions built from the 17-channel research montage. Ear-adjacent 6-channel vs.\ size-matched non-ear 6-channel: 0.659 vs.\ 0.607, $\Delta=+0.052$ (95\% CI [0.029, 0.076]), $p=0.0004$. The same comparison reduced to 2 channels each (T7/T8 vs.\ O1/O2): 0.633 vs.\ 0.632, $\Delta=+0.001$ (95\% CI [$-$0.036, 0.039]), $p=0.79$ (n.s.) --- the location effect detectable at six channels does not survive to earable-relevant scale on this constructed comparison. (b) CL-Drive, gradient-boosted-tree baseline, leave-one-subject-out, 18 subjects, on genuine 4-channel consumer Muse hardware. Behind-ear (TP9, TP10) vs.\ frontal (AF7, AF8): 0.400 vs.\ 0.352, $\Delta=+0.048$ (95\% CI [$-$0.001, 0.093]), nominal $p=0.038$, labelled ``uncorrected'' in the figure rather than starred. The confidence interval includes zero and the nominal $p$-value does not meet the Bonferroni threshold; this comparison is therefore not treated as evidence of behind-ear superiority. All four channels together are statistically indistinguishable from the behind-ear pair alone ($p=0.47$), not shown as a separate condition here.}
+\label{fig:earbud}
+\end{figure}
+
+Taken together, these results support the feasibility of substantial, earable-scale channel reduction in SEED-VIG, and indicate that any location effect depends on model and channel count. They are channel-reduction evidence from a research-cap dataset. SEED-VIG contains neither TP9/TP10 nor earbud hardware, so the results do not demonstrate performance of an earable device; hardware-based evidence is reported separately from CL-Drive in Section~\ref{sec:res-hardware}.
+
+\subsection{Evidence from genuine consumer hardware}
+\label{sec:res-hardware}
+
+CL-Drive was recorded on consumer Muse hardware (four EEG channels: TP9, AF7, AF8, TP10; TP9/TP10 behind the ear, AF7/AF8 frontal), unlike the SEED-VIG montages, which are anatomically defined subsets of a research-cap recording. It supplies the direct consumer-hardware evidence in this study. All analyses below use 18 usable participants on a three-class cognitive-load task (chance BA .333). The behind-ear and frontal channel positions are shown in Fig.~\ref{fig:montage}b, and the corresponding performance comparison in Fig.~\ref{fig:earbud}b.
+
+Under LOSO, mean BA with all four channels was .408, above chance (score-minus-chance 95\% CI [.044, .106]) but modest in absolute terms. Pooled evaluation gave .562, a partition gap of $\Delta = +.154$ (95\% CI [.093, .211]; Wilcoxon $p = .0005$), consistent with the evaluation gaps observed in the other datasets (Section~\ref{sec:res-gap}).
+
+Under LOSO, the behind-ear pair (TP9/TP10) reached BA .400 and the frontal pair (AF7/AF8) .352, a difference of $+.048$ (95\% CI [$-$.001, .093]; Wilcoxon $p = .038$). The confidence interval includes zero, the nominal $p$-value is uncorrected and above the Bonferroni threshold defined in Section~\ref{sec:stats}, and the sample is 18 participants, so this comparison is not treated as evidence that behind-ear placement is superior. Using all four channels (.408) did not detectably improve on the two behind-ear channels (difference $+.008$, 95\% CI [$-$.015, .030]; $p = .47$).
+
+These results provide cautious evidence that useful subject-disjoint information is available from two behind-ear channels on consumer hardware, with no detectable gain from adding frontal channels. They do not establish that behind-ear placement is superior to frontal placement or that the two configurations are equivalent, and they do not demonstrate commercial earbud readiness, real-time performance, or generalization to other devices or tasks.

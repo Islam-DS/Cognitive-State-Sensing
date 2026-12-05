@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+
+% Journal-neutral skeleton (per project decision: no venue selected yet -- see
+% docs/audit_checklist_answers.md, section A). All presentation (page geometry, type,
+% heading/caption style, header/footer, title-block and abstract layout) lives in
+% journal_neutral_style.sty; swap that one file for a venue's own class later without
+% touching this file or any section content.
+\usepackage{journal_neutral_style}
+\usepackage{orcidlink}
+
+\graphicspath{{../figures/}} % existing, previously-generated figure files; see figures/README.md
+
+\bibliographystyle{apalike}
+
+\title{Honest Evaluation of EEG-Based Vigilance and Mental Workload \\ for Earable-Compatible Sensing}
+\author{Md. Mahbubul Islam~\orcidlink{0009-0009-1910-1980}\thanks{Corresponding author. Email: islam\_md\_mahbubul@live.kaznu.kz} \\ Al-Farabi Kazakh National University}
+\date{}
+
+\begin{document}
+
+\maketitle
+\ppHeadRule
+
+\begin{abstract}
+Reported classification performance for EEG-based vigilance and mental workload estimation is often high, but such estimates depend on evaluation design in ways that are not always made explicit. This study examines how subject availability during training, temporal adjacency between training and test data, task/label definition, model family, and channel configuration affect reported performance across three datasets, including one recorded on consumer hardware. Vigilance (SEED-VIG) and workload (STEW, CL-Drive) classification was evaluated under subject-available (pooled) and subject-disjoint (leave-one-subject-out, LOSO) protocols, an intermediate block-pooled protocol that reduces temporal adjacency while retaining subject availability, a subject-identity classification probe, gradient-boosted-tree and EEGNet models, and reduced-channel configurations including behind-ear and frontal pairs on consumer Muse hardware. Pooled evaluation produced consistently higher balanced accuracy (BA) than LOSO evaluation: SEED-VIG (.797 vs.\ .655), STEW under a three-class rating framing (1.000 vs.\ .551), STEW under a binary lo/hi framing (1.000 vs.\ .900), and CL-Drive (.562 vs.\ .408). Subject identity was recoverable from the same SEED-VIG features at 99.3\% accuracy against 8.7\% chance, and block-pooled evaluation recovered about 89\% of the random-pooled--LOSO gap, without establishing temporal independence or a single causal mechanism. The partition gap persisted with EEGNet (.762 vs.\ .643). The two STEW label formulations, built from the same subjects, produced markedly different LOSO performance. A two-channel ear-adjacent SEED-VIG configuration showed no detectable BA loss relative to the full montage, while consumer hardware achieved above-chance LOSO performance without a definitive location advantage. These findings indicate that reported EEG performance is substantially dependent on evaluation protocol and task definition, and that subject-disjoint evaluation, task/label construction, and channel configuration should be reported explicitly when such performance is interpreted or compared.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliography{references}
+
+\end{document}

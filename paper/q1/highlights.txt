@@ -1,0 +1,5 @@
+Method-by-protocol interaction defined as a contrast with an exact decomposition
+A single variance ratio decides whether random-intercept intervals err up or down
+All 25 dataset-method pairs from 6 EEG datasets fall on the conservative side
+Preregistered: alignment cut accuracy on new subjects; pooled scores missed it
+The loss holds for band-power decoders, not for tangent-space models or EEGNet

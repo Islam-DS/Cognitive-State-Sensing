@@ -1,0 +1,8 @@
+wisdm {'subjects_released': 50, 'subjects_with_every_class': 45, 'windows': 15781, 'features': 91, 'classes': 18, 'chance': 0.05555555555555555}
+  none pooled seed 0: mean BA 0.871
+  none pooled seed 1: mean BA 0.869
+  none pooled seed 2: mean BA 0.870
+  none pooled seed 3: mean BA 0.872
+  none pooled seed 4: mean BA 0.763
+  none loso seed 0: mean BA 0.634
+wisdm {'pooled_mean_ba': 0.8491340463537905, 'loso_mean_ba': 0.6337486714121668, 'passed': True, 'failed': None}

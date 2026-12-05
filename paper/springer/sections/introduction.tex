@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+Models built on physiological data are evaluated by cross-validation, and how the data are split decides which population the score refers to. When each subject contributes many correlated epochs, a split that pools epochs across subjects measures performance on people the model has already seen; a split that holds out whole subjects measures performance on new people. That the first is optimistic is well documented \citep{saeb2017,kapoor2023,brookshire2024,delpup2025}.
+
+Less is known about how the choice of protocol interacts with the methods being evaluated. Subject-alignment methods such as Euclidean alignment (EA) \citep{he2020} and Riemannian re-centering \citep{zanini2018} exist to help a decoder generalise to new people, yet they are usually judged under one protocol at a time. Whether a method's benefit survives a change of protocol is a statement about the difference between two effects, and such a difference needs a test of its own \citep{gelman2006,nieuwenhuis2011}.
+
+Figure~\ref{fig:interaction}a shows why this matters. On a driving-vigilance dataset with $n = 17$ subjects, EA left pooled accuracy unchanged (\nCaoPooledNone{} without, \nCaoPooledEA{} with alignment), so a pooled evaluation would call it harmless. Under leave-one-subject-out (LOSO) evaluation, accuracy fell from \nCaoLosoNone{} to \nCaoLosoEA{}, and it fell for 15 of the 17 subjects. On workload data the same method produced the opposite pattern, a large pooled gain with almost no change for new subjects (Figure~\ref{fig:interaction}b).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_interaction.pdf}
+\caption{Two routes to the same negative contrast. Mean per-subject balanced accuracy with 95\% subject-bootstrap intervals under pooled and LOSO evaluation, without alignment (grey) and with EA (blue). (\textbf{a}) Driving vigilance, the primary dataset: alignment lowers subject-disjoint accuracy only. (\textbf{b}) Workload (COG-BCI, set~(a)): alignment raises pooled accuracy far more than subject-disjoint accuracy. In both panels the gap widens, $\theta < 0$; only the two effects tell the cases apart.}
+\label{fig:interaction}
+\end{figure}
+
+The paper makes three contributions.
+\begin{itemize}
+\item \textbf{An estimand with a readable decomposition} (Section~\ref{sec:theory}). The contrast $\theta$ equals the method's subject-disjoint effect minus its pooled effect, so $-\theta$ is the error a pooled evaluation makes about the method. The result concerns only per-subject scores, so it holds for any model and any grouping unit.
+\item \textbf{The direction in which the usual analysis errs} (Sections~\ref{sec:theory} and~\ref{sec:simulation}). The random-intercept mixed model returns the paired estimate exactly, but, building on classical results for pooled error terms \citep{boik1981,gurka2011}, its interval is conservative or anti-conservative according to one variance ratio $\rho$. All \nCovPairs{} dataset--method pairs of this study fall on the conservative side, where the random-intercept model needs a median of \nSsRatioMedian{} times as many subjects as the paired test.
+\item \textbf{A preregistered loss that pooled evaluation hides} (Section~\ref{sec:application}). EA before a band-power decoder widens the gap through a loss on new subjects.
+\end{itemize}
+
+Neither a difference-in-differences contrast nor a ladder of protocols is new \citep{jeong2026,pandilova2026}, and the bias of pooled error terms under nonsphericity is classical \citep{box1954,boik1981,gurka2011}. What this paper adds is to treat the method-by-protocol interaction as an estimand with explicit inference, to state which way the standard analysis errs and where real evaluation data lie, and to document, under preregistration, a standard method whose harm to new users a pooled evaluation did not register.

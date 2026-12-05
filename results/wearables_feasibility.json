@@ -1,0 +1,102 @@
+{
+  "label": "feasibility gate, arm without standardisation only; DEVIATIONS.md 23",
+  "wesad": {
+    "subjects_released": 15,
+    "subjects_with_every_class": 15,
+    "windows": 1015,
+    "features": 63,
+    "classes": 2,
+    "chance": 0.5,
+    "pooled_mean_ba": 0.9921932298047319,
+    "loso_mean_ba": 0.846044282842595,
+    "loso_minus_chance": [
+      0.3460442828425952,
+      0.2621834154010106,
+      0.4166805537088092
+    ],
+    "candidates_chosen": {
+      "loso": {
+        "0": 0,
+        "1": 0,
+        "2": 3,
+        "3": 4,
+        "4": 4,
+        "5": 1,
+        "6": 3
+      },
+      "pooled": {
+        "0": 4,
+        "1": 2,
+        "2": 8,
+        "3": 11,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "passed": false,
+    "failed": "pooled accuracy at the ceiling"
+  },
+  "uci_har": {
+    "subjects_released": 30,
+    "subjects_with_every_class": 30,
+    "windows": 10299,
+    "features": 561,
+    "classes": 6,
+    "chance": 0.16666666666666666,
+    "pooled_mean_ba": 0.9935120308115455,
+    "loso_mean_ba": 0.9563204468279763,
+    "loso_minus_chance": [
+      0.7896537801613097,
+      0.772555213202407,
+      0.8048221648380172
+    ],
+    "candidates_chosen": {
+      "loso": {
+        "0": 2,
+        "2": 7,
+        "5": 20,
+        "6": 1
+      },
+      "pooled": {
+        "0": 2,
+        "2": 23,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "passed": false,
+    "failed": "pooled accuracy at the ceiling"
+  },
+  "wisdm": {
+    "subjects_released": 50,
+    "subjects_with_every_class": 45,
+    "windows": 15781,
+    "features": 91,
+    "classes": 18,
+    "chance": 0.05555555555555555,
+    "pooled_mean_ba": 0.8703052527848438,
+    "loso_mean_ba": 0.7036941462900471,
+    "loso_minus_chance": [
+      0.6481385907344915,
+      0.6049927998722578,
+      0.6860484673887377
+    ],
+    "candidates_chosen": {
+      "loso": {
+        "0": 18,
+        "1": 1,
+        "2": 2,
+        "3": 24
+      },
+      "pooled": {
+        "0": 0,
+        "1": 0,
+        "2": 3,
+        "3": 22
+      }
+    },
+    "passed": true,
+    "failed": null
+  }
+}

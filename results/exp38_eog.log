@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "G:\Cognitive State Sensing\experiments\exp38_bbbd_pilot.py", line 128, in <module>
+    main()
+    ~~~~^^
+  File "G:\Cognitive State Sensing\experiments\exp38_bbbd_pilot.py", line 68, in main
+    names, x = load(f)
+               ~~~~^^^
+  File "G:\Cognitive State Sensing\experiments\exp38_bbbd_pilot.py", line 49, in load
+    eog = pd.read_csv(f.parent.parent / "beh" / name, sep="	", header=None).to_numpy()
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python314\Lib\site-packages\pandas\io\common.py", line 765, in get_handle
+    handle = gzip.GzipFile(  # type: ignore[assignment]
+        filename=handle,
+        mode=ioargs.mode,
+        **compression_args,
+    )
+  File "C:\Python314\Lib\gzip.py", line 208, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Datasets\\BBBD\\experiment2\\sub-21\\ses-02\\beh\\sub-21_ses-02_task-stim03_recording-eog_physio.tsv.gz'

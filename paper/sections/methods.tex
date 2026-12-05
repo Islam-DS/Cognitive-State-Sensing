@@ -1,0 +1,107 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study design}
+
+This study tests whether apparent EEG vigilance/workload performance changes when subject availability during training is controlled, separating that effect from two related factors: temporal adjacency between training and test data, and task framing. Two protocols recur throughout: subject-available (pooled) evaluation, in which epochs from a subject can appear on both sides of a split stratified on the label rather than on subject identity; and subject-disjoint (leave-one-subject-out, LOSO) evaluation, in which all epochs from a subject are held out together. A third, block-pooled protocol keeps subject availability while reducing within-block temporal adjacency between training and test data. Channel reduction is tested by restricting the feature set to smaller electrode subsets before any protocol is applied.
+
+\begin{itemize}
+  \item \textbf{RQ1 (Evaluation):} How much does subject availability in the training set alter apparent EEG vigilance/workload performance?
+  \item \textbf{RQ2 (Mechanism):} What source of information explains the difference between subject-available and subject-disjoint evaluation?
+  \item \textbf{RQ3 (Earable sensing):} How far can EEG sensing be reduced toward earable-scale channel counts without losing useful subject-independent information?
+\end{itemize}
+
+\subsection{Datasets}
+
+\begin{table}[h]
+\centering
+\caption{Datasets. BA chance is the balanced-accuracy chance level, $1/K$ for $K$ classes.}
+\label{tab:datasets}
+\small
+\begin{tabular}{lllllll}
+\toprule
+Dataset & Subjects & Channels & Rate & Epoch & Label & BA chance \\
+\midrule
+SEED-VIG & 21 (23 rec.) & 17 & 200 Hz & 8 s & PERCLOS $\geq 0.5$ & 1/2 \\
+STEW & 45 & 14 & 128 Hz (nominal) & 4 s & rating (3-class) / lo-hi & 1/3 or 1/2 \\
+CL-Drive & 18 (of 21) & 4 & 256 Hz (inferred) & 10 s & load (3-class) & 1/3 \\
+CLARE & excluded & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{SEED-VIG.} The 23 recordings correspond to 21 unique subjects (subjects 4 and 5 each recorded twice); splits group on the numeric subject identifier so both sessions stay together. Each recording has 17 channels (FT7, FT8, T7, T8, TP7, TP8, CP1, CP2, P1, PZ, P2, PO3, POZ, PO4, O1, OZ, O2) at 200 Hz, in 885 non-overlapping 8-s epochs aligned to PERCLOS. PERCLOS is continuous; the 0.5 binary threshold is a decision of this study, not the source convention (a 0.35/0.70 tertile scheme). EOG is present but unused. No NaNs or flat channels were found. The reference-electrode scheme cannot be determined from the stored files.
+
+\textbf{STEW.} Forty-eight subjects have signal (96 files); 45 have a rating and form the analysis cohort (subjects 5, 24, and 42 lack ratings and are excluded). Each recording has 14 channels at 128 Hz; the stored files carry no sample-rate field, but 128 Hz is confirmed directly against the original dataset paper \citep{lim2018stew}, not merely inferred from file length. The core analysis uses 4-s non-overlapping epochs; a separate arm with a 0.5-s step (87.5\% overlap) is used only for the overlap comparison. Two framings are evaluated: the 1--9 rating binned 1--3 low, 4--6 moderate, 7--9 high, and a binary lo/hi (rest versus task) label. Labels are constant within a recording, so the inferential unit is the subject-condition pair: $45 \times 2 = 90$ units (42/23/25 under rating, majority fraction 46.7\%; 45/45 under lo/hi, 50\%). Units from the same subject are not independent and are handled accordingly (Section~\ref{sec:stats}).
+
+\textbf{CL-Drive.} Of 21 participants, three (1629, 1744, 1868) lack entire complexity levels and are excluded, leaving 18. Two further participants with localized NaN blocks are retained, dropping only affected epochs. Data come from a consumer Muse headband (TP9, AF7, AF8, TP10; 256 Hz, confirmed directly against the original dataset paper \citep{angkan2024cldrive} rather than inferred from timestamps alone). Only EEG is used; ECG, EDA, and gaze are never used. Epochs are 10 s, aligned to the label cadence across nine complexity levels; the 1--9 rating is binned low/mid/high as in STEW. TP9/TP10 are behind-ear and AF7/AF8 frontal.
+
+\textbf{CLARE.} Excluded: 24 participants are documented but only 20 are on disk (19 with EEG), with missing sessions and substantial NaN blocks, and no consistent inclusion rule or label definition could be established.
+
+\subsection{Preprocessing}
+
+\textbf{Feature-based (GBT) pipeline, all datasets:} raw signal $\rightarrow$ epoching $\rightarrow$ Welch PSD $\rightarrow$ band power $\rightarrow$ $\log_{10}$ $\rightarrow$ gradient-boosted trees. No band-pass filter, notch filter, ICA, artifact rejection, re-referencing, baseline correction, feature scaling, or feature selection is applied. The pipeline is identical across pooled and LOSO arms; only the split differs.
+
+\textbf{EEGNet pipeline, SEED-VIG only:} raw signal $\rightarrow$ one zero-phase FIR band-pass filter (0.5--45 Hz) applied to each continuous recording $\rightarrow$ epoching $\rightarrow$ per-channel z-scoring $\rightarrow$ EEGNet. Z-score statistics come from the current fold's training portion only (after the validation carve-out in Section~\ref{sec:protocols}) and are applied unchanged to validation and test data. No notch filter (the upper cutoff lies below mains frequency), ICA, EOG regression, bad-epoch rejection, augmentation, or class weighting is used. Input has shape (\texttt{n\_epochs}, \texttt{n\_channels}, \texttt{n\_times}), float32, and does not include the Welch features.
+
+\subsection{Feature extraction}
+
+Band power uses \texttt{scipy.signal.welch} with a Hann window and 50\% segment overlap (scipy defaults), 2-s sub-windows (\texttt{nperseg = min(n\_samples, sample\_rate $\times$ 2)}). Power is summed over half-open bands $[\text{low}, \text{high})$: delta 1--4, theta 4--8, alpha 8--13, beta 13--30, gamma 30--45 Hz:
+\begin{equation}
+P_{e,c,b} = \sum_{f \in [\text{low}_b,\, \text{high}_b)} \mathrm{PSD}_{e,c}(f), \qquad X_{e,c,b} = \log_{10}\!\left(P_{e,c,b} + 10^{-12}\right).
+\end{equation}
+Features are channel-major (all five bands per channel): $17 \times 5 = 85$ (SEED-VIG), $14 \times 5 = 70$ (STEW), $4 \times 5 = 20$ (CL-Drive).
+
+\subsection{Gradient-boosted trees}
+
+\texttt{HistGradientBoostingClassifier(max\_iter=200, random\_state=0)} with all other scikit-learn 1.8.0 defaults (learning rate 0.1, \texttt{max\_leaf\_nodes} 31, \texttt{max\_depth} None, \texttt{min\_samples\_leaf} 20, L2 regularization 0). No hyperparameter tuning was performed. All GBT experiments use the single fixed seed \texttt{random\_state=0}; no multi-seed check was run.
+
+The default \texttt{early\_stopping="auto"} enables early stopping only above 10{,}000 training samples (confirmed directly against the installed scikit-learn 1.8.0): in effect, SEED-VIG (20{,}355 epochs) trained with early stopping enabled, while STEW's core analysis ($\sim$3{,}552 epochs) and CL-Drive (2{,}762 epochs) trained without it, an inconsistency across datasets that the original analysis did not control for. A sensitivity check re-ran every headline partition-gap comparison with \texttt{early\_stopping} fixed explicitly to \texttt{True} and to \texttt{False}: the largest resulting change in balanced accuracy was .015 (CL-Drive, pooled arm), and no reported partition gap changed direction or qualitative size under either setting (full table in \texttt{DELTA\_LOG.md}). The headline results reported throughout this paper use the original \texttt{auto} setting; both explicit settings are reported as a transparency check, not as a replacement for it.
+
+\subsection{EEGNet}
+
+Braindecode 1.8.1 EEGNet with library defaults, unsearched: $F_1=8$, $D=2$, $F_2=16$, kernel length 64, depthwise kernel length 16, pooling 4/8, dropout 0.25, ELU, batch-norm momentum 0.01 and epsilon 0.001. Training: Adam (learning rate $10^{-3}$, weight decay 0, no scheduler), batch size 64, cross-entropy loss, maximum 150 epochs, early stopping on validation loss (patience 20). No class weighting or augmentation. All models are trained from scratch.
+
+\subsection{Evaluation protocols}
+\label{sec:protocols}
+
+All splitters run through one shared harness.
+
+\textbf{Pooled:} \texttt{StratifiedKFold} (5 folds, \texttt{shuffle=True}, \texttt{random\_state=0}), stratified on the label at the epoch level. Predictions are collected out-of-fold before subject- or unit-level scoring.
+
+\textbf{LOSO:} \texttt{LeaveOneGroupOut} on the true subject identifier, so sessions of a repeated subject stay together. The held-out subject is never used for training or tuning, and \texttt{assert\_group\_disjoint} checks each fold.
+
+\textbf{Block-pooled:} contiguous epochs within each recording are grouped into fixed blocks (SEED-VIG 120 s = 15 epochs; STEW 20 s = 5 epochs), and \texttt{GroupKFold} (5 folds) holds out entire blocks. This reduces within-block temporal adjacency between training and test data while retaining subject availability. No temporal buffer separates neighboring blocks, so epochs at block boundaries may remain adjacent to training epochs and block-pooled evaluation does not eliminate temporal dependence; block length was fixed a priori and not varied. A recording's final shorter block is retained.
+
+A supplementary analysis, reported in Section~\ref{sec:res-block}, widened this comparison by excluding epochs within a fixed temporal buffer of each train/test block boundary, using the same SEED-VIG blocks, GBT pipeline, features, and labels. Only a 30-second buffer produced a usable comparison; a 60-second buffer left per-subject test sets too small to trust, and 120- and 240-second buffers left no valid test data in any fold, because the fixed 120-second block size cannot absorb a buffer approaching its own length.
+
+\textbf{EEGNet validation:} in LOSO, four training subjects per fold are set aside for early stopping using a seeded \texttt{default\_rng(seed)} draw, disjoint from the remaining training subjects and the test subject; in the pooled arm, 20\% of each fold's training epochs are set aside (epoch-level). Test data are never used in this inner split.
+
+\textbf{STEW unit-level scoring.} For unit $u=(s,c)$, subject $s$ and condition $c \in \{\text{lo}, \text{hi}\}$ (the rating framing changes only the label), epoch-level probability vectors $p_{u,j}$ are averaged over the $M_u$ epochs of the unit,
+\begin{equation}
+\bar{p}_u = \frac{1}{M_u} \sum_{j=1}^{M_u} p_{u,j}, \qquad \hat{y}_u = \arg\max_k \bar{p}_{u,k}.
+\end{equation}
+All STEW scores are computed over these units (at most 90), not epochs.
+
+\subsection{Channel configurations}
+
+Seven SEED-VIG montages were fixed before any experiment, by anatomy rather than data. Ear-adjacent: 6 (FT7, FT8, T7, T8, TP7, TP8), 4 (T7, T8, TP7, TP8), 2 (T7, T8). Matched non-ear: 6 (CP1, CP2, PO3, PO4, O1, O2), 4 (PO3, PO4, O1, O2), 2 (O1, O2). The full 17-channel set is the seventh. O1/O2 serve as a posterior reference because posterior alpha activity varies with wakefulness level \citep{knaut2019alpha}. Channel selection is fixed and independent of folds. CL-Drive montages, compared under LOSO only, are all four channels, behind-ear (TP9, TP10), and frontal (AF7, AF8). SEED-VIG contains neither TP9/TP10 nor earbud hardware.
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+
+The primary metric is balanced accuracy,
+\begin{equation}
+\mathrm{BA} = \frac{1}{K} \sum_{k=1}^{K} \mathrm{Recall}_k,
+\end{equation}
+equal to (Sensitivity + Specificity)/2 for binary tasks. It is used because per-subject class balance on SEED-VIG varies widely (positive fraction about 8--84\% at the 0.5 threshold). Its chance level is $1/K$, the reference in all figures. The majority-class (raw-accuracy) baseline is a distinct quantity that depends on label distribution (46.7\% for STEW rating; 50.9\% for CL-Drive overall, 1405 of 2762 epochs) and is not used as the BA reference.
+
+The unit of inference is the subject (SEED-VIG, CL-Drive) or subject-condition unit (STEW). Paired comparisons use per-subject differences, with 95\% bootstrap confidence intervals (10,000 resamples, percentile method, resampling subjects with replacement; STEW group-level intervals resample subjects together with their units) and two-sided Wilcoxon signed-rank tests. For STEW, paired tests use per-subject accuracy across that subject's units, since group-level BA is not defined per subject. The partition gap is $\Delta_{\text{partition}} = \mathrm{BA}_{\text{pooled}} - \mathrm{BA}_{\text{LOSO}}$.
+
+STEW's per-subject accuracy is built from only two units (one \emph{lo}, one \emph{hi}) and so takes only the values $\{0, .5, 1\}$ under the rating framing and $\{.5, 1\}$ under lo/hi (AUDIT.md, P14): a severely discretized sample on which Wilcoxon's normal approximation is a poor fit. Every partition-gap comparison was therefore re-run using two additional, assumption-light methods operating directly on per-epoch (SEED-VIG, CL-Drive) or per-unit (STEW) binary correctness rather than a pre-aggregated per-subject summary: a generalized estimating equation (binomial family, exchangeable within-subject correlation, clustered by subject -- the population-averaged analogue of a mixed model with a random subject intercept, reported as primary because it fit reliably on every dataset tried) and a sign-flip permutation test on the paired per-subject summary (10,000 resamples), which makes no distributional assumption at all. A true mixed-effects model (variational Bayesian binomial GLM with a random subject intercept) was also attempted as a secondary cross-check; it converged for CL-Drive and both STEW framings but did not converge for SEED-VIG, which is reported rather than concealed. Under STEW's pooled arm, which reaches exact ceiling (Section~\ref{sec:res-gap}), the GEE's maximum-likelihood coefficient is driven to a large, not-meaningfully-interpretable magnitude by perfect separation, a known property of this class of model rather than an error; its $p$-value remains directionally informative and the converged mixed GLM gives the more interpretable effect size there. Every partition effect was significant and in the same direction under every method that produced an interpretable result, and every permutation-test point estimate exactly reproduced the already-reported paired difference; full results are in \texttt{DELTA\_LOG.md} and \texttt{results/exp12\_*\_stats.json}. These methods triangulate, rather than replace, the Wilcoxon/bootstrap results reported throughout this paper.
+
+Twenty-six distinct paired comparisons were considered for multiplicity assessment, and no multiplicity correction was applied. Against a conservative Bonferroni threshold of $0.05/26 \approx 0.0019$, the SEED-VIG partition gap ($p = 9.5\times10^{-6}$), STEW rating partition gap ($p = 1.2\times10^{-7}$), CL-Drive partition gap ($p = 5.3\times10^{-4}$), and SEED-VIG block-versus-LOSO comparison ($p = 3.1\times10^{-5}$) remain below this threshold, whereas the STEW lo/hi partition gap ($p = .0027$) does not. Channel-level comparisons are treated as exploratory, and the supplementary buffered block-pooled comparison (Section~\ref{sec:res-block}) is treated the same way and is not included in this count. No corrected $p$-values are reported.
+
+\subsection{Reproducibility}
+
+Environment: Python 3.14.0, MNE 1.13.0, scikit-learn 1.8.0, SciPy 1.16.3, NumPy 2.3.4, pandas 2.3.3, PyTorch 2.13.0+cu126, Braindecode 1.8.1, CUDA 12.6, NVIDIA RTX 3050 Laptop GPU (6 GB). Eight experiment scripts share one evaluation harness and write per-subject or per-unit CSV/JSON results, from which figures are generated. No hyperparameter search was run, and no negative result was intentionally withheld. The codebase is under version control with a pinned dependency manifest recording the package versions above; regeneration of the full pipeline from a clean environment has not yet been independently verified end to end (Section~\ref{sec:limitations}).

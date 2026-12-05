@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\textbf{Supplementary Table S1.} REFORMS checklist for machine-learning-based science (Kapoor et al., \emph{Science Advances} 2024, 10, eadk3452), completed for ``Asymptotic Coverage of Random-Intercept Wald Intervals for the Interaction in Complete Two-by-Two Repeated-Measures Designs''. Item texts are shortened as in Table~2 of the REFORMS article. Sections refer to the article; files refer to the repository \url{https://github.com/Islam-DS/Cognitive-State-Sensing}.
+
+\medskip
+\small
+\begin{longtable}{@{}p{0.07\linewidth}p{0.36\linewidth}p{0.51\linewidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Requirement} & \textbf{Where and how it is addressed} \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Module 1. Study goals}} \\
+1a & Population or distribution about which the claim is made & Drivers in a simulated sustained-attention task meeting a pre-declared inclusion rule (Section 4.1); the estimand is a population mean over subjects (Definition 1). \\
+1b & Motivation for that population & Vigilance decoding is a standard target of subject alignment (Section 1); the inclusion rule keeps drivers with both classes. \\
+1c & Motivation for the use of ML & The question concerns how evaluation protocols judge ML methods (Section 1). \\
+\multicolumn{3}{@{}l}{\textbf{Module 2. Computational reproducibility}} \\
+2a & Datasets with link or DOI & Data Availability Statement; \texttt{DATASETS.md}. \\
+2b & Code with link or version & Repository above; preregistered code frozen at tag \texttt{pipeline-frozen-v1}. \\
+2c & Computing infrastructure & \texttt{README.md} and \texttt{reproduce.sh}: CPU only, laptop; software versions in Section 4.1 and \texttt{requirements.txt}. \\
+2d & README with instructions & \texttt{README.md}. \\
+2e & Reproduction script & \texttt{reproduce.sh} regenerates every result, table, figure and quoted number and checks each against a SHA-256 manifest. \\
+\multicolumn{3}{@{}l}{\textbf{Module 3. Data quality}} \\
+3a & Data sources, collection and annotation & Section 4.1 and Appendix B (Table A1); \texttt{docs/dataset\_audit.md}. \\
+3b & Sampling frame & Participants of each public dataset as released (Section 4.1, Appendix B). \\
+3c & Usefulness of the data for the task & Section 4.1: behavioural (reaction-time) labels of drowsiness following Cui et al. (2023); workload levels set by design. \\
+3d & Outcome variable, definition and statistics & Section 4.1 (alert/drowsy rule); class counts per subject in \texttt{results/scored\_epochs\_per\_subject.csv}. \\
+3e & Sample size and outcome frequencies & Section 4.1 (17 of 27 drivers); Appendix B (Table A1); \texttt{results/scored\_epochs\_per\_subject.csv}. \\
+3f & Missing data & Trials with intermediate reaction times are unlabelled by design, and drivers without ten epochs of each class are excluded (Section 4.1); missing ratings and incomplete recordings of other datasets in \texttt{docs/dataset\_audit.md}. \\
+3g & Representativeness of the sample for the claim & Limited: the inclusion rule favours drivers whose state changed (Sections 4.1 and 5.3). \\
+\multicolumn{3}{@{}l}{\textbf{Module 4. Data preprocessing}} \\
+4a & Excluded samples and rationale & Inclusion rule declared before labels were read (Section 4.1; \texttt{results/cao\_inclusion.json}). \\
+4b & Impossible or corrupt samples & No artefact rejection was applied (Sections 4.1 and 5.3); channel checks in \texttt{docs/dataset\_audit.md}. \\
+4c & All transformations from raw data & Section 4.1 (filter, epochs, band power, alignment); code in \texttt{src/}. \\
+\multicolumn{3}{@{}l}{\textbf{Module 5. Modeling}} \\
+5a & Description of all models & Section 4.1 (gradient-boosted trees); Section 4.3 (logistic regression on band power; tangent-space logistic regression). \\
+5b & Justification of model types & A fixed, untuned baseline isolates the effect of the protocol (Section 4.1); further decoders test generality (Section 4.3). \\
+5c & Evaluation method, splits and folds & Protocols in Section 4.1; ladder in Remark 2; split assertions in code. \\
+5d & Model selection & None: every classifier uses fixed settings. \\
+5e & Hyperparameter tuning & None (Section 4.1). \\
+5f & Appropriate baselines & No-alignment arm of every contrast; baselines without EEG (time on task, per-subject class prior; Sections 4.2 and 5.4). \\
+\multicolumn{3}{@{}l}{\textbf{Module 6. Data leakage}} \\
+6a & Preprocessing and modeling use training data only & Every fitted step is inside the training fold, with one declared exception: alignment uses the test subject's unlabelled epochs, a transductive evaluation (Section 4.1); EA-rest uses only a never-scored prefix. \\
+6b & Dependencies between training and test data & This is the subject of the paper: pooled versus subject-disjoint splits (Section 2), with code asserting that no subject crosses a LOSO split. \\
+6c & Legitimacy of features & Band power only; time on task tested as a baseline; features related to ocular and muscle activity checked by dropping bands and channels (Appendix C). \\
+\multicolumn{3}{@{}l}{\textbf{Module 7. Metrics and uncertainty}} \\
+7a & Metrics and their suitability & Per-subject balanced accuracy, robust to class imbalance (Equation 1). \\
+7b & Uncertainty estimates & 95\% subject-bootstrap intervals and paired $t$ intervals (Sections 2.3 and 3). \\
+7c & Choice and assumptions of tests & Sign-flip permutation test (symmetry assumption), Holm for the secondary family (Section 2.3); calibration and size checked by simulation (Section 3). \\
+\multicolumn{3}{@{}l}{\textbf{Module 8. Generalizability and limitations}} \\
+8a & External validity & Further datasets, with mixed results (Section 4.5; Appendix B). \\
+8b & Contexts where findings may not hold & Covariance-based decoders, other vigilance data, online references, in-ear devices (Sections 4.3, 5.2 and 5.3). \\
+\bottomrule
+\end{longtable}
+
+\end{document}

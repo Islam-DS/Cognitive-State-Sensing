@@ -1,87 +1,381 @@
 {
+ "figures/diagnostic/cl_drive_plot.png": {
+  "sha256": "519697e198083a8c6bb98f8021fc18c9ed5c1017a64d03d4c8a03e16943c6060",
+  "bytes": 42912,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/exp04_channel_reduction_plot.png": {
+  "sha256": "9a27016eef40f7e610b62b3fdc9a2c716f7fdc35a566cd37defcc1bf6aaa1464",
+  "bytes": 66823,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/exp04_gbt_vs_eegnet_plot.png": {
+  "sha256": "3ce642e3463aa23060cd599aca472ec146756291a442eb3afa432a82b86411fb",
+  "bytes": 34461,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/exp04_stopping_epoch_hist.png": {
+  "sha256": "eb2adbbcc7c5ef5cda055c38e3582c1f528f7b3ccfa6738fb6adb86e28dfbfc3",
+  "bytes": 38984,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/seed_vig_channel_reduction_plot.png": {
+  "sha256": "eaf3e60452040272b2b9bc4bbf769bcadc8fbfa967a8f7cd0a8ea17ca1dd3554",
+  "bytes": 58994,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/seed_vig_identity_probe_plot.png": {
+  "sha256": "fde4dfe2193f94ed16b800c38d86ba4d8c1f76d2864454b9c42eceba6d865606",
+  "bytes": 84087,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/seed_vig_partition_gap_plot.png": {
+  "sha256": "4a00d1aec76fcae115e89a78dc50c498151907c52de67fbef7dc050b1d28e909",
+  "bytes": 140295,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/diagnostic/stew_partition_gap_plot.png": {
+  "sha256": "42783a716e44406c3bb3278c8cee764702fd8219b634ffa2a54e6149bf79f12b",
+  "bytes": 41917,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:36+00:00"
+ },
+ "figures/exp09_buffered_temporal.pdf": {
+  "sha256": "370cdc560cbb48313e224c7f138effafdefc480f656e41852636291ec3fe17f7",
+  "bytes": 33692,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/exp09_buffered_temporal.png": {
+  "sha256": "0b48805423309892a7f1b90bb42117de3a4c433b639c94134039363a2e2f90e6",
+  "bytes": 121355,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig1_the_gap.pdf": {
+  "sha256": "3d08cf9de47bfde1eadeadb5c9f2246720e11ba8262e45a2891855bd0764ab98",
+  "bytes": 50012,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig1_the_gap.png": {
+  "sha256": "ce8e7c9b389f92677495d179b98190f03ba7347b6df16782f05a726cc1c15cfc",
+  "bytes": 309149,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig2_framing_effect.pdf": {
+  "sha256": "191ca6837824c907c6779f79211bb315a27b537dabd82d6d6ab37637e8dcfb29",
+  "bytes": 31123,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig2_framing_effect.png": {
+  "sha256": "3694febf33ec2594bc45c642ee610dc34a661572d6b10d3a55f8c73e89c74b26",
+  "bytes": 97157,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig3_mechanism.pdf": {
+  "sha256": "ca39783881290cefa0c52e9184d41253d2d9539b8919405b50e73148d494b91a",
+  "bytes": 38531,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig3_mechanism.png": {
+  "sha256": "1b550fabc5a8ec9364fff7f0e0d14f31582354eb788792315451257c394cc028",
+  "bytes": 207509,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig4_earbud_channels.pdf": {
+  "sha256": "83db9c64b4940869f45cbff0e6fd73fc0137c8f239e6f9b24760637e1e76e4a3",
+  "bytes": 47343,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig4_earbud_channels.png": {
+  "sha256": "f8f7f117640e9fc780505d24c571cf0b23cfd85f36c878258915e8772dbf2ce8",
+  "bytes": 427061,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig5_identity_probe.pdf": {
+  "sha256": "14af47d4009576da5134a77a990c3fca0fe11a3c566f9d337afa2b609351a8c0",
+  "bytes": 45625,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig5_identity_probe.png": {
+  "sha256": "0eeca4bc1cdc481445b10b40c62581806371d023f7f31435eeb5c26d30eb3328",
+  "bytes": 159342,
+  "writer": "legacy",
+  "commit": "legacy@2ce53ee",
+  "written": "2026-10-11T20:37:37+00:00"
+ },
+ "figures/fig6_model_robustness.pdf": {
+  "sha256": "9ae0c23d7ce7d5d2d345883a898cb72fb668bf97921c40ec8c0d889f7427d634",
+  "bytes": 36381,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:38+00:00"
+ },
+ "figures/fig6_model_robustness.png": {
+  "sha256": "a4212996c21441a1ae548186918a0ccddca459a5512bd2b11ad3805391603de8",
+  "bytes": 258644,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:38+00:00"
+ },
+ "figures/fig7_montage_schematic.pdf": {
+  "sha256": "e243cc1b7f0d757530a0edf89e490ece90328ad120cd55552b83467910992093",
+  "bytes": 36231,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:38+00:00"
+ },
+ "figures/fig7_montage_schematic.png": {
+  "sha256": "e610377eac1daeb6cd8cb454f9f51f8b75b6717fe57b8e10c9d6fbb5c55c6daf",
+  "bytes": 174334,
+  "writer": "legacy",
+  "commit": "legacy@e90354c",
+  "written": "2026-10-11T20:37:38+00:00"
+ },
+ "paper/mathematics/figures/fig_coverage.pdf": {
+  "sha256": "326496272c74e0bb52ff98dfeb43af714ff9c76669a920fb8a7e75fb181ec469",
+  "bytes": 24536,
+  "writer": "exp31_coverage_theory.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T01:46:36+00:00"
+ },
+ "paper/mathematics/figures/fig_forest.pdf": {
+  "sha256": "8b924b649a75b947af78a37a509670ee12844a4e01852144ad4e340f69a63698",
+  "bytes": 34917,
+  "writer": "exp30_mathematics_outputs.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T11:41:16+00:00"
+ },
+ "paper/mathematics/figures/fig_interaction.pdf": {
+  "sha256": "c45b2557984968f03e64e976660735a518fb2845b128ee303679190834a5ca8a",
+  "bytes": 20573,
+  "writer": "exp30_mathematics_outputs.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T11:41:15+00:00"
+ },
+ "paper/mathematics/figures/fig_sample_size.pdf": {
+  "sha256": "1b51eb1f8b3d9fb00c63560ce690a4a7275e725748b390da4a1f45f73477a1e0",
+  "bytes": 17810,
+  "writer": "exp35_sample_size.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T01:46:32+00:00"
+ },
+ "paper/mathematics/figures/fig_simulation.pdf": {
+  "sha256": "ca65db56748bd63bb3a6c7eba0584cf837bc33ea1307764fbbecf10590cce3a5",
+  "bytes": 21965,
+  "writer": "exp30_mathematics_outputs.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T11:41:15+00:00"
+ },
+ "paper/mathematics/numbers_extra.tex": {
+  "sha256": "68afa33ab07689dc99442f5aea56e41e5b847183786b4c0434a6102cc02266b4",
+  "bytes": 5114,
+  "writer": "exp30_mathematics_outputs.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T11:41:14+00:00"
+ },
+ "paper/mathematics/tables/simulation.tex": {
+  "sha256": "344693f91186c25313934d9b0984bd32edf5566a033fbe87e4d268fb879789c1",
+  "bytes": 1520,
+  "writer": "exp30_mathematics_outputs.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T11:41:15+00:00"
+ },
  "paper/v2/figures/fig1_cao_paired_slopes.pdf": {
   "sha256": "5cf2a0eaab162931fc8dfd0afdba8be97409897821b1cce03f36f7e7f2014251",
   "bytes": 24786,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:13+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:49+00:00"
  },
  "paper/v2/figures/fig3_cao_baselines.pdf": {
   "sha256": "180533ea42abd5da5e73296c7e0bb65824e1a0b03e2a59ab9716ed5cb2e5c3c4",
   "bytes": 17876,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:14+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:55+00:00"
  },
  "paper/v2/figures/fig5_replication.pdf": {
   "sha256": "60e7d5123cce9ee14a95b2d34fc6a6c86419f27d94b659f14c96b06336f44264",
   "bytes": 18544,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:14+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:52+00:00"
  },
  "paper/v2/figures/fig_effects.pdf": {
   "sha256": "4033f329f290014e358542e281eb5816d5294f466dc96cfe64116aa5b2e946f2",
   "bytes": 18379,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:13+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:50+00:00"
  },
  "paper/v2/figures/fig_overview.pdf": {
   "sha256": "336ec03a65a499bc28c089d57f9ffebc80794abd3f1cfb1af178c81b5163779e",
   "bytes": 26460,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:15+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:58+00:00"
  },
  "paper/v2/figures/fig_protocols.pdf": {
   "sha256": "cc2acd741b81e4914f1363b9c9fbb042f4c02ae22ac03302f0238d2b583d5202",
   "bytes": 22087,
   "writer": "exp20_paper_figures.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:13+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:48+00:00"
  },
  "paper/v2/numbers.tex": {
   "sha256": "a26d4d587532085f75ec14b594d79e7b0db1f97e7442a3a423f3edbd069b0a07",
   "bytes": 11752,
   "writer": "exp21_paper_numbers.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:16+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:34:01+00:00"
  },
  "paper/v2/tables/master_summary.tex": {
   "sha256": "3696bac7e38eb98dc021e54981500336cda5dc07c089b11f9fe674e3374b671a",
   "bytes": 5522,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:09+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:43+00:00"
  },
  "paper/v2/tables/protocol_effects.tex": {
   "sha256": "0cb032a0e219fd7179166a50926997c9f1670985a8ed787a120ecef793a8804e",
   "bytes": 1460,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:10+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:43+00:00"
  },
  "paper/v2/tables/replication.tex": {
-  "sha256": "69631b0ec9578ec63eea345f24d94e9b1a488663d42fd42ad37a8a41cfa9a0be",
-  "bytes": 2197,
+  "sha256": "0442eea53544994294ccbc8f673ace07b177ffb2c553297842a885750f4148f7",
+  "bytes": 2279,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:09+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:43+00:00"
  },
  "paper/v2/tables/secondary_family.tex": {
-  "sha256": "14185842c1cde03af411d3cc9cbd5d95413caec27a196f447f8dbd9e0a1e2f8b",
-  "bytes": 1668,
+  "sha256": "75ce31fad4fb76c3f776fced9a70c6984e62bac794a8c8a5ee6c8f09ee60f401",
+  "bytes": 1750,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:09+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:43+00:00"
  },
  "paper/v2/tables/section10.tex": {
-  "sha256": "a20aff21e75ded32c70aefaba406d3d389aca4e3f327bae1ff7805e749b10c84",
-  "bytes": 2302,
+  "sha256": "618bd36645bde6bb58ad11bf5a9f45b850777449d34bb85973bd1562ba1da0ce",
+  "bytes": 2384,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:10+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:43+00:00"
+ },
+ "results/bbbd_bipolar.json": {
+  "sha256": "cc22c2b8f5b3eeeb7010ce2f7aba064f8a3174c966ef01ae911c01ca6a348c14",
+  "bytes": 2249,
+  "writer": "exp40_bbbd_bipolar.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-29T04:19:52+00:00"
+ },
+ "results/bbbd_corrca.json": {
+  "sha256": "6e980033b079d99e0a82536eb06fc25a80cc0b3e8a40da935ffe00bf739fd6c0",
+  "bytes": 825,
+  "writer": "exp43_bbbd_corrca.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-03T17:20:54+00:00"
+ },
+ "results/bbbd_eegnet.json": {
+  "sha256": "cf627a74704080fa4dec37b712ace5d80c25365084814d430b997ae414d5a264",
+  "bytes": 437,
+  "writer": "exp44_bbbd_eegnet.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-03T18:55:09+00:00"
+ },
+ "results/bbbd_foldwise.json": {
+  "sha256": "a571141a17e78dc79859fb70c48ff2d9bcb08979dc396a9b79933996de2efe5c",
+  "bytes": 3090,
+  "writer": "exp47_bbbd_foldwise.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-05T11:11:14+00:00"
+ },
+ "results/bbbd_full.json": {
+  "sha256": "abda4b3ae0243d2b0dec0bb6ff1a42d3a8d8276d6c22129a5eae0d3c0e936d4e",
+  "bytes": 5215,
+  "writer": "exp39_bbbd_full.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-28T20:25:59+00:00"
+ },
+ "results/bbbd_omission.json": {
+  "sha256": "267079d71789ce736efb0f5d1b18497425d93ec3f59db4d89ad87f8594fed991",
+  "bytes": 923,
+  "writer": "exp48_bbbd_omission.py",
+  "commit": "5c14029+dirty",
+  "written": "2026-12-05T13:22:21+00:00"
+ },
+ "results/bbbd_pilot_exp2.json": {
+  "sha256": "3dbc21c33ec37e066b94f3c8dfe5e86e967b130e8e7b7f8cf6ddccddeddecad0",
+  "bytes": 7305,
+  "writer": "exp38_bbbd_pilot.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-28T05:58:40+00:00"
+ },
+ "results/bbbd_pilot_exp2_eog.json": {
+  "sha256": "02066ea99815ab3426bd5e748b28c8a535c2d7c8ed6f09dc8c4410b122355c7e",
+  "bytes": 6974,
+  "writer": "exp38_bbbd_pilot.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-28T06:05:41+00:00"
+ },
+ "results/bbbd_practical.json": {
+  "sha256": "7d532db702d5cf191e353974c5af906fb7d2c79ba741b579d34a7d7df973c895",
+  "bytes": 4424,
+  "writer": "exp41_bbbd_practical.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-03T11:45:12+00:00"
+ },
+ "results/bbbd_reference.json": {
+  "sha256": "9c54ca5637861250f0fc01cf24d809c046463f9acc41a3424b6ffac09e50c05b",
+  "bytes": 4252,
+  "writer": "exp45_bbbd_reference.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-04T06:49:30+00:00"
+ },
+ "results/bbbd_reference_montages.json": {
+  "sha256": "3e5d3758ecc11e0bf4c3d4b2a0ecff7aee129e15fae514e34da9ca4d841083b2",
+  "bytes": 1711,
+  "writer": "exp46_bbbd_reference_montages.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-12-04T06:15:17+00:00"
  },
  "results/cao_inclusion.json": {
   "sha256": "818d56cb1942f35bf94e7b326c7dae8af32f95b0abfc053ebef219599265a2cd",
@@ -124,6 +418,34 @@
   "writer": "exp18_cogbci_replication.py",
   "commit": "cea5519",
   "written": "2026-10-13T09:28:44+00:00"
+ },
+ "results/coverage_theory.json": {
+  "sha256": "4fdf361df3202ff7970e997c9d3b072bf797045a1a579906ab3e6073bf4f823a",
+  "bytes": 19832,
+  "writer": "exp31_coverage_theory.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T01:46:35+00:00"
+ },
+ "results/decoders_mechanisms_cao.json": {
+  "sha256": "80ce3c57428046a63eebec75c3828e2c5925c57688e853fc6c0f9cbf930c902d",
+  "bytes": 5384,
+  "writer": "exp29_decoders_mechanisms.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-03T20:42:38+00:00"
+ },
+ "results/eegnet_cao.json": {
+  "sha256": "2eeedaa8cbd8bdb84ef1c4f7a98552b56030cb0400c21c0c63728b0fac370cf9",
+  "bytes": 2846,
+  "writer": "exp32_eegnet_cao.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-07T07:26:56+00:00"
+ },
+ "results/eegnet_tuned_cao.json": {
+  "sha256": "d1f02628d407207b0f147689a73cc37de6ed207ef3a5c96be351fce0548eeaf1",
+  "bytes": 4236,
+  "writer": "exp34_eegnet_tuned.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-25T10:13:47+00:00"
  },
  "results/exp04_channel_reduction_plot.png": {
   "sha256": "9a27016eef40f7e610b62b3fdc9a2c716f7fdc35a566cd37defcc1bf6aaa1464",
@@ -356,12 +678,19 @@
   "commit": "21bdd2d",
   "written": "2026-10-12T22:26:41+00:00"
  },
+ "results/online_ea_cao.json": {
+  "sha256": "1596c46cd513daa7fff526439bb9b975a4b299814664f96e717d7b9af644b9f0",
+  "bytes": 3891,
+  "writer": "exp33_online_ea.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T02:03:02+00:00"
+ },
  "results/paper_master_summary.csv": {
   "sha256": "120b4948c3fd63bcefb84589861c65250c2602f6d1e6a804524f7a483d96f34f",
   "bytes": 14714,
   "writer": "exp19_paper_tables.py",
-  "commit": "52f43f8",
-  "written": "2026-10-25T20:02:09+00:00"
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-05T16:33:42+00:00"
  },
  "results/posthoc_alignment_cao.json": {
   "sha256": "2dfc57cdf9f8934d7da2a36bda12e100a527fa502eb1c6d4e7638a5efd3b3958",
@@ -376,6 +705,13 @@
   "writer": "exp16_posthoc_alignment.py",
   "commit": "689692d",
   "written": "2026-10-12T21:00:43+00:00"
+ },
+ "results/regularised_ea_cao.json": {
+  "sha256": "cef9298b3727c8c21104cc6c851935e4519f8e4a25ac95bc95db9590d49d3ae1",
+  "bytes": 5951,
+  "writer": "exp37_regularised_ea.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T18:53:17+00:00"
  },
  "results/review_checks.json": {
   "sha256": "0ca5d0456010a59472a2c3dfef481d00c16e6c32e9a298cd13698ec319ac9f6c",
@@ -433,12 +769,19 @@
   "commit": "9cbead4",
   "written": "2026-10-12T21:16:27+00:00"
  },
+ "results/sample_size.json": {
+  "sha256": "cb036fe1f973607df908eb8d8f900635934b1f124209f478d00beb12731de6a9",
+  "bytes": 13073,
+  "writer": "exp35_sample_size.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T01:46:31+00:00"
+ },
  "results/scored_epochs_per_subject.csv": {
   "sha256": "3ff163705e8a967012000282a0d480c58083bf7ec52d82e3401f4902ec8410e7",
   "bytes": 3166,
   "writer": "check_numbers.py",
-  "commit": "52f43f8+dirty",
-  "written": "2026-10-25T20:00:55+00:00"
+  "commit": "5c14029+dirty",
+  "written": "2026-12-05T13:45:03+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",
@@ -474,6 +817,13 @@
   "writer": "legacy",
   "commit": "legacy@e90354c",
   "written": "2026-10-11T20:37:35+00:00"
+ },
+ "results/seed_vig_ear_ladder.json": {
+  "sha256": "ee0c0390724b58d1045461da631da3697c8beb362e426454e57b93ae41d69550",
+  "bytes": 979,
+  "writer": "exp49_seed_vig_ear_ladder.py",
+  "commit": "5c14029+dirty",
+  "written": "2026-12-05T13:44:21+00:00"
  },
  "results/seed_vig_identity_probe_plot.png": {
   "sha256": "011f57063c863908e2b128f86691254af27244ed31a08e07574c561c5079abdd",
@@ -552,6 +902,13 @@
   "commit": "legacy@2ce53ee",
   "written": "2026-10-11T20:37:36+00:00"
  },
+ "results/simulation_operating_characteristics.json": {
+  "sha256": "86b222df29cfa5bb22dc84f9d9f33d9051edc28db2bcfc81ec6d6e67e6241a5b",
+  "bytes": 16810,
+  "writer": "exp28_simulation.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-03T20:23:30+00:00"
+ },
  "results/stew_partition_gap_per_subject.csv": {
   "sha256": "b707ec3e63d2146ec48bea248be0a1013cd0e99377835c3139ac2fbe1a9deabc",
   "bytes": 1651,
@@ -572,5 +929,47 @@
   "writer": "exp05_stew_partition_gap.py",
   "commit": "21bdd2d",
   "written": "2026-10-12T22:14:54+00:00"
+ },
+ "results/wearables_feasibility.json": {
+  "sha256": "ba960c9956dafdc629ae0671ff514860a2070146ba8100c8aec324ddc7aaf2bb",
+  "bytes": 2197,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T06:05:33+00:00"
+ },
+ "results/wearables_theta.json": {
+  "sha256": "f6855fc8ebb77655ed847fbac16aa3767163662f530b947ef977b771d28bee06",
+  "bytes": 1449,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T09:38:06+00:00"
+ },
+ "results/wearables_uci_har_none_per_subject.csv": {
+  "sha256": "bbf29e0d7565adbae651e699c4180b0c3c0ae648a3b8070c311a185b2fcb3ac6",
+  "bytes": 5708,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T10:26:42+00:00"
+ },
+ "results/wearables_wesad_none_per_subject.csv": {
+  "sha256": "678dbf570ed7421d9f4f01609bb0163df31e20259af4fc59804d2a6656805a41",
+  "bytes": 2451,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-24T02:35:11+00:00"
+ },
+ "results/wearables_wisdm_none_per_subject.csv": {
+  "sha256": "b55507b7eab3169df52c597300e50395ce536f0f881f2e22e2c29a1fe840ace2",
+  "bytes": 10428,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T06:05:33+00:00"
+ },
+ "results/wearables_wisdm_per_subject.csv": {
+  "sha256": "2addab4df184053143e0fd02508490810b8e0735eca28b867d74b94e4c72d093",
+  "bytes": 20000,
+  "writer": "exp36_wearables.py",
+  "commit": "52f43f8+dirty",
+  "written": "2026-11-26T09:38:06+00:00"
  }
 }

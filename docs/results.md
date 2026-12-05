@@ -581,3 +581,124 @@ classification is plausible and appears in two different pieces of evidence, but
 been shown cleanly at the exact scale and on the exact hardware that would settle it beyond
 reasonable doubt. A larger genuinely-consumer-earbud dataset is what would close that gap,
 not a fourth reanalysis of either of these two.
+
+## BBBD Experiments 2 to 5: ISC, attention and quiz performance (2026-11-29)
+
+Script: `experiments/exp39_bbbd_full.py`. Output: `results/bbbd_full.json` and `results/bbbd_isc_{ear2,ear6,full64}.csv`. The plan was fixed after the Experiment 2 pilot and before Experiments 3 to 5 were loaded. Preprocessing was identical in every experiment: 1–45 Hz band-pass, notch filters at 16 and 32 Hz, least-squares regression of the six EOG channels, and ISC computed at 32 Hz. The 27 Experiment 2 recordings without EOG were left out.
+
+The primary test asks whether a student's ISC tracks their quiz accuracy. Both measures are centred within experiment and video. Each subject is one unit, giving 146 subjects. The test was run at T7/T8. It was positive: Spearman ρ = 0.24, p = 0.0034. Treating each subject-video row as a unit gives ρ = 0.14 (p = 0.0008, n = 567). The per-experiment subject-level ρ was 0.38, 0.03, 0.24 and 0.18 for Experiments 2 to 5, so Experiment 3 shows no association at the ear pair.
+
+| Montage | ρ, subject level (p) | Attentive − distracted ISC [95% CI], Wilcoxon p, n = 57 | Decoding BA, pooled → LOSO |
+|---|---|---|---|
+| T7/T8 | 0.24 (0.003) | +0.042 [0.034, 0.050], 5e-10 | 0.65 → 0.58 |
+| Six ear-adjacent | 0.23 (0.005) | +0.039 [0.031, 0.046], 3e-10 | 0.70 → 0.60 |
+| All 64 | 0.21 (0.010) | +0.023 [0.019, 0.027], 2e-10 | 0.83 → 0.60 |
+
+The ear-adjacent channels lose nothing against the full montage on either ISC measure. Training-free ISC separates attentive from distracted viewing in 93% of subjects. Supervised decoding of the same contrast on unseen subjects stays near 0.6 at every montage, while pooled evaluation inflates it by up to 0.23 at 64 channels.
+
+These results carry four limits:
+- The effect is modest. A ρ of about 0.2 describes the group and does not predict individual students.
+- The attentive-versus-distracted contrast is confounded with session order and with a dual arithmetic task.
+- ISC needs a reference group that watched the same video.
+- A loader warning reported that physical range was undefined in one Experiment 5 file, so its signals may be in digital units. ISC and the EOG regression are scale-invariant, and Experiment 5 is not used for decoding, so this does not affect the results above.
+
+### Local bipolar derivations (exp40, 2026-11-29)
+
+This test removes the recording reference, which can carry activity from distant scalp sites into T7 and T8. Each signal is the difference between two neighbouring ear-adjacent electrodes, which is what an earbud measures. Preprocessing and the tests are those of exp39. The primary derivation was fixed before running: T7−TP7 and T8−TP8, with ISC averaged over the two.
+
+| Derivation | ρ, subject level (p), n = 146 | ρ by experiment (2, 3, 4, 5) | Attentive − distracted [95% CI], p, share of subjects positive |
+|---|---|---|---|
+| T7−TP7, T8−TP8 (primary) | 0.22 (0.007) | 0.25, 0.44, 0.18, 0.21 | +0.024 [0.018, 0.031], 3e-9, 89% |
+| FT7−TP7, FT8−TP8 | 0.17 (0.039) | 0.16, 0.47, 0.20, 0.03 | +0.040 [0.031, 0.049], 2e-10, 93% |
+| T7−T8, cross-head | 0.23 (0.006) | 0.41, 0.38, 0.23, 0.02 | +0.079 [0.066, 0.092], 1e-10, 98% |
+
+The effect survives with the reference removed. The primary bipolar derivation is positive in all four experiments, including Experiment 3, where the referenced T7/T8 estimate had been near zero. One recording (Experiment 4, sub-29, ses-02) has flat ear derivations and gives undefined ISC; it is excluded from the subject means, and the row-level correlation is therefore not reported. These are laboratory gel electrodes at earable-plausible positions; this is not an earbud recording.
+
+### Practical analyses on the bipolar derivations (exp41, 2026-12-03)
+
+Script: `experiments/exp41_bbbd_practical.py`. Output: `results/bbbd_practical.json`.
+
+| | Single-ear pairs T7−TP7, T8−TP8 | Two-ear T7−T8 |
+|---|---|---|
+| Attention, new students, ISC threshold (LOSO BA) | 0.63 [0.59, 0.67] | 0.79 [0.75, 0.83] |
+| Attention, new students, trained GBT on same derivation (LOSO BA) | 0.54 [0.50, 0.57] | 0.58 [0.54, 0.62] |
+| Same GBT, pooled CV | 0.62 | 0.62 |
+| ISC BA with 1 / 2 / 5 / 10 / 20 co-viewers | 0.54 / 0.57 / 0.61 / 0.64 / 0.64 | 0.67 / 0.72 / 0.77 / 0.79 / 0.78 |
+| Quiz ρ with 1 / 2 / 5 / 10 / 20 co-viewers | 0.15 / 0.22 / 0.24 / 0.23 / 0.23 | 0.15 / 0.20 / 0.23 / 0.24 / 0.23 |
+| ISC BA in 30 / 60 / 120 s windows | 0.60 / 0.61 / 0.62 | 0.66 / 0.69 / 0.72 |
+| ISC drop, repeat viewing (Exp 5, both attentive) | 0.018 [0.012, 0.025] | 0.039 [0.030, 0.049] |
+| ISC drop, attentive to distracted (Exp 2–3) | 0.024 [0.018, 0.030] | 0.079 [0.066, 0.092] |
+| Distraction drop exceeds repeat drop (Mann–Whitney p) | 0.38 | 5e-5 |
+
+The repeat-viewing control changes which attention claim can be made. With the two-ear derivation, the drop under distraction is about twice the drop from simply watching again, a significant excess. With the single-ear pairs the two drops cannot be told apart, so the attentive-versus-distracted contrast on a single ear cannot be attributed to attention rather than repetition.
+
+The attention claim is therefore restricted to the two-ear derivation, which a pair of earbuds provides. The quiz association holds on both derivations and is not affected by this confound, because every subject in a test cell watched in the same session.
+
+Two caveats apply to the control. First, Experiment 5's second viewing followed a monetary incentive, which may have raised attention. The repeat drop may then underestimate a pure repetition effect. Second, Experiment 5 differs from Experiments 2 and 3 in subjects and partly in videos.
+
+The two-ear derivation was a secondary derivation in exp40's plan, fixed before running. The single-ear pairs were the primary.
+
+Practical figures for the two-ear derivation:
+- Five co-viewers recover almost all of the attention and quiz signal.
+- One minute of viewing reaches a balanced accuracy of 0.69.
+
+## BBBD: 64-channel CorrCA benchmark, EEGNet and time course (exp43, exp44)
+
+64-channel CorrCA, filters fitted without the student (leave-one-student-out within each
+experiment; gamma 0.5; three components): quiz association rho .30 (p = .0002, n = 146; per
+experiment .46, .52, .24, .13); attentive minus distracted ISC .193 [.169, .219], positive for 98%
+of students; new-student attention classification .84 [.80, .87]. The two-ear derivation (.79,
+rho .23) retains about 85% of the above-chance accuracy and three quarters of the quiz
+association. A trained decoder on the same 64 channels reached .60 on new students, so the
+spatial filter that generalises is the shared stimulus-locked response, not a per-person
+spectral pattern.
+
+Two-ear ISC in 30 s windows (5 s steps), Experiments 2 and 3: attentive above distracted in 88%
+of 563 windows; per video 55% to 100%.
+
+EEGNet results are added below once exp44 completes.
+
+EEGNet (exp44), two-ear T7-T8, raw 4 s epochs at 128 Hz, fixed defaults: new students .53
+[.50, .56] (median stopping epoch 45), pooled CV grouped by recording .52 [.50, .54]. The deep
+network does not learn attentive versus distracted viewing from one derivation under either
+split, while two-ear ISC reaches .79.
+
+## BBBD: attentive reference, EOG ablation and dependence (exp45, exp46)
+
+Every attention figure now uses a reference of other participants' first, attentive viewing.
+Two-ear T7-T8: attentive minus distracted .061 [.048, .074], positive for 89%, permutation p .001
+(minimum attainable); new-viewer balanced accuracy .72 [.68, .77], cluster bootstrap [.65, .78].
+Unlabelled reference .69 [.64, .74]; condition-specific reference .79 (uses the label). Without EOG
+regression: .70 [.65, .75], difference .058, quiz rho .22 (p .008), ratio 2.2. Repetition drop
+.032 [.021, .044], ratio 1.9 [1.2, 3.4] (cluster), Mann-Whitney p .009. Quiz rho .23, cluster
+[.05, .38], permutation p .008. Reference size k = 1, 2, 5, 10, 20: .61, .66, .69, .71, .72.
+Windows 30, 60, 120 s: .62, .65, .66. Time course: attentive above distracted in 86% of windows
+averaged over videos (32% to 100% per video).
+
+Other montages, same reference: single ear .62 [.58, .66]; 64-channel average (average reference)
+.70 [.66, .75], quiz rho .27; CorrCA .78 [.73, .82], difference .154. Participants: ages 18 to 57,
+61% self-described students; one Experiment 2 participant (sub-16) has EEG but no quiz record.
+
+## BBBD: references rebuilt inside each fold (exp47)
+
+With every reference built from training participants only, new-viewer balanced accuracy is
+two-ear .73 [.68, .78] (cluster bootstrap, 5000 resamples, [.65, .78]); computed once, as in exp45,
+it was .72. Unlabelled reference .68, condition-specific .79, no EOG .69, single ear .62,
+64-channel average .69, CorrCA .77 [.72, .82]. Reference size k = 1, 2, 5, 10, 20: .62, .67, .70,
+.70, .71; windows 30, 60, 120 s: .62, .65, .66. Full-pipeline permutation (10000): p 1e-4 for both
+accuracy and attention difference, null accuracy mean .50, 95th percentile .56. Cluster intervals:
+difference [.039, .072], ratio [1.2, 3.5], quiz rho [.05, .38]. Two-ear quiz rho by experiment .41,
+.38, .23, .02; heterogeneity Q 3.3, p .34.
+
+## BBBD: choice of omitted reference participant (exp48)
+
+Two-ear accuracy over 100 draws of the omitted participant: mean .721, SD .005, range .712 to
+.735 (seed 0, used before: .727). Per-participant accuracy averaged over the draws: .72 [.67,
+.77]; CorrCA likewise .77 [.72, .82]. Every same-experiment omission in turn: mean .72; least and
+most favourable per participant average .68 and .76; 35% of participants unaffected. No omission:
+.725.
+
+## SEED-VIG ear subsets under the main pipeline (exp49)
+
+On the exp14 features (1-45 Hz, 300-s exclusion), LOSO: 17 channels .655, six ear-adjacent .667,
+four .646, T7 and T8 .644. Six minus 17: +.012 [-.016, .034].

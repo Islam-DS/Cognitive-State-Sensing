@@ -28,7 +28,7 @@ PERCLOS_CUTOFF = 0.5
 EPOCH_SECONDS = 4.0
 
 
-model_factory = ev.gbt
+model_factory = ev.gbt       
 
 
 def seed_vig_gap(identity_stripped: bool) -> dict:

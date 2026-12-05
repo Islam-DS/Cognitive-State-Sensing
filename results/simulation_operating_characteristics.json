@@ -1,0 +1,743 @@
+{
+  "label": "post hoc, descriptive; DEVIATIONS.md 15",
+  "replications": 2000,
+  "bootstrap_resamples": 10000,
+  "sign_flips": 10000,
+  "observed_mean_theta": -0.0901177877326903,
+  "observed_sd_theta": 0.05436902839729347,
+  "n_observed": 17,
+  "conditions": [
+    {
+      "generator": "plasmode",
+      "n": 14,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.917,
+      "coverage_t": 0.9465,
+      "rejection_rate_sign_flip": 0.052,
+      "decision_rows": {
+        "A": 0.0425,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.029,
+        "E": 0.9285
+      },
+      "coverage_mixed_model": 0.999
+    },
+    {
+      "generator": "plasmode",
+      "n": 14,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9215,
+      "coverage_t": 0.9495,
+      "rejection_rate_sign_flip": 0.7075,
+      "decision_rows": {
+        "A": 0.785,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.215
+      },
+      "coverage_mixed_model": 0.9995
+    },
+    {
+      "generator": "plasmode",
+      "n": 14,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.91,
+      "coverage_t": 0.9355,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      },
+      "coverage_mixed_model": 0.9985
+    },
+    {
+      "generator": "plasmode",
+      "n": 15,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.924,
+      "coverage_t": 0.949,
+      "rejection_rate_sign_flip": 0.0505,
+      "decision_rows": {
+        "A": 0.0255,
+        "B": 0.0155,
+        "C": 0.681,
+        "D": 0.035,
+        "E": 0.243
+      },
+      "coverage_mixed_model": 1.0
+    },
+    {
+      "generator": "plasmode",
+      "n": 15,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9165,
+      "coverage_t": 0.9475,
+      "rejection_rate_sign_flip": 0.752,
+      "decision_rows": {
+        "A": 0.814,
+        "B": 0.001,
+        "C": 0.0285,
+        "D": 0.0,
+        "E": 0.1565
+      },
+      "coverage_mixed_model": 0.999
+    },
+    {
+      "generator": "plasmode",
+      "n": 15,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.931,
+      "coverage_t": 0.952,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      },
+      "coverage_mixed_model": 1.0
+    },
+    {
+      "generator": "plasmode",
+      "n": 17,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.928,
+      "coverage_t": 0.9495,
+      "rejection_rate_sign_flip": 0.05,
+      "decision_rows": {
+        "A": 0.0295,
+        "B": 0.013,
+        "C": 0.7555,
+        "D": 0.0295,
+        "E": 0.1725
+      },
+      "coverage_mixed_model": 1.0
+    },
+    {
+      "generator": "plasmode",
+      "n": 17,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.922,
+      "coverage_t": 0.9445,
+      "rejection_rate_sign_flip": 0.8075,
+      "decision_rows": {
+        "A": 0.8505,
+        "B": 0.003,
+        "C": 0.028,
+        "D": 0.0,
+        "E": 0.1185
+      },
+      "coverage_mixed_model": 0.9995
+    },
+    {
+      "generator": "plasmode",
+      "n": 17,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.924,
+      "coverage_t": 0.949,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      },
+      "coverage_mixed_model": 0.9985
+    },
+    {
+      "generator": "plasmode",
+      "n": 29,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.9355,
+      "coverage_t": 0.9455,
+      "rejection_rate_sign_flip": 0.0545,
+      "decision_rows": {
+        "A": 0.0075,
+        "B": 0.031,
+        "C": 0.9205,
+        "D": 0.026,
+        "E": 0.015
+      },
+      "coverage_mixed_model": 0.9995
+    },
+    {
+      "generator": "plasmode",
+      "n": 29,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.94,
+      "coverage_t": 0.9525,
+      "rejection_rate_sign_flip": 0.9675,
+      "decision_rows": {
+        "A": 0.968,
+        "B": 0.006,
+        "C": 0.018,
+        "D": 0.0,
+        "E": 0.008
+      },
+      "coverage_mixed_model": 0.9995
+    },
+    {
+      "generator": "plasmode",
+      "n": 29,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.941,
+      "coverage_t": 0.9525,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      },
+      "coverage_mixed_model": 0.999
+    },
+    {
+      "generator": "normal",
+      "n": 14,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.914,
+      "coverage_t": 0.951,
+      "rejection_rate_sign_flip": 0.0465,
+      "decision_rows": {
+        "A": 0.0405,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.042,
+        "E": 0.9175
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 14,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9135,
+      "coverage_t": 0.943,
+      "rejection_rate_sign_flip": 0.712,
+      "decision_rows": {
+        "A": 0.7935,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.2065
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 14,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.9175,
+      "coverage_t": 0.946,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 15,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.9095,
+      "coverage_t": 0.954,
+      "rejection_rate_sign_flip": 0.047,
+      "decision_rows": {
+        "A": 0.0415,
+        "B": 0.004,
+        "C": 0.6405,
+        "D": 0.045,
+        "E": 0.269
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 15,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9145,
+      "coverage_t": 0.9475,
+      "rejection_rate_sign_flip": 0.738,
+      "decision_rows": {
+        "A": 0.807,
+        "B": 0.007,
+        "C": 0.0405,
+        "D": 0.0,
+        "E": 0.1455
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 15,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.9165,
+      "coverage_t": 0.948,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 17,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.9295,
+      "coverage_t": 0.9545,
+      "rejection_rate_sign_flip": 0.046,
+      "decision_rows": {
+        "A": 0.027,
+        "B": 0.007,
+        "C": 0.714,
+        "D": 0.0365,
+        "E": 0.2155
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 17,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.923,
+      "coverage_t": 0.947,
+      "rejection_rate_sign_flip": 0.818,
+      "decision_rows": {
+        "A": 0.866,
+        "B": 0.005,
+        "C": 0.0335,
+        "D": 0.0,
+        "E": 0.0955
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 17,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.922,
+      "coverage_t": 0.9475,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 29,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.9425,
+      "coverage_t": 0.9495,
+      "rejection_rate_sign_flip": 0.0495,
+      "decision_rows": {
+        "A": 0.013,
+        "B": 0.015,
+        "C": 0.9255,
+        "D": 0.0295,
+        "E": 0.017
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 29,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9325,
+      "coverage_t": 0.95,
+      "rejection_rate_sign_flip": 0.968,
+      "decision_rows": {
+        "A": 0.9575,
+        "B": 0.021,
+        "C": 0.0145,
+        "D": 0.0,
+        "E": 0.007
+      }
+    },
+    {
+      "generator": "normal",
+      "n": 29,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.93,
+      "coverage_t": 0.9465,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 1.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 14,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.914,
+      "coverage_t": 0.9615,
+      "rejection_rate_sign_flip": 0.0485,
+      "decision_rows": {
+        "A": 0.0255,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0415,
+        "E": 0.933
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 14,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9155,
+      "coverage_t": 0.9645,
+      "rejection_rate_sign_flip": 0.8205,
+      "decision_rows": {
+        "A": 0.841,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.159
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 14,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.913,
+      "coverage_t": 0.959,
+      "rejection_rate_sign_flip": 0.991,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.991,
+        "E": 0.009
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 15,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.918,
+      "coverage_t": 0.957,
+      "rejection_rate_sign_flip": 0.05,
+      "decision_rows": {
+        "A": 0.029,
+        "B": 0.015,
+        "C": 0.7015,
+        "D": 0.038,
+        "E": 0.2165
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 15,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9065,
+      "coverage_t": 0.96,
+      "rejection_rate_sign_flip": 0.831,
+      "decision_rows": {
+        "A": 0.846,
+        "B": 0.015,
+        "C": 0.027,
+        "D": 0.0,
+        "E": 0.112
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 15,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.9105,
+      "coverage_t": 0.964,
+      "rejection_rate_sign_flip": 0.99,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.9915,
+        "E": 0.0085
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 17,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.928,
+      "coverage_t": 0.9665,
+      "rejection_rate_sign_flip": 0.042,
+      "decision_rows": {
+        "A": 0.024,
+        "B": 0.0135,
+        "C": 0.7425,
+        "D": 0.0345,
+        "E": 0.1855
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 17,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.9135,
+      "coverage_t": 0.962,
+      "rejection_rate_sign_flip": 0.8735,
+      "decision_rows": {
+        "A": 0.875,
+        "B": 0.014,
+        "C": 0.0275,
+        "D": 0.0,
+        "E": 0.0835
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 17,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.921,
+      "coverage_t": 0.969,
+      "rejection_rate_sign_flip": 0.9955,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.9935,
+        "E": 0.0065
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 29,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.9315,
+      "coverage_t": 0.9565,
+      "rejection_rate_sign_flip": 0.047,
+      "decision_rows": {
+        "A": 0.0145,
+        "B": 0.022,
+        "C": 0.867,
+        "D": 0.032,
+        "E": 0.0645
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 29,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.926,
+      "coverage_t": 0.955,
+      "rejection_rate_sign_flip": 0.957,
+      "decision_rows": {
+        "A": 0.9275,
+        "B": 0.0245,
+        "C": 0.0115,
+        "D": 0.0,
+        "E": 0.0365
+      }
+    },
+    {
+      "generator": "t3",
+      "n": 29,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.9305,
+      "coverage_t": 0.9545,
+      "rejection_rate_sign_flip": 0.9985,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.998,
+        "E": 0.002
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 14,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.838,
+      "coverage_t": 0.8555,
+      "rejection_rate_sign_flip": 0.143,
+      "decision_rows": {
+        "A": 0.0055,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.1565,
+        "E": 0.838
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 14,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.83,
+      "coverage_t": 0.8505,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.838,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.162
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 14,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.824,
+      "coverage_t": 0.8505,
+      "rejection_rate_sign_flip": 0.9595,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.9605,
+        "E": 0.0395
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 15,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.837,
+      "coverage_t": 0.8515,
+      "rejection_rate_sign_flip": 0.147,
+      "decision_rows": {
+        "A": 0.0075,
+        "B": 0.0,
+        "C": 0.6345,
+        "D": 0.1555,
+        "E": 0.2025
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 15,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.8345,
+      "coverage_t": 0.856,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.8435,
+        "B": 0.1565,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 15,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.837,
+      "coverage_t": 0.8515,
+      "rejection_rate_sign_flip": 0.9675,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.968,
+        "E": 0.032
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 17,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.847,
+      "coverage_t": 0.867,
+      "rejection_rate_sign_flip": 0.136,
+      "decision_rows": {
+        "A": 0.01,
+        "B": 0.0005,
+        "C": 0.6595,
+        "D": 0.1425,
+        "E": 0.1875
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 17,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.8525,
+      "coverage_t": 0.867,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.861,
+        "B": 0.139,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 17,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.828,
+      "coverage_t": 0.848,
+      "rejection_rate_sign_flip": 0.9785,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.9745,
+        "E": 0.0255
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 29,
+      "true_theta": "zero",
+      "coverage_bootstrap": 0.8825,
+      "coverage_t": 0.888,
+      "rejection_rate_sign_flip": 0.1145,
+      "decision_rows": {
+        "A": 0.0095,
+        "B": 0.0005,
+        "C": 0.772,
+        "D": 0.1075,
+        "E": 0.1105
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 29,
+      "true_theta": "margin",
+      "coverage_bootstrap": 0.874,
+      "coverage_t": 0.882,
+      "rejection_rate_sign_flip": 1.0,
+      "decision_rows": {
+        "A": 0.883,
+        "B": 0.117,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      }
+    },
+    {
+      "generator": "lognormal",
+      "n": 29,
+      "true_theta": "observed",
+      "coverage_bootstrap": 0.878,
+      "coverage_t": 0.886,
+      "rejection_rate_sign_flip": 0.9925,
+      "decision_rows": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.99,
+        "E": 0.01
+      }
+    }
+  ]
+}

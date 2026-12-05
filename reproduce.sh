@@ -55,16 +55,29 @@ if [ "${1:-}" != "--outputs" ]; then
     $PY experiments/exp25_robust_reference.py > /dev/null
     $PY experiments/exp26_reference_composition.py > /dev/null
     $PY experiments/exp27_balanced_reference.py > /dev/null
+
+    echo "== simulation, further decoders and reference variants (DEVIATIONS.md 15 and 16)"
+    $PY experiments/exp28_simulation.py > /dev/null
+    $PY experiments/exp29_decoders_mechanisms.py > /dev/null
+
+    # about three and a half hours on one GPU; deterministic on a given machine, but GPU
+    # arithmetic can differ across hardware, so its output is not in the bit-for-bit list
+    echo "== EEGNet on the primary dataset (DEVIATIONS.md 18)"
+    $PY experiments/exp32_eegnet_cao.py > /dev/null
 fi
 
 echo "== tables, figures, number macros"
 $PY experiments/exp19_paper_tables.py > /dev/null
 $PY experiments/exp20_paper_figures.py
 $PY experiments/exp21_paper_numbers.py
+$PY experiments/exp31_coverage_theory.py > /dev/null
+$PY experiments/exp30_mathematics_outputs.py
 
 echo "== checks"
 $PY tests/check_numbers.py
 $PY tests/test_citations.py
+$PY tests/test_mixed_model_identity.py
+$PY tests/test_coverage_formula.py
 
 echo "== bit-for-bit comparison with the committed manifest"
 OUTPUTS=(
@@ -85,17 +98,23 @@ OUTPUTS=(
   results/cogbci_replication_summary.json results/review_checks.json results/review_checks_round2.json
   results/review_checks_causal_filter.json results/review_checks_robust_reference.json
   results/review_checks_reference_composition.json results/review_checks_balanced_reference.json
+  results/simulation_operating_characteristics.json results/decoders_mechanisms_cao.json results/coverage_theory.json
   results/paper_master_summary.csv results/scored_epochs_per_subject.csv
   paper/v2/numbers.tex paper/v2/tables/master_summary.tex paper/v2/tables/secondary_family.tex
   paper/v2/tables/replication.tex paper/v2/tables/protocol_effects.tex paper/v2/tables/section10.tex
   paper/v2/figures/fig1_cao_paired_slopes.pdf paper/v2/figures/fig3_cao_baselines.pdf paper/v2/figures/fig5_replication.pdf
   paper/v2/figures/fig_protocols.pdf paper/v2/figures/fig_effects.pdf paper/v2/figures/fig_overview.pdf
+  paper/mathematics/numbers_extra.tex paper/mathematics/tables/simulation.tex
+  paper/mathematics/figures/fig_interaction.pdf paper/mathematics/figures/fig_simulation.pdf paper/mathematics/figures/fig_forest.pdf paper/mathematics/figures/fig_coverage.pdf
 )
 if [ "${1:-}" = "--outputs" ]; then
   OUTPUTS=(results/paper_master_summary.csv results/scored_epochs_per_subject.csv paper/v2/numbers.tex paper/v2/tables/master_summary.tex
            paper/v2/tables/secondary_family.tex paper/v2/tables/replication.tex paper/v2/tables/protocol_effects.tex paper/v2/tables/section10.tex
   paper/v2/figures/fig1_cao_paired_slopes.pdf paper/v2/figures/fig3_cao_baselines.pdf paper/v2/figures/fig5_replication.pdf
-  paper/v2/figures/fig_protocols.pdf paper/v2/figures/fig_effects.pdf paper/v2/figures/fig_overview.pdf)
+  paper/v2/figures/fig_protocols.pdf paper/v2/figures/fig_effects.pdf paper/v2/figures/fig_overview.pdf
+  paper/mathematics/numbers_extra.tex paper/mathematics/tables/simulation.tex
+  paper/mathematics/figures/fig_interaction.pdf paper/mathematics/figures/fig_simulation.pdf paper/mathematics/figures/fig_forest.pdf
+  results/coverage_theory.json paper/mathematics/figures/fig_coverage.pdf)
 fi
 $PY src/results_io.py compare "$REF" "${OUTPUTS[@]}"
 

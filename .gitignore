@@ -24,3 +24,5 @@ paper/v2/*.blg
 paper/v2/*.log
 paper/v2/*.out
 
+# local mirror prepared for pushing to GitHub (its own git repository)
+github/

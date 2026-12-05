@@ -1,0 +1,48 @@
+\section{Application: Euclidean Alignment in EEG Vigilance and Workload Decoding}
+\label{sec:application}
+
+\subsection{Data, Pipeline and Preregistration}
+\label{sec:data}
+
+\paragraph{Preregistration.}
+The analysis plan was committed to the project repository before any label of the confirmatory datasets was opened (commits \texttt{5bf8c6b} and \texttt{6455147}); it was not deposited with a third-party registry. Addendum~A fixed seven secondary tests before any model was fitted, and Addendum~B fixed a workload replication before its labels were read. Later analyses are labelled post hoc and change no preregistered estimate.
+
+\paragraph{Data and pipeline.}
+The primary dataset has 27 participants who drove a simulated highway for 90 minutes with random lane-departure events \citep{cao2019}. An inclusion rule declared before any label was read, at least ten epochs of each class, kept 17. Following \citet{cui2023}, a trial is alert or drowsy by its reaction time relative to the session's alert baseline, and the epoch is the 3~s before deviation onset. Recordings are band-passed at 1--45~Hz without artefact rejection; the features are $\log_{10}$ band power per channel in five bands, and the classifier is a histogram gradient-boosted tree with fixed default settings. EA \citep{he2020} whitens each epoch of a recording with the inverse square root of the recording's Ledoit--Wolf covariance, $\tilde X_e = R^{-1/2} X_e$. EA-rest takes the reference from the never-scored first five minutes; Riemannian alignment (RA) \citep{zanini2018} and per-recording z-scoring of features are the other methods. \emph{Pooled} is stratified five-fold cross-validation averaged over five seeds, and \emph{LOSO} holds out each subject in turn.
+
+\paragraph{Further datasets.}
+COG-BCI \citep{hinss2023} records a multitasking battery at three difficulty levels, each a separate run; set~(a) has all 29 participants and set~(b) the 14 not shared with the pBCI~2021 data \citep{hinss2021zenodo}. SEED-VIG \citep{zheng2017}, STEW \citep{lim2018stew} and CL-Drive \citep{angkan2024cldrive} had been analysed before the preregistration. Appendix~\ref{app:data} gives details.
+
+\paragraph{Use of generative artificial intelligence.}
+\label{sec:genai}
+Generative AI (Claude, Anthropic) was used for language editing, drafting parts of the text, writing scripts for several post hoc analyses and figures, and checking references. The research question and the preregistered analysis plan were fixed beforehand, every number is checked against the result files by code, and all generated text and code were reviewed by hand.
+
+\subsection{Alignment Widens the Gap Through a Loss on New Subjects}
+\label{sec:res-primary}
+
+On the primary dataset ($n = 17$), EA widened the pooled-minus-LOSO gap from \nCaoGapNone{} to \nCaoGapEA: $\bar\theta = \nCaoThetaEA$, 95\% bootstrap CI [$\nCaoThetaEALo$, $\nCaoThetaEAHi$], paired $t$ interval [$\nCaoThetaEAtLo$, $\nCaoThetaEAtHi$], permutation $p < \nCaoThetaEAp$. This is row D, the opposite of the preregistered prediction. The random-intercept model returned the same estimate with the wider interval [$\nCaoThetaEAmmLo$, $\nCaoThetaEAmmHi$], as Proposition~\ref{prop:mixed} requires.
+
+By Lemma~\ref{lem:identity}, the widening is a loss on new subjects (Figure~\ref{fig:interaction}a): the LOSO change was $\nCaoLosoEffEA$ [$\nCaoLosoEffEALo$, $\nCaoLosoEffEAHi$] and the pooled change $\nCaoPooledEffEA$ [$\nCaoPooledEffEALo$, $\nCaoPooledEffEAHi$]. The contrast was negative for 16 of the 17 subjects (Figure~\ref{fig:slopes}).
+
+The result does not depend on access to the whole test recording. A reference from the never-scored first five minutes also widened the gap ($\theta = \nCaoThetaRest$ [$\nCaoThetaRestLo$, $\nCaoThetaRestHi$], Holm $p = \nCaoThetaRestHolm$), and so, post hoc, did a reference updated online from past epochs only ($\theta = \nOnlTheta$ [$\nOnlThetaLo$, $\nOnlThetaHi$]). RA gave $\nCaoThetaRA$ [$\nCaoThetaRALo$, $\nCaoThetaRAHi$] and z-scoring $\nCaoThetaZ$ [$\nCaoThetaZLo$, $\nCaoThetaZHi$]. The widening persisted without the delta and gamma features, without frontopolar and temporal channels, without epochs overlapping a steering movement and with a causal filter (Table~\ref{tab:robust}).
+
+\subsection{Other Decoders and Reference Variants}
+\label{sec:res-decoders}
+\label{sec:res-mechanism}
+
+Post hoc, logistic regression on the same band-power features replicated the widening ($\theta = \nLrTheta$ [$\nLrThetaLo$, $\nLrThetaHi$]), again through a subject-disjoint loss. A tangent-space logistic regression ($\nTsTheta$ [$\nTsThetaLo$, $\nTsThetaHi$]) and EEGNet \citep{lawhern2018} ($\nEegTheta$ [$\nEegThetaLo$, $\nEegThetaHi$]) did not, although EEGNet exceeded chance under LOSO by $\nEegAboveChance$. The widening is thus a property of EA combined with band power, not of tree ensembles or of EA alone. Among variants of the reference, raising its eigenvalues to at least \nFloorFraction\% of their mean removed \nFloorPct\% of the widening, and excluding high-variance epochs had a similar effect; a per-band reference and a class-balanced reference did not (Figure~\ref{fig:forest}). Weak spatial directions and a few high-variance epochs therefore contribute, without accounting for the whole effect.
+
+\subsection{Other Datasets}
+\label{sec:res-workload}
+
+On COG-BCI, EA also widened the gap: $\theta = \nCogEaA$ [$\nCogEaALo$, $\nCogEaAHi$] in set~(a) and $\nCogEaB$ [$\nCogEaBLo$, $\nCogEaBHi$] in set~(b). Here the route was the second case of Remark~\ref{rem:sign}, a pooled gain ($\nCogAPooledEffEA$) with little LOSO change ($\nCogALosoEffEA$), plausibly because each difficulty level is a separate run whose identity the pooled protocol can learn. SEED-VIG did not show the widening ($\nSvThetaEA$ [$\nSvThetaEALo$, $\nSvThetaEAHi$]); STEW did, and CL-Drive was uninformative (Appendix~\ref{app:data}).
+
+\label{sec:res-wearable}
+Outside EEG, the contrast was computed post hoc for per-subject feature standardisation on public wearable data, with a feasibility gate fixed beforehand. UCI HAR \citep{reyesortiz2013har} and WESAD \citep{schmidt2018wesad} failed the gate because pooled accuracy was at the ceiling (\nHarPooled{} and \nWesadPooled). On WISDM \citep{weiss2019wisdm} (\nWisN{} subjects, \nWisClasses{} activities, decoder tuned by nested cross-validation), standardisation widened the gap, $\theta = \nWisTheta$ [$\nWisThetaLo$, $\nWisThetaHi$], through a pooled gain of $\nWisPooledEff$ against a LOSO change of $\nWisLosoEff$ [$\nWisLosoEffLo$, $\nWisLosoEffHi$], with $\hat\rho = \nWisRho$. The estimate is smaller than the margin $\delta$, and it comes from one dataset.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_forest.pdf}
+\caption{Every estimate of $\theta$, with 95\% subject-bootstrap intervals. Filled markers are preregistered tests; open markers are post hoc or exploratory. Blue intervals lie wholly below zero (the method widens the gap); the grey band is the equivalence margin $\pm\delta$. The primary-dataset rows share subjects, and estimates are never pooled across datasets.}
+\label{fig:forest}
+\end{figure}

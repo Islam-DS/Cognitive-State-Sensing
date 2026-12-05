@@ -78,10 +78,11 @@ def _eval_forward(model, X, device):
     return torch.cat(outs, dim=0)
 
 
-def fit_eegnet(X_train, y_train, X_val, y_val, n_chans, seed, device):
+def fit_eegnet(X_train, y_train, X_val, y_val, n_chans, seed, device, lr=LR, **model_kwargs):
+    """model_kwargs go to braindecode's EEGNet; none are passed outside the tuning check of DEVIATIONS.md 22."""
     torch.manual_seed(seed)
-    model = EEGNet(n_chans=n_chans, n_outputs=2, n_times=X_train.shape[-1]).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=LR)
+    model = EEGNet(n_chans=n_chans, n_outputs=2, n_times=X_train.shape[-1], **model_kwargs).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr)
     lossf = torch.nn.CrossEntropyLoss()
 
     Xtr = torch.tensor(X_train, device=device)

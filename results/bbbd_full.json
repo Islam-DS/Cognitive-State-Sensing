@@ -1,0 +1,205 @@
+{
+  "label": "BBBD experiments 2-5, plan fixed after the experiment 2 pilot",
+  "left_out_no_eog": {
+    "2": [
+      "sub-21_ses-02_task-stim03_eeg",
+      "sub-23_ses-02_task-stim01_eeg",
+      "sub-23_ses-02_task-stim04_eeg",
+      "sub-25_ses-02_task-stim01_eeg",
+      "sub-25_ses-02_task-stim03_eeg",
+      "sub-25_ses-02_task-stim04_eeg",
+      "sub-25_ses-02_task-stim05_eeg",
+      "sub-35_ses-01_task-stim01_eeg",
+      "sub-35_ses-01_task-stim02_eeg",
+      "sub-35_ses-01_task-stim03_eeg",
+      "sub-35_ses-01_task-stim04_eeg",
+      "sub-35_ses-01_task-stim05_eeg",
+      "sub-35_ses-02_task-stim01_eeg",
+      "sub-35_ses-02_task-stim02_eeg",
+      "sub-35_ses-02_task-stim03_eeg",
+      "sub-35_ses-02_task-stim04_eeg",
+      "sub-35_ses-02_task-stim05_eeg",
+      "sub-36_ses-01_task-stim01_eeg",
+      "sub-36_ses-01_task-stim02_eeg",
+      "sub-36_ses-01_task-stim03_eeg",
+      "sub-36_ses-01_task-stim04_eeg",
+      "sub-36_ses-01_task-stim05_eeg",
+      "sub-36_ses-02_task-stim01_eeg",
+      "sub-36_ses-02_task-stim02_eeg",
+      "sub-36_ses-02_task-stim03_eeg",
+      "sub-36_ses-02_task-stim04_eeg",
+      "sub-36_ses-02_task-stim05_eeg"
+    ],
+    "3": [],
+    "4": [],
+    "5": []
+  },
+  "memory": {
+    "ear2": {
+      "rho_subject": 0.24082638028931283,
+      "p_subject": 0.0034101179219794106,
+      "n_subjects": 146,
+      "rho_rows": 0.13974764833029038,
+      "p_rows": 0.0008478512720264877,
+      "n_rows": 567,
+      "per_experiment": {
+        "2": {
+          "rho_subject": 0.38223172480133416,
+          "n": 27
+        },
+        "3": {
+          "rho_subject": 0.029064039408866992,
+          "n": 29
+        },
+        "4": {
+          "rho_subject": 0.2353386699335962,
+          "n": 43
+        },
+        "5": {
+          "rho_subject": 0.18408421335249892,
+          "n": 47
+        }
+      }
+    },
+    "ear6": {
+      "rho_subject": 0.23127846961237147,
+      "p_subject": 0.00497400666977274,
+      "n_subjects": 146,
+      "rho_rows": 0.13500378724591428,
+      "p_rows": 0.0012714485692006808,
+      "n_rows": 567,
+      "per_experiment": {
+        "2": {
+          "rho_subject": 0.3397954550350518,
+          "n": 27
+        },
+        "3": {
+          "rho_subject": -0.024630541871921176,
+          "n": 29
+        },
+        "4": {
+          "rho_subject": 0.24675040376788432,
+          "n": 43
+        },
+        "5": {
+          "rho_subject": 0.1555722695313296,
+          "n": 47
+        }
+      }
+    },
+    "full64": {
+      "rho_subject": 0.21397577364814063,
+      "p_subject": 0.009504213738952156,
+      "n_subjects": 146,
+      "rho_rows": 0.14806499162637934,
+      "p_rows": 0.00040405043489607915,
+      "n_rows": 567,
+      "per_experiment": {
+        "2": {
+          "rho_subject": 0.4481758562367082,
+          "n": 27
+        },
+        "3": {
+          "rho_subject": 0.16600985221674872,
+          "n": 29
+        },
+        "4": {
+          "rho_subject": 0.22914156944080402,
+          "n": 43
+        },
+        "5": {
+          "rho_subject": 0.09976288659536935,
+          "n": 47
+        }
+      }
+    }
+  },
+  "attention_isc": {
+    "ear2": {
+      "attentive_minus_distracted": 0.04187738448328663,
+      "ci95": [
+        0.0341404732277289,
+        0.04976305318056818
+      ],
+      "wilcoxon_p": 5.063453304030775e-10,
+      "n": 57,
+      "share_positive": 0.9298245614035088
+    },
+    "ear6": {
+      "attentive_minus_distracted": 0.03877366650429404,
+      "ci95": [
+        0.03128478360475043,
+        0.04627513455264684
+      ],
+      "wilcoxon_p": 2.890835076525975e-10,
+      "n": 57,
+      "share_positive": 0.9473684210526315
+    },
+    "full64": {
+      "attentive_minus_distracted": 0.02278844655716243,
+      "ci95": [
+        0.01864980356153402,
+        0.02725145680290801
+      ],
+      "wilcoxon_p": 1.8173794449989498e-10,
+      "n": 57,
+      "share_positive": 0.9298245614035088
+    }
+  },
+  "attention_decoding": {
+    "ear2": {
+      "pooled": {
+        "mean_ba": 0.6467836257309942,
+        "ci95": [
+          0.5957529239766083,
+          0.6967872807017543
+        ],
+        "n": 57
+      },
+      "loso": {
+        "mean_ba": 0.5812865497076023,
+        "ci95": [
+          0.5460489766081871,
+          0.6182785087719298
+        ],
+        "n": 57
+      }
+    },
+    "ear6": {
+      "pooled": {
+        "mean_ba": 0.7038011695906433,
+        "ci95": [
+          0.6482456140350877,
+          0.7549707602339181
+        ],
+        "n": 57
+      },
+      "loso": {
+        "mean_ba": 0.6013157894736841,
+        "ci95": [
+          0.5587719298245615,
+          0.6432785087719298
+        ],
+        "n": 57
+      }
+    },
+    "full64": {
+      "pooled": {
+        "mean_ba": 0.833187134502924,
+        "ci95": [
+          0.783187134502924,
+          0.8817288011695907
+        ],
+        "n": 57
+      },
+      "loso": {
+        "mean_ba": 0.5982456140350877,
+        "ci95": [
+          0.5605263157894738,
+          0.6374269005847952
+        ],
+        "n": 57
+      }
+    }
+  }
+}

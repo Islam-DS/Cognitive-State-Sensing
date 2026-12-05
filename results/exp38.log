@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "G:\Cognitive State Sensing\experiments\exp38_bbbd_pilot.py", line 115, in <module>
+    main()
+    ~~~~^^
+  File "G:\Cognitive State Sensing\experiments\exp38_bbbd_pilot.py", line 61, in main
+    signals[(sub, ses, task)] = mne.filter.resample(x, down=SR // 32, axis=0).astype(np.float32)
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<decorator-gen-58>", line 12, in resample
+  File "C:\Python314\Lib\site-packages\mne\filter.py", line 1891, in resample
+    x = _check_filterable(x, "resampled", "resample")
+  File "C:\Python314\Lib\site-packages\mne\filter.py", line 1823, in _check_filterable
+    raise ValueError(f"Data to be {kind} must be real floating, got {x.dtype}")
+ValueError: Data to be resampled must be real floating, got float32

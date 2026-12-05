@@ -350,3 +350,376 @@ fixed here before these runs:
 - **Results seen.** All results reported so far, including Deviation 13.
 - **Affects.** No preregistered estimate, decision row or claim. The signed-off text is
   unchanged in the original history at commit `6455147`.
+
+### 15. Simulation of the operating characteristics of the inference (2026-11-04)
+
+- **What changed.** A new script, `experiments/exp28_simulation.py`, writes
+  `results/simulation_operating_characteristics.json`. It touches no EEG data.
+  - **Generators.** A plasmode generator draws subjects with replacement from the observed
+    per-subject four-cell vectors of the primary dataset (pooled and LOSO, without and with EA),
+    after shifting each vector along the interaction contrast so that the mean contrast equals a
+    chosen true value. Three parametric generators draw the contrasts directly: normal, t with
+    3 degrees of freedom, and centred lognormal, each scaled to the observed standard deviation
+    of the primary contrasts.
+  - **Sample sizes.** n = 14, 15, 17 and 29, the sizes of the datasets analysed.
+  - **Quantities.** For 2,000 replications per condition, with 10,000 bootstrap resamples and
+    10,000 sign flips per replication as in the study: coverage of the 95% percentile
+    bootstrap interval and of the paired t interval; coverage of the random-intercept
+    mixed-model Wald interval (plasmode only, from the closed form of Proposition 3); the
+    rejection rate of the sign-flip test at the 5% level when the true contrast is zero; and the
+    distribution of decision rows when the true contrast is 0, 0.04, or the observed value.
+- **Reading.** Descriptive. The operating characteristics are reported as found.
+- **Results seen.** All results reported so far, including Deviation 14.
+- **Affects.** No preregistered estimate, decision row or claim.
+
+### 16. Further decoders and two mechanism checks on the primary dataset (2026-11-04)
+
+- **What changed.** A new script, `experiments/exp29_decoders_mechanisms.py`, writes
+  `results/decoders_mechanisms_cao.json`.
+  - **Decoders.** Two decoders besides the primary gradient-boosted tree, each without and
+    with EA (the primary reference), under the pooled protocol (five seeds) and LOSO:
+    - logistic regression (scikit-learn defaults, L2, C = 1, at most 1,000 iterations) on the
+      standardised log band-power features, the scaler fitted within each training fold;
+    - tangent-space logistic regression: per-epoch Ledoit-Wolf covariances (pyRiemann
+      defaults), projected to the tangent space at the Riemannian mean of each training fold,
+      then the same logistic regression.
+  - **Mechanism checks** with the primary decoder and features:
+    - per-band EA: the signal is band-passed into each of the five feature bands, a separate EA
+      reference is fitted per band, and each band's power is computed from its own whitened
+      signal;
+    - eigenvalue-floored EA: the eigenvalues of the primary reference are raised to at least
+      10% of their mean before the inverse square root is taken.
+- **Reading, fixed before the run.**
+  - A decoder replicates the widening if its 95% interval for theta lies wholly below zero; it
+    does not if the interval includes zero; it reverses it if the interval lies wholly above
+    zero.
+  - A mechanism check compares theta for the variant with theta for primary EA, refitted in
+    the same run, as a paired per-subject difference. It supports that mechanism as a main
+    contributor if the interval for the difference lies wholly above zero and the variant's
+    interval either includes zero or lies wholly above -0.04. It does not support it if the
+    interval for the difference includes zero and the variant's interval lies wholly below
+    zero. Any other pattern is inconclusive.
+  - All readings are descriptive and carry no multiplicity control.
+- **Results seen.** All results reported so far, including Deviation 14. No result of these
+  decoders or variants had been computed.
+- **Affects.** No preregistered estimate, decision row or claim.
+
+### 17. Finite-sample coverage of the random-intercept interval and its plug-in across datasets (2026-11-05)
+
+- **What changed.** A new script, `experiments/exp31_coverage_theory.py`, writes
+  `results/coverage_theory.json` and a figure for the Mathematics version. It fits no model.
+  - **Theory.** Under multivariate normality of the per-subject four-cell vectors, the
+    coverage of the random-intercept Wald interval for the interaction is computed exactly from
+    the eigenvalues of the 3 x 3 covariance of the protocol, method and interaction contrasts
+    (Imhof's method), for critical values z and t with 3(n - 1) degrees of freedom. A test,
+    `tests/test_coverage_formula.py`, checks the formula against Monte Carlo draws.
+  - **Plug-in.** For every dataset and method with all four cells (pooled and LOSO, without and
+    with the method) in `results/ladder_*_per_subject.csv`, the sample covariance of the three
+    contrasts gives the ratio r and the predicted coverage at that dataset's n. COG-BCI is
+    taken as set (a), as preregistered for the replication. On STEW and CL-Drive, which have no
+    rest recording, the EA-rest rows are identical to EA and are left out (found on the first
+    run, 2026-11-05).
+- **Reading.** Descriptive. Every dataset and method is reported, whichever side of r = 1 it
+  falls on.
+- **Results seen.** All results reported so far, including Deviations 15 and 16; the plug-in
+  ratio had been computed only for the primary dataset.
+- **Affects.** No preregistered estimate, decision row or claim.
+
+### 18. EEGNet on the primary dataset, without and with EA (2026-11-07)
+
+- **What changed.** A new script, `experiments/exp32_eegnet_cao.py`, writes
+  `results/eegnet_cao.json`. It adds a convolutional decoder to the decoder checks of
+  Deviation 16, because a reviewer of a deep-learning-oriented venue is expected to ask for one.
+  - **Input.** The primary dataset's labelled epochs exactly as in the primary pipeline (same
+    trials, labels, 3-s windows, 1 to 45 Hz zero-phase band-pass), without and with EA (the
+    primary per-recording reference, applied at the original rate), then resampled to 128 Hz
+    with a polyphase filter (scipy.signal.resample_poly). Channels are standardised with
+    statistics from each fold's training portion only.
+  - **Model and training.** braindecode EEGNet with its default architecture, and the training
+    settings of `src/eegnet_train.py` unchanged (Adam, learning rate 1e-3, batch 64, at most
+    150 epochs, early stopping with patience 20 on validation loss). Nothing is tuned.
+  - **Protocols.** The primary pooled splits (`src/ladder.py`, five seeds) and LOSO splits.
+    Early-stopping data come from the training portion only: a random 20% of training epochs
+    in the pooled arm and four training subjects in the LOSO arm, as in Experiment 4. Network
+    initialisation follows the split seed; LOSO uses seed 0.
+  - **Scoring.** Per-subject balanced accuracy on scored epochs, averaged over seeds, and theta
+    with the same bootstrap and sign-flip procedures as the primary analysis.
+- **Reading, fixed before the run.**
+  - If the 95% interval for EEGNet's LOSO balanced accuracy without alignment includes .5, the
+    decoder is read as uninformative about theta, and theta is reported descriptively only.
+  - Otherwise EEGNet replicates the widening if its 95% interval for theta lies wholly below
+    zero, does not replicate it if the interval includes zero, and reverses it if the interval
+    lies wholly above zero.
+  - The result is reported in the manuscript whatever it is, alongside the logistic and
+    tangent-space decoders, and carries no multiplicity control.
+- **Results seen.** All results reported so far, including Deviations 15 to 17. No EEGNet
+  model had been trained on this dataset.
+- **Affects.** No preregistered estimate, decision row or claim.
+- **Outcome, 2026-11-07.** Informative: LOSO balanced accuracy without alignment exceeded chance by
+  +0.217 [+0.172, +0.264]. Theta = −0.021 [−0.073, +0.038], permutation p = .48: does not
+  replicate the widening. LOSO effect −0.024 [−0.075, +0.034], pooled effect −0.002
+  [−0.014, +0.010]; mean balanced accuracy .848 / .845 pooled and .717 / .693 LOSO, without / with
+  EA. Median stopping epoch 71 (range 23 to 150). A first run was interrupted when the session
+  that launched it ended; it was restarted unchanged, and its nine completed pooled results were
+  reproduced exactly. No other configuration was run.
+
+### 19. EA with a reference updated online, on the primary dataset (2026-11-24)
+
+- **What changed.** A new script, `experiments/exp33_online_ea.py`, writes
+  `results/online_ea_cao.json`. The primary EA reference is transductive: one covariance over
+  all of a recording's analysed epochs, including epochs that come after the one being
+  classified. A deployed system can use only the epochs seen so far. This check asks whether
+  the widening survives a reference that respects that constraint, a limitation the manuscript
+  names.
+  - **Reference.** For the k-th analysed epoch of a recording, in time order, the reference is
+    the Ledoit-Wolf covariance of the concatenated samples of epochs 1 to k, the same estimator
+    as the primary reference, so the last epoch of each recording gets exactly the primary
+    reference. Every recording, training and test alike, is aligned this way, so preprocessing
+    stays identical across subjects and protocols. Scoring starts after the first 300 s, so the
+    reference behind every scored epoch already includes the baseline period's epochs.
+  - **Everything else** (epochs, band-power features, gradient-boosted trees, pooled splits
+    with five seeds, LOSO, scoring) is the primary pipeline, unchanged.
+- **Reading, fixed before the run.**
+  - theta for online EA: the widening survives an online reference if its 95% interval lies
+    wholly below zero, is not established under it if the interval includes zero, and reverses
+    if the interval lies wholly above zero.
+  - The per-subject difference between theta for online EA and theta for the primary EA is
+    reported with its interval, descriptively.
+  - The result is reported in the manuscript whatever it is and carries no multiplicity
+    control.
+- **Results seen.** All results reported so far, including Deviation 18. No online reference
+  had been computed.
+- **Affects.** No preregistered estimate, decision row or claim.
+- **Outcome, 2026-11-24.** The online reference keeps the widening: theta = −0.078 [−0.094, −0.061],
+  permutation p < .001, through a LOSO change of −0.077 [−0.106, −0.052] against a pooled change
+  of +0.000 [−0.033, +0.030]. Difference from the primary EA estimate, refitted in the same run,
+  +0.012 [−0.012, +0.038]. Mean balanced accuracy with the online reference .856 pooled and
+  .688 LOSO.
+
+### 20. A small library for the contrast and its diagnostics (2026-11-24)
+
+- **What changed.** `src/interaction.py` collects, in one file that depends only on NumPy and
+  SciPy, the computations a reader needs to apply the analysis to their own per-subject scores:
+  theta with its two components and intervals, rho, the exact coverage of the random-intercept
+  interval, and the exact power of the paired and random-intercept tests. The Imhof routine
+  moved there from `experiments/exp31_coverage_theory.py`, which now imports it; exp31's outputs
+  are byte-identical to the manifest. `tests/test_interaction_tool.py` checks that the library
+  reproduces the primary analysis exactly and that its power formulas agree with Monte Carlo.
+- **Affects.** No estimate, decision row or claim; no result changes.
+
+### 21. Sample sizes for detecting theta, by analysis (2026-11-24)
+
+- **What changed.** A new script, `experiments/exp35_sample_size.py`, writes
+  `results/sample_size.json` and a figure. It fits no model. For a two-sided test at level .05
+  and power .8 it computes the smallest number of subjects for the paired t test and for the
+  random-intercept Wald test, both exactly under normality (`src/interaction.py`).
+  - **Curves.** Against the standardised effect |theta| / sigma_theta from 0.3 to 1.5, for the
+    paired test and for the random-intercept test at rho = 1, at the median rho of the plug-in
+    pairs of Deviation 17, and at the primary dataset's rho, with a diagonal contrast covariance.
+  - **Plug-in.** For every dataset-method pair of Deviation 17, its observed contrast covariance
+    and three absolute effects, |theta| = 0.03, 0.05 and 0.09 (the primary estimate, rounded).
+- **Reading.** Descriptive. The numbers hold under normality and for covariances equal to the
+  observed ones; they are planning figures, not properties of the data. Every pair is reported.
+- **Results seen.** All results reported so far.
+- **Affects.** No preregistered estimate, decision row or claim.
+
+### 22. EEGNet with hyperparameters chosen inside each training fold (2026-11-24)
+
+- **What changed.** A new script, `experiments/exp34_eegnet_tuned.py`, writes
+  `results/eegnet_tuned_cao.json`. It answers the limitation that the EEGNet of Deviation 18 was
+  run in one untuned configuration.
+  - **Grid.** Learning rate 1e-3 or 3e-4, dropout 0.25 or 0.5, and F1 = 8 or 16 temporal
+    filters (D = 2, F2 = 2 F1): eight configurations. `src/eegnet_train.py` gained optional
+    arguments for these; its defaults, and so Deviation 18's run, are unchanged.
+  - **Selection.** In every outer fold each configuration is trained with early stopping on the
+    fold's fitting portion, and the one with the highest balanced accuracy on the fold's
+    validation portion (a random 20% of training epochs when pooled, four training subjects
+    under LOSO, as in Deviation 18) predicts the test epochs. The choice never sees the test
+    epochs or the test subject, and never sees theta.
+  - **Everything else** (epochs, EA, resampling, normalisation, splits, seeds, scoring) is as in
+    Deviation 18.
+- **Feasibility check, before any theta was computed.** All eight configurations were trained
+  on one LOSO fold without alignment; every one converged (validation loss fell, early stopping
+  triggered between epochs 23 and 36), and the eight took about 6 minutes together, so the run
+  was estimated at about 16 hours. The author decided to proceed.
+- **Reading, fixed before the run.** As in Deviation 18: uninformative if the interval for LOSO
+  balanced accuracy without alignment includes .5; otherwise replicates, does not replicate or
+  reverses the widening according to where the interval for theta lies. Reported in the
+  manuscript whatever it is, without multiplicity control.
+- **Results seen.** All results reported so far, including Deviation 18. No tuned EEGNet had been
+  trained beyond the feasibility fold, whose test predictions were not computed.
+- **Affects.** No preregistered estimate, decision row or claim.
+
+### 23. The contrast outside EEG: per-subject standardisation on three wearable datasets (2026-11-24)
+
+- **What changed.** A new script, `experiments/exp36_wearables.py`, writes
+  `results/wearables_feasibility.json` and, for datasets that pass the feasibility gate below,
+  `results/wearables_theta.json`. It asks whether the quantities of the paper behave outside
+  EEG, for a method meant to help a model generalise to new people.
+  - **Datasets**, all public, all three attempted:
+    - UCI HAR (smartphone inertial signals, 6 activities, 30 subjects): the 561 features
+      supplied with the release, train and test parts merged.
+    - WISDM 2019 (18 activities, 51 subjects): the features supplied with the release for 10-s
+      windows of the watch accelerometer.
+    - WESAD (15 subjects): chest-worn sensors (ECG, EDA, EMG, respiration, temperature,
+      three-axis acceleration) at 700 Hz, stress against baseline and amusement as in the
+      release paper's binary task. 60-s windows with a 30-s step that lie wholly inside one
+      condition; per channel, and for the acceleration magnitude, the mean, standard deviation,
+      minimum, maximum and the 10th, 50th and 90th percentiles. The release's pickled files are
+      read with an unpickler restricted to NumPy types.
+  - **Method.** Per-subject standardisation of every feature with that subject's own mean and
+    standard deviation over all of the subject's windows (the paper's z method), against no
+    standardisation.
+  - **Decoder, tuned without reference to theta.** Candidate models are histogram gradient
+    boosting (learning rate 0.05 or 0.2, 15 or 31 leaves, 200 iterations) and standardised
+    logistic regression (C = 0.1, 1 or 10). In every outer fold the candidate with the highest
+    mean balanced accuracy in a three-fold inner cross-validation of the training part is
+    refitted on the whole training part. The inner folds mirror the outer protocol: random
+    stratified folds of training windows when pooled, folds of training subjects under LOSO.
+    Selection never sees the test windows, the test subject or theta.
+  - **Divergence guard, added 2026-11-26 after the gate and before any theta.** In one pooled
+    WISDM fold (seed 4, fold 4) the chosen gradient boosting model (learning rate 0.2) diverged
+    on the full refit, scoring .329 against about .87 in the other folds, although it had done
+    well in the inner folds. A refit whose balanced accuracy on its own training data falls more
+    than 0.1 below its inner score is now treated as diverged and the next-best candidate is
+    refitted. The check uses training data only. The WISDM gate arm was rerun with the guard so
+    that both arms share one pipeline; UCI HAR and WESAD failed the gate on the ceiling
+    criterion, which the guard cannot change, and were not rerun.
+  - **Protocols and scoring.** Pooled five-fold stratified cross-validation with five seeds,
+    and LOSO; per-subject balanced accuracy, averaged over seeds; theta, its two components and
+    rho with the paper's bootstrap and sign-flip procedures.
+- **Feasibility gate, applied to each dataset before theta is computed.** A dataset goes forward
+  only if (i) at least 15 subjects have every class, (ii) the 95% interval for LOSO balanced
+  accuracy without standardisation lies above chance (one over the number of classes), and
+  (iii) mean pooled balanced accuracy without standardisation is below .95, the ceiling rule
+  of Addendum B, because at the ceiling a pooled effect cannot be positive. Only the
+  without-standardisation arm is run for the gate.
+- **Reading, fixed before the run.** For each dataset that passes, theta is reported with both
+  components, its interval, rho and the exact coverage of the random-intercept interval,
+  whatever they show, without multiplicity control. A dataset that fails the gate is named in
+  the manuscript with the criterion it failed, and no theta is computed for it.
+- **Results seen.** All results reported so far. None of the three datasets had been analysed.
+- **Affects.** No preregistered estimate, decision row or claim.
+- **Outcome, 2026-11-26.** WESAD and UCI HAR failed the gate on the ceiling criterion (pooled
+  mean balanced accuracy .992 and .994; LOSO .846 and .956), so no theta was computed for them.
+  WISDM passed (45 subjects with every class; pooled .870, LOSO .704 against chance .056, with
+  the divergence guard). On WISDM per-subject standardisation widened the gap: theta -0.028
+  [-0.040, -0.015], permutation p .0001, 76% of subjects below zero. The pooled effect was
+  +0.040 [+0.034, +0.045] and the subject-disjoint effect +0.012 [-0.002, +0.025]: the method
+  raised pooled accuracy more than accuracy on new subjects. rho was 24.8, on the conservative
+  side; the random-intercept standard error was 4.1 times the paired one and the exact coverage
+  of its nominal 95% interval was 1.000.
+
+### 24. Regularised Euclidean alignment on the primary dataset (2026-11-26)
+
+Post hoc and exploratory, `experiments/exp37_regularised_ea.py`. The question was whether a
+variant of EA keeps the pooled gain without the subject-disjoint loss. The variants and the
+criterion were written into the script before any was scored: shrinkage of the reference
+towards a scaled identity at a = 0.25, 0.5, 0.75 and 1, and unaligned and EA band power side
+by side. A variant would count as not harming new subjects if its LOSO change against no
+alignment had a non-negative mean and a 95% interval whose lower end lay above -delta.
+
+Outcome, 2026-11-26. No variant met the criterion. Side-by-side features came closest, with a
+LOSO change of -0.000 [-0.028, +0.028] against a pooled gain of +0.035 [+0.021, +0.051], so
+the gap still widened (theta -0.035 [-0.060, -0.012]). Shrinkage at a = 0.25 to 0.75 reduced
+the subject-disjoint loss to between -0.008 and -0.017 with intervals that include zero, but
+it never raised LOSO accuracy, and every variant's gain was pooled only. Rescaling each
+recording by its overall power alone (a = 1) cost -0.037 [-0.065, -0.008] under LOSO with no
+pooled gain, about half of EA's loss, which points to the removal of each recording's power
+level as one contributor. Since no variant helped new subjects, the planned replication on
+motor-imagery data was not run and nothing here is reported in the paper.
+
+### 25. BBBD earable analyses and what the paper claims from them (2026-12-03)
+
+The BBBD analyses fall outside the original preregistration. Their analysis plan was fixed in stages:
+- exp39's plan was fixed after the Experiment 2 pilot, and before Experiments 3 to 5 were loaded.
+- exp40's primary derivation, the single-ear pairs, was fixed before that run.
+- exp41's analyses were specified before that run.
+
+The two-ear derivation was a secondary derivation in exp40. It became the derivation behind the paper's attention claim for one reason. With the single-ear pairs, the drop in ISC under distraction could not be told apart from the drop caused by watching a video again (exp41, Mann–Whitney p = 0.38). With the two-ear derivation it could. The paper states this limitation in its discussion. The quiz association holds for both derivations and was the pre-specified primary test.
+
+Madsen & Parra (2025, iScience) already reported, on the same data with a 64-channel CorrCA montage, that ISC predicts quiz scores and is reduced by distraction. The paper presents those findings as prior work. Its own claims are three: the result holds for ear-level bipolar derivations, ISC beats trained decoders when tested on new students, and the practical requirements are small.
+
+### 26. Full-cap CorrCA benchmark, EEGNet, Holm correction and time course for the BBBD paper (2026-12-03)
+
+Added after reviewing what a referee would ask of the BBBD paper, and specified before each was
+run. exp43 fits 64-channel CorrCA (average reference, within-student covariance shrunk with gamma
+0.5, first three components summed) leave-one-student-out within each experiment, so the
+benchmark is tested on new students as the ear-level ISC is. Gamma and the number of components
+were fixed in the script before it ran and were not tuned. exp44 trains EEGNet with the
+project's fixed defaults on the two-ear derivation under the same two splits as the boosted
+trees. Holm's correction runs over the nine tests the paper reports.
+
+The benchmark changed one claim. Earlier drafts said the two-ear quiz association matched "the
+full cap"; that held against the 64-channel average of single-channel ISC (rho .21) but not
+against CorrCA (rho .30). The paper now says the two-ear derivation retains most of the
+full-cap method's association and accuracy, and reports both 64-channel figures.
+
+### 27. Reference group, EOG ablation and dependence-aware inference for the BBBD paper (2026-12-04)
+
+Prompted by an external review. The earlier attention analyses (exp40 to exp43) computed each
+recording's ISC against co-viewers in the same condition, which uses the label of the recording
+being classified. exp45 replaces this for every attention claim with a reference built only from
+other participants' first, attentive viewing of the video, so attentive and distracted recordings
+are compared with the same reference; exp46 applies it to the single-ear, 64-channel average and
+CorrCA rows. The quiz analysis is unchanged, since every viewing before a quiz was attentive.
+
+The headline changed. Two-ear new-viewer accuracy is .72 [.68, .77] with the attentive reference,
+against .79 with the condition-specific one, which the paper now reports only as a label-using
+comparison. An unlabelled reference (all other recordings, either condition) gave .69. CorrCA fell
+from .84 to .78, so the two-ear share of its above-chance accuracy is 81%. The repetition ratio is
+1.9 (cluster bootstrap 1.2 to 3.4), Mann-Whitney p .009. Without EOG regression the two-ear results
+hold (.70, rho .22, ratio 2.2). The 64-channel average is now computed with an average reference
+for both attention and quiz (rho .27), replacing the as-recorded figure (.21) used before.
+
+Dependence: a cluster bootstrap that resamples participants within experiment and rebuilds every
+reference (1000 resamples), and permutation tests with references rebuilt under relabelling (1000)
+or quiz scores permuted within experiment (10000). All intervals exclude no effect.
+
+### 28. References rebuilt inside each cross-validation fold for the BBBD paper (2026-12-05)
+
+A third review pointed out that in exp45 and exp46 each recording's ISC was computed once,
+against a reference excluding only its own participant, and then split into
+leave-one-participant-out folds. A training participant's reference therefore contained the
+held-out participant's attentive viewing. exp47 rebuilds every reference inside each fold from the
+training participants alone; the held-out recording's reference leaves out one random training
+participant so that test and training references have the same size. Every balanced accuracy in
+the paper now comes from exp47. ISC is computed exactly from Gram matrices, which made it possible
+to rerun the complete pipeline in a cluster bootstrap of 5000 resamples and in 10000 label
+permutations (previously 1000 each, and the permutation covered only the attention difference).
+
+The change made no material difference: two-ear .73 [.68, .78] against .72 computed once;
+unlabelled .68, no EOG .69, one ear .62, 64-channel average .69, CorrCA .77, condition-specific
+.79. Permutation p for both accuracy and difference is 1e-4, the minimum attainable; the null
+accuracy is centred on .50 with 95th percentile .56. The two-ear share of CorrCA's above-chance
+accuracy is 85%. Quiz heterogeneity across experiments (Cochran's Q on Fisher z) is not
+significant, Q 3.3, p .34.
+
+### 29. Omitted reference participant averaged over draws; terminology and counts (2026-12-05)
+
+A fourth review asked whether the random omission that equalises test and training reference
+sizes (exp47) affects the result. exp48 varies it. Over 100 seeded per-recording draws the
+two-ear mean accuracy has SD .005 (range .71 to .74). The single draw used so far, seed 0, gave
+.727, near the top of that range. To avoid reporting one favourable draw, the paper's two-ear and
+CorrCA accuracies are now each participant's accuracy averaged over draws 0 to 99: two-ear .72
+[.67, .77], CorrCA .77 [.72, .82], retention 82%. Leaving out each same-experiment training
+participant in turn, in every video, gives a mean of .72. For 35% of participants no omission
+changes their accuracy; the least and most favourable omissions average .68 and .76. With no
+omission (test reference one larger) the accuracy is .725. The other configurations keep the
+single seed-0 draw, and the cluster bootstrap and permutation test use one draw per replicate.
+
+The text now separates the ISC computation, which involves no training, from the one
+population-level threshold fitted on other participants, and states that there is no training or
+calibration on the new viewer. The abstract gives 147 participants with EEG, 146 with quiz records.
+The methods of the supporting SEED-VIG and STEW analyses are described in full. STEW's pooled 1.00
+is explained: each class is one continuous recording per participant, so a pooled split shares
+recordings between training and test.
+
+### 30. SEED-VIG ear channels under the main pipeline (2026-12-05)
+
+The BBBD paper compared SEED-VIG's six ear-adjacent channels (from exp03, earlier pipeline without
+band-pass filtering or the 300-s exclusion) with the 17-channel result of the main pipeline
+(exp14). exp49 repeats the subsets on the exp14 features, so every condition is processed
+identically; its 17-channel result reproduces exp14 exactly (.6548). LOSO: 17 channels .65
+[.60, .71], six ear channels .67 [.62, .72], four .65, T7 and T8 .64; six minus 17 is .012
+[-.016, .034]. The paper now quotes these.

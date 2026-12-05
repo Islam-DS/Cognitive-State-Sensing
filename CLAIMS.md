@@ -423,3 +423,70 @@ the run. Balancing uses every recording's labels, so this is a diagnostic probe,
   (set b) on COG-BCI, all observations only, with the class-balanced-session caveat. (Updated at review
   round 10.)
 - **Pipeline:** Dev 2.
+
+### X11. Operating characteristics of the inference (Deviation 15, `results/simulation_operating_characteristics.json`)
+
+- **Status:** exploratory, descriptive; no EEG data. Plasmode generator built from the Cao
+  four-cell vectors, plus normal, t3 and lognormal generators; n = 14, 15, 17, 29; 2,000
+  replications per condition.
+- Plasmode, true θ = 0: percentile bootstrap coverage 91.7 to 93.5% across n; paired t 95.0% at
+  n = 17; sign-flip rejection 5.0% at n = 17; random-intercept interval coverage at least 99.9%.
+- Decision rule, plasmode, n = 17: θ = 0 gives row D 2.9%, row A 2.9%, row C 75.5%; θ equal to
+  the observed −0.090 gives row D in 100% of replications at every n.
+- Lognormal: bootstrap coverage 83.7 to 88.2%, sign-flip rejection 11.5 to 14.7%.
+- **What may be said.**
+  - The percentile bootstrap undercovers slightly at these sample sizes; the paired t interval
+    for the primary θ, [−0.118, −0.062], gives the same row.
+  - The random-intercept interval over-covers as Corollary 1 predicts (r̂ = 1.96 for EA,
+    limiting coverage .9999); it is less powerful, not safer.
+  - The decision rule's false-widening rate under the plasmode null is about 3% at n = 17.
+  - Not: that the inference is valid for strongly skewed contrasts.
+
+### X12. Corollary 1 on the primary dataset (Mathematics version)
+
+- **Status:** a theorem with a plug-in check. r̂ = 1.96 for EA and between 1.41 and 2.20 for EA,
+  EA-rest, RA and z; s_a² + s_b² > 2 s_θ² for all four. The identity of Proposition 1 holds to
+  1e-6 for all four (`tests/test_mixed_model_identity.py`).
+- **What may be said.** On this dataset the random-intercept interval is conservative for all four
+  methods. Not: that evaluation-protocol contrasts are conservative in general.
+
+### X13. Further decoders and reference variants (Deviation 16, `results/decoders_mechanisms_cao.json`)
+
+- **Status:** exploratory, with reading rules fixed before the run.
+- Logistic regression on band power: θ_EA = −0.057 [−0.093, −0.022], replicates the widening;
+  LOSO effect −0.102 [−0.161, −0.046], pooled effect −0.045 [−0.084, −0.008].
+- Tangent-space logistic regression: θ_EA = +0.026 [−0.031, +0.076], does not replicate; LOSO
+  effect +0.029 [−0.035, +0.087], pooled +0.003.
+- EEGNet, default architecture, untuned (Deviation 18, `results/eegnet_cao.json`): informative
+  (LOSO without EA .717, +0.217 [+0.172, +0.264] above chance); θ_EA = −0.021 [−0.073, +0.038],
+  does not replicate; LOSO effect −0.024 [−0.075, +0.034], pooled −0.002. Its interval excludes
+  the primary −0.090.
+- One EA reference per band: θ = −0.087; minus primary +0.003 [−0.022, +0.031]; reading: broadband
+  whitening not supported as a main contributor.
+- Eigenvalues floored at 10% of their mean: θ = −0.047 [−0.070, −0.026]; minus primary +0.043
+  [+0.018, +0.070], 48% of the widening; reading: inconclusive (a partial contribution).
+- **What may be said.**
+  - The widening is not specific to tree ensembles; on these data it is a property of EA combined
+    with band power, not of EA alone.
+  - Weak spatial directions of the reference contribute; the mechanism is not established.
+  - Not: that EA harms covariance-based decoders or convolutional networks (one untuned EEGNet
+    configuration was tested), or that the floor is a remedy (it was not
+    evaluated as a method, and a widening remains).
+
+### X14. Exact coverage of the random-intercept interval and its plug-in across datasets (Deviation 17, `results/coverage_theory.json`)
+
+- **Status:** Theorem 1 (exact coverage under normality) and Corollary 1 (limit, size, local power)
+  are proved in the Mathematics version; the formula agrees with Monte Carlo
+  (`tests/test_coverage_formula.py`) in a conservative (rho = 5.25) and an anti-conservative
+  (rho = 0.02) case. The plug-in is descriptive.
+- Plug-in over 25 dataset-method pairs from 7 datasets (EA-rest left out where it repeats EA):
+  rho between 1.20 and 6.78, all above 1; exact coverage at each dataset's n between .955 and
+  .9999. Primary EA: rho = 5.25, exact coverage .9994 at n = 17; the nominal 5% random-intercept
+  test behaves asymptotically like a paired test at level 1.2e-4.
+- **What may be said.**
+  - The exact expression and the condition rho > 1 are stated "to our knowledge" new for this
+    design; the underlying technique (pooled error terms under non-sphericity, quadratic forms in
+    normal variables) is classical and is cited as such.
+  - In the evaluation-protocol data analysed here, every pair is on the conservative side.
+  - Not: that all evaluation-protocol data are; the pairs share subjects within a dataset and
+    come from one family of decoders, and the plug-in has sampling error.

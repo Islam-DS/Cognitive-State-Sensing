@@ -131,6 +131,13 @@ def master_tex(df):
 DECISION_NOTE = {"S3_identity_rung_reduction_ea_cao": "reject$^{a}$", "S7_theta_ea_rest_cao": "reject$^{b}$"}
 
 
+def wide(text):
+    """Let a manuscript widen a table into its margin by defining the macros widetablestart and
+    widetableend (the MDPI layout does); elsewhere the hooks expand to nothing."""
+    text = text.replace(r"\setlength{\tabcolsep}", r"\ifdefined\widetablestart\widetablestart\fi\setlength{\tabcolsep}", 1)
+    return text.replace(r"\end{tabular}\end{table}", r"\end{tabular}\ifdefined\widetableend\widetableend\fi\end{table}")
+
+
 def secondary_tex():
     s = json.loads((ROOT / "results" / "secondary_family.json").read_text())
     # test, estimand, data and the preregistered prediction (PREREG section 8)
@@ -158,7 +165,7 @@ def secondary_tex():
         lines.append(f"{label} & {est} & [{t['ci95'][0]:+.3f}, {t['ci95'][1]:+.3f}] & "
                      f"{fmt_p(t['perm_p'])} & {fmt_p(t['holm_p'])} & {DECISION_NOTE.get(k, 'reject' if t['holm_reject_at_05'] else 'retain')} \\\\")
     lines += [r"\bottomrule\end{tabular}\end{table}"]
-    return "\n".join(lines) + "\n"
+    return wide("\n".join(lines) + "\n")
 
 
 def fmt_p(p):
@@ -218,7 +225,7 @@ def replication_tex():
                      f"{fmt_p(p)} & {ptype} & {row} & {mmrow} \\\\")
         previous = ptype
     lines += [r"\bottomrule\end{tabular}\end{table}"]
-    return "\n".join(lines) + "\n"
+    return wide("\n".join(lines) + "\n")
 
 
 def protocol_effects_tex():
@@ -274,7 +281,7 @@ def section10_tex():
     lines.append(f"SEED-VIG & RQ2, ear-adjacent $-$ full & {rq2['n']} & {rq2['mean']:+.3f} & "
                  f"[{rq2['ci95'][0]:+.3f}, {rq2['ci95'][1]:+.3f}] & {fmt_p(rq2['perm_p'])} & -- & ({rq2['decision_row']}) \\\\")
     lines += [r"\bottomrule\end{tabular}\end{table}"]
-    return "\n".join(lines) + "\n"
+    return wide("\n".join(lines) + "\n")
 
 
 def main():

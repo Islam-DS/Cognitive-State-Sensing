@@ -2584,3 +2584,214 @@ normalisation schemes change those shifts, and how the shifts relate to accuracy
 participants. Verification, 2026-10-17: bibliographic data and abstract via Crossref. The
 reviewer's narrower claim, that per-subject z-scoring mitigated both kinds of shift, is not in
 the abstract and is not cited. Added at the twelfth internal review round.
+
+## Batch added 2026-11-04: statistical references for the Mathematics version
+
+**Bates, S., Hastie, T., & Tibshirani, R. (2024). Cross-validation: what does it estimate and
+how well does it do it?** *Journal of the American Statistical Association*, 119(546),
+1434–1445. DOI 10.1080/01621459.2023.2197686. Shows that cross-validation estimates the average
+error over training sets drawn from the population rather than the error of the fitted model,
+and that naive intervals undercover. Cited for the principle that an evaluation protocol defines
+an estimand, which this paper applies to the pooled and subject-disjoint protocols.
+Verification, 2026-11-04: bibliographic data via Crossref; abstract and section structure read.
+
+**Varoquaux, G. (2018). Cross-validation failure: small sample sizes lead to large error bars.**
+*NeuroImage*, 180, 68–77. DOI 10.1016/j.neuroimage.2017.06.061. Cited for the width of
+cross-validation error bars at neuroimaging sample sizes, which motivates subject-level
+intervals here. Verification, 2026-11-04: bibliographic data via Crossref; abstract and section
+structure read.
+
+**Efron, B., & Tibshirani, R. J. (1994). An Introduction to the Bootstrap.** Chapman and
+Hall/CRC. DOI 10.1201/9780429246593. Cited for the percentile bootstrap interval. Verification,
+2026-11-04: bibliographic data via Crossref.
+
+**Good, P. I. (2005). Permutation, Parametric and Bootstrap Tests of Hypotheses** (3rd ed.).
+Springer Series in Statistics. Springer. DOI 10.1007/b138696. Cited for the sign-flip
+permutation test of a paired mean. Verification, 2026-11-04: DOI resolves to the Springer
+record; title, series and year via Crossref.
+
+**Holm, S. (1979). A simple sequentially rejective multiple test procedure.** *Scandinavian
+Journal of Statistics*, 6(2), 65–70. JSTOR 4615733. Cited for the Holm procedure and its
+control of the familywise error rate. Verification, 2026-11-04: bibliographic data (volume,
+issue, pages, JSTOR stable URL) confirmed from two independent catalogue records.
+
+**Lakens, D. (2017). Equivalence tests: a practical primer for t tests, correlations, and
+meta-analyses.** *Social Psychological and Personality Science*, 8(4), 355–362. DOI
+10.1177/1948550617697177. Cited for reading an interval against an equivalence margin.
+Verification, 2026-11-04: bibliographic data via Crossref.
+
+## Batch added 2026-11-05: references for the restructured Mathematics version
+
+**Gelman, A., & Stern, H. (2006). The difference between "significant" and "not significant" is
+not itself statistically significant.** *The American Statistician*, 60(4), 328–331. DOI
+10.1198/000313006X152649. Cited for the principle that a comparison of two effects requires a test
+of their difference, which is the interaction contrast studied here. Verification, 2026-11-05:
+bibliographic data via Crossref.
+
+**Nieuwenhuis, S., Forstmann, B. U., & Wagenmakers, E.-J. (2011). Erroneous analyses of
+interactions in neuroscience: a problem of significance.** *Nature Neuroscience*, 14(9),
+1105–1107. DOI 10.1038/nn.2886. Of 157 papers in five leading journals where the comparison of two
+effects arose, 79 compared their significance instead of testing the difference. Cited for how
+common that error is. Verification, 2026-11-05: bibliographic data via Crossref; counts from the
+PubMed abstract.
+
+**Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for
+confirmatory hypothesis testing: Keep it maximal.** *Journal of Memory and Language*, 68(3),
+255–278. DOI 10.1016/j.jml.2012.11.001. States that random-intercepts-only mixed models applied to
+within-subject manipulations "can have catastrophically high Type I error rates". Cited as the
+anti-conservative case of Corollary 1, which also gives the conservative case. Verification,
+2026-11-05: Crossref; sentence read in the author-hosted PDF.
+
+**Rosenblatt, M., Tejavibulya, L., Jiang, R., Noble, S., & Scheinost, D. (2024). Data leakage
+inflates prediction performance in connectome-based machine learning models.** *Nature
+Communications*, 15, 1829. DOI 10.1038/s41467-024-46150-w. Feature-selection leakage and repeated
+subjects inflate prediction performance; small datasets make it worse. Cited with the leakage
+literature. Verification, 2026-11-05: Crossref; abstract read in the publisher PDF.
+
+**Kapoor, S., Cantrell, E. M., Peng, K., et al. (2024). REFORMS: Consensus-based recommendations
+for machine-learning-based science.** *Science Advances*, 10(18), eadk3452. DOI
+10.1126/sciadv.adk3452. A 32-item reporting checklist in eight modules. Cited for the checklist
+supplied with the Mathematics version. Verification, 2026-11-05: Crossref; abstract via PMC.
+
+**Gulrajani, I., & Lopez-Paz, D. (2021). In search of lost domain generalization.** ICLR 2021,
+https://openreview.net/forum?id=lQdXeXDoWtI. Under a fixed model-selection protocol, no domain
+generalisation algorithm beat empirical risk minimisation by more than one point. Cited as a
+precedent for an evaluation protocol reversing conclusions about methods meant to generalise.
+Verification, 2026-11-05: title, authors, venue and OpenReview link via the ML Anthology record.
+
+**Benavoli, A., Corani, G., Demšar, J., & Zaffalon, M. (2017). Time for a change: a tutorial for
+comparing multiple classifiers through Bayesian analysis.** *Journal of Machine Learning
+Research*, 18(77), 1–36. https://www.jmlr.org/papers/v18/16-305.html. Introduces a region of
+practical equivalence for classifier comparisons. Cited alongside the equivalence margin of the
+decision rule. Verification, 2026-11-05: JMLR listing; section structure read via arXiv 1606.04316.
+
+**Wang, T., Ke, Y., He, F., & Ming, D. (2024). Improving EEG-based cross-subject mental workload
+classification performance with Euclidean-aligned periodic and aperiodic features.** 46th Annual
+International Conference of the IEEE EMBC, 1–4. DOI 10.1109/EMBC53108.2024.10782484. Aligned
+periodic and aperiodic spectral features reached 0.791 cross-subject accuracy against 0.731 for
+unaligned power spectral density features. Cited as evidence that alignment can help spectral
+features, against which the band-power result here is set. Verification, 2026-11-05: Crossref;
+findings from the abstract only, full text not read.
+
+**Franklin, J. M., Schneeweiss, S., Polinski, J. M., & Rassen, J. A. (2014). Plasmode simulation
+for the evaluation of pharmacoepidemiologic methods in complex healthcare databases.**
+*Computational Statistics & Data Analysis*, 72, 219–226. DOI 10.1016/j.csda.2013.10.018. Cited for
+the plasmode design, which resamples observed data and imposes a known effect. Verification,
+2026-11-05: Crossref.
+
+## Batch added 2026-11-05: repeated-measures theory for Theorem 1 of the Mathematics version
+
+**Box, G. E. P. (1954). Some theorems on quadratic forms applied in the study of analysis of
+variance problems, II.** *The Annals of Mathematical Statistics*, 25(3), 484–498. DOI
+10.1214/aoms/1177728717. Effects of unequal variances and correlated errors on the two-way
+classification; source of the approximation behind sphericity corrections. Cited for the bias of
+pooled-error tests when the contrast covariance is not spherical. Verification, 2026-11-05: Crossref.
+
+**Greenhouse, S. W., & Geisser, S. (1959). On methods in the analysis of profile data.**
+*Psychometrika*, 24(2), 95–112. DOI 10.1007/BF02289823. Cited with Box (1954) for corrections of
+repeated-measures tests under non-sphericity. Verification, 2026-11-05: Crossref.
+
+**Huynh, H., & Feldt, L. S. (1970). Conditions under which mean square ratios in repeated
+measurements designs have exact F-distributions.** *Journal of the American Statistical
+Association*, 65(332), 1582–1589. DOI 10.1080/01621459.1970.10481187. Cited for sphericity as the
+condition for exact pooled-error tests. Verification, 2026-11-05: Crossref.
+
+**Imhof, J. P. (1961). Computing the distribution of quadratic forms in normal variables.**
+*Biometrika*, 48(3/4), 419–426. DOI 10.2307/2332763. Cited for the numerical evaluation of
+Theorem 1; `experiments/exp31_coverage_theory.py` implements its inversion formula, checked
+against Monte Carlo by `tests/test_coverage_formula.py`. Verification, 2026-11-05: Crossref.
+
+**Barr, D. J. (2013). Random effects structure for testing interactions in linear mixed-effects
+models.** *Frontiers in Psychology*, 4, 328. DOI 10.3389/fpsyg.2013.00328. Simulations of 2 x 2
+designs with replicated observations: omitting the by-subject random slope of the interaction gave
+unacceptably high Type I error. Cited for that result. Verification, 2026-11-05: Crossref; finding
+from the PMC abstract and summary, full text not read.
+
+## Batch added 2026-11-06: prior work on pooled error terms, which Proposition 2 specialises
+
+**Gurka, M. J., Edwards, L. J., & Muller, K. E. (2011). Avoiding bias in mixed model inference
+for fixed effects.** *Statistics in Medicine*, 30(22), 2696–2707. DOI 10.1002/sim.4293. For
+complete, balanced Gaussian data, gives the exact null distribution of mixed-model Wald tests when
+compound symmetry is assumed wrongly, as Pr{Q <= 0} for a quadratic form with eigenvalue weights,
+and its large-sample limit; Corollary 1 states that the wrong assumption inflates Type I error,
+proved by counterexample (group x linear time, p = 5 and 10). No condition for the direction of
+the bias is given, and conservative tests under misspecified compound symmetry are not discussed.
+The exact coverage of the Mathematics version's Theorem 1 is a special case, so it is now cited as
+Proposition 2 of this result. Verification, 2026-11-06: Crossref; full text read (author
+manuscript, PMC3396027).
+
+**Boik, R. J. (1981). A priori tests in repeated measures designs: Effects of nonsphericity.**
+*Psychometrika*, 46(3), 241–255. DOI 10.1007/BF02293733. Derives upper and lower bounds on the size
+and power of a priori repeated-measures F tests under nonsphericity; small departures (.97 <=
+epsilon < 1) can seriously affect both; recommends separate rather than pooled error terms.
+Cited for these statements only. Verification, 2026-11-06: Crossref; abstract read; the full
+text is paywalled and was not read, so whether it states the variance-ratio condition of
+Corollary 1 is unknown.
+
+**Maxwell, S. E. (1980). Pairwise multiple comparisons in repeated measures designs.** *Journal
+of Educational Statistics*, 5(3), 269–287. DOI 10.3102/10769986005003269. Monte Carlo: Tukey's
+WSD, which uses a pooled error term, inflates alpha when sphericity fails; recommends Bonferroni
+with a separate error term per comparison. Verification, 2026-11-06: Crossref; abstract read.
+
+**Mitzel, H. C., & Games, P. A. (1981). Circularity and multiple comparisons in repeated measure
+designs.** *British Journal of Mathematical and Statistical Psychology*, 34(2), 253–259. DOI
+10.1111/j.2044-8317.1981.tb00635.x. Reported that under nonsphericity the pooled error term in
+pairwise comparisons can give either lenient or conservative Type I error rates, and recommended
+separate error terms. Verification, 2026-11-06: Crossref for the bibliographic data; the content
+is from the account in Field (1998), "A bluffer's guide to sphericity", BPS-MSC Newsletter 6(1);
+the original was not read.
+
+**Lawhern, V. J., Solon, A. J., Waytowich, N. R., Gordon, S. M., Hung, C. P., & Lance, B. J.
+(2018). EEGNet: a compact convolutional neural network for EEG-based brain-computer
+interfaces.** *Journal of Neural Engineering*, 15(5), 056013. DOI 10.1088/1741-2552/aace8c.
+Introduces the depthwise-separable architecture used, through braindecode, for the post hoc
+EEGNet decoder of Deviation 18. Verification, 2026-11-07: PubMed (PMID 29932424); abstract read.
+
+**Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., et al. (2017). Cross-validation
+strategies for data with temporal, spatial, hierarchical, or phylogenetic structure.** *Ecography*,
+40(8), 913-929. DOI 10.1111/ecog.02881. Review with simulations and case studies: blocked
+cross-validation, splitting by group, space or time, usually estimates prediction error on new
+data better than random splitting when the data are dependent. Cited to show that the
+pooled-versus-grouped question is not specific to EEG. Verification, 2026-11-23: bibliographic
+data and abstract from institutional repository listings (University of Melbourne, Wright State
+University) and the Dryad companion dataset; full text not read; the author list in the bib
+entry is truncated after the fifth author.
+
+## Batch added 2026-11-26: wearable datasets for the analysis of Deviation 23
+
+**Weiss, G. (2019). WISDM Smartphone and Smartwatch Activity and Biometrics Dataset.** UCI Machine
+Learning Repository. DOI 10.24432/C5HK59. Accelerometer and gyroscope recordings of 18 activities
+from 51 subjects, with features supplied for 10-s windows; the watch-accelerometer features are
+used. Verification, 2026-11-26: DataCite record; the release's own description read.
+
+**Reyes-Ortiz, J., & Anguita, D. (2013). Human Activity Recognition Using Smartphones.** UCI
+Machine Learning Repository. DOI 10.24432/C54S4K. Smartphone inertial signals of 30 subjects and 6
+activities with 561 supplied features. Verification, 2026-11-26: DataCite record; the release's
+README read.
+
+**Schmidt, P., Reiss, A., Duerichen, R., Marberger, C., & Van Laerhoven, K. (2018). Introducing
+WESAD, a multimodal dataset for wearable stress and affect detection.** *Proceedings of the 20th
+ACM International Conference on Multimodal Interaction*, 400–408. DOI 10.1145/3242969.3242985.
+Chest- and wrist-worn physiological and motion signals from 15 subjects under baseline, stress and
+amusement. Verification, 2026-11-26: Crossref (first four authors listed there); the release's
+readme read.
+
+## Batch added 2026-12-03: references for the BBBD earable paper
+
+**Madsen, J., Kuppa, N., & Parra, L. C. (2026). The Brain, Body, and Behaviour Dataset (BBBD): Multimodal Recordings during Educational Videos.** *Scientific Data*. DOI: 10.1038/s41597-026-07215-1. This is the dataset paper for the primary data. Verification: the citation and DOI come from the dataset's own documentation file (llms.txt) on the official BBBD site. The Zenodo record (dated 2026-03-26) and the bioRxiv preprint (10.1101/2025.04.29.651259) confirm the title and authors. Volume and article number could not be retrieved, so the entry gives the DOI only.
+
+**Madsen, J., & Parra, L. C. (2025). Attentional state, not trait, predicts test performance in video-based learning.** *iScience*, 28(10), 113622. DOI: 10.1016/j.isci.2025.113622. This paper is the closest prior work. It reports CorrCA-based ISC on a 64-channel montage on the same BBBD experiments (N = 152), and finds that ISC predicts quiz performance and is reduced by distraction. Verification: PubMed record PMID 41126884 and the full text in PMC12538096.
+
+**Madsen, J., Júlio, S. U., Gucik, P. J., Steinberg, R., & Parra, L. C. (2021). Synchronized eye movements predict test scores in online video education.** *PNAS*, 118(5), e2016980118. DOI: 10.1073/pnas.2016980118. Verification: PubMed record PMID 33509928.
+
+**Cohen, S. S., Madsen, J., Touchan, G., Robles, D., Lima, S. F. A., Henin, S., & Parra, L. C. (2018). Neural engagement with online educational videos predicts learning performance for individual students.** *Neurobiology of Learning and Memory*, 155, 60–64. DOI: 10.1016/j.nlm.2018.06.011. Verification: PubMed record PMID 29953947.
+
+**Dmochowski, J. P., Sajda, P., Dias, J., & Parra, L. C. (2012). Correlated components of ongoing EEG point to emotionally laden attention -- a possible marker of engagement?** *Frontiers in Human Neuroscience*, 6, 112. DOI: 10.3389/fnhum.2012.00112. Verification: PubMed record PMID 22623915.
+
+**Poulsen, A. T., Kamronn, S., Dmochowski, J., Parra, L. C., & Hansen, L. K. (2017). EEG in the classroom: Synchronised neural recordings during video presentation.** *Scientific Reports*, 7, 43916. DOI: 10.1038/srep43916. Verification: PubMed record PMID 28266588.
+
+**Debener, S., Emkes, R., De Vos, M., & Bleichner, M. (2015). Unobtrusive ambulatory EEG using a smartphone and flexible printed electrodes around the ear.** *Scientific Reports*, 5, 16743. DOI: 10.1038/srep16743. Verification: PubMed record PMID 26572314.
+
+**Holtze, B., Rosenkranz, M., Jaeger, M., Debener, S., & Mirkovic, B. (2022). Ear-EEG measures of auditory attention to continuous speech.** *Frontiers in Neuroscience*, 16, 869426. DOI: 10.3389/fnins.2022.869426. This study reports around-the-ear ISC tracking auditory attention to speech. It does not cover video or learning outcomes. Verification: PubMed record PMID 35592265.
+
+**Kidmose, P., Looney, D., Ungstrup, M., Rank, M. L., & Mandic, D. P. (2013). A study of evoked potentials from ear-EEG.** *IEEE Transactions on Biomedical Engineering*, 60(10), 2824–2830. DOI: 10.1109/TBME.2013.2264956. Verification: PubMed record PMID 23722447.

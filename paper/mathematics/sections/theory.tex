@@ -1,0 +1,134 @@
+\section{The Interaction Contrast}
+\label{sec:theory}
+
+\subsection{Setting and Estimand}
+\label{sec:notation}
+
+Let $i = 1, \dots, n$ index subjects drawn from a population, and let $E_i$ be the scored epochs of subject $i$, each with a class label in $\mathcal{K}$; $\mathcal{K}_i$ denotes the classes present in $E_i$. An \emph{evaluation protocol} $p$ generates partitions of all epochs into training and test sets, possibly depending on a seed $s$, such that every scored epoch is tested exactly once per partition. A \emph{method} $m$ is a transformation applied before the classifier, and $m_0$ is no transformation. With $\hat y_e^{\,p,s}(m)$ the prediction for epoch $e$ from the model trained without $e$'s fold, the per-subject balanced accuracy is
+\begin{equation}
+\mathrm{BA}_{i,s}^{p}(m) = \frac{1}{|\mathcal{K}_i|} \sum_{k \in \mathcal{K}_i} \frac{\bigl|\{e \in E_i : y_e = k,\ \hat y_e^{\,p,s}(m) = k\}\bigr|}{\bigl|\{e \in E_i : y_e = k\}\bigr|},
+\label{eq:ba}
+\end{equation}
+and $\mathrm{BA}_i^p(m)$ is its mean over the $S_p$ seeds of protocol $p$. Its chance level is $1/|\mathcal{K}_i|$; a subject with one class is not scored.
+
+\begin{Definition}[Effect, gap and contrast]
+\label{def:theta}
+For protocols $p$ and $q$ and subject $i$, the \emph{effect} of method $m$ under $p$, the \emph{gap} between $p$ and $q$, and the \emph{contrast} of $m$ on the gap between $p$ and LOSO are
+\begin{equation}
+\Delta_i^{p}(m) = \mathrm{BA}_i^{p}(m) - \mathrm{BA}_i^{p}(m_0), \qquad
+G_i^{p,q}(m) = \mathrm{BA}_i^{p}(m) - \mathrm{BA}_i^{q}(m),
+\end{equation}
+\begin{equation}
+\theta_i^{p}(m) = G_i^{p,\mathrm{LOSO}}(m_0) - G_i^{p,\mathrm{LOSO}}(m).
+\label{eq:theta}
+\end{equation}
+The estimand is the population mean $\theta = \mathrm{E}[\theta_i^{\mathrm{pooled}}(m)]$. A positive $\theta$ means that the method closes the gap between pooled and subject-disjoint accuracy; a negative $\theta$ means that it widens it.
+\end{Definition}
+
+In the sense of \citet{bates2024cv}, these are averages over subjects of the accuracy of a model retrained on each training set, not the accuracy of a single fitted model.
+
+\begin{Lemma}[Effect decomposition]
+\label{lem:identity}
+For every subject, protocol $p$ and method $m$, $\theta_i^{p}(m) = \Delta_i^{\mathrm{LOSO}}(m) - \Delta_i^{p}(m)$, and the same identity holds for population means and sample means.
+\end{Lemma}
+
+\begin{proof}
+By Equation~\eqref{eq:theta},
+\[
+\theta_i^p(m) = \bigl[\mathrm{BA}_i^p(m_0) - \mathrm{BA}_i^{\mathrm{LOSO}}(m_0)\bigr] - \bigl[\mathrm{BA}_i^p(m) - \mathrm{BA}_i^{\mathrm{LOSO}}(m)\bigr],
+\]
+and regrouping the four terms by protocol gives the identity; linearity gives the rest.
+\end{proof}
+
+\begin{Remark}[The sign of $\theta$ does not say which protocol moved]
+\label{rem:sign}
+By Lemma~\ref{lem:identity}, $\theta < 0$ whenever the pooled effect exceeds the subject-disjoint effect. This holds both for a loss on new subjects with no pooled change ($\Delta^{\mathrm{LOSO}} < 0 = \Delta^{\mathrm{pooled}}$) and for a pooled gain larger than any subject-disjoint gain ($\Delta^{\mathrm{pooled}} > \Delta^{\mathrm{LOSO}} \geq 0$). The first harms new users and the second does not, and both occur in the data analysed here (Figure~\ref{fig:interaction}). A value of $\theta$ should therefore be reported with both effects.
+\end{Remark}
+
+\begin{Remark}[Ladders of protocols]
+\label{rem:ladder}
+If protocols $p_0 = \text{pooled}, p_1, \dots, p_K = \mathrm{LOSO}$ are evaluated on a common set of subjects, the gap telescopes, $G_i^{p_0,\mathrm{LOSO}}(m) = \sum_{k<K} G_i^{p_k,p_{k+1}}(m)$, and so does $\theta_i$. Each intermediate protocol therefore takes its share of $\theta$, which is how the ladder of Section~\ref{sec:data} separates temporal adjacency from subject identity.
+\end{Remark}
+
+\subsection{The Paired Analysis and the Random-Intercept Mixed Model}
+\label{sec:mixed}
+
+Write the four cells of subject $i$ in the order $(\text{pooled}, m_0)$, $(\text{pooled}, m)$, $(\mathrm{LOSO}, m_0)$, $(\mathrm{LOSO}, m)$ as $y_i \in \mathbb{R}^4$, and define three orthogonal within-subject contrasts, of protocol, method and interaction,
+\begin{equation}
+a_i = (1, 1, -1, -1)\,y_i, \qquad b_i = (1, -1, 1, -1)\,y_i, \qquad \theta_i = (1, -1, -1, 1)\,y_i,
+\label{eq:contrasts}
+\end{equation}
+with population variances $\sigma_a^2$, $\sigma_b^2$, $\sigma_\theta^2$ and sample variances $s_a^2$, $s_b^2$, $s_\theta^2$. The paired analysis uses $\bar\theta = n^{-1}\sum_i \theta_i$ with standard error $s_\theta/\sqrt{n}$. A common alternative fits
+\begin{equation}
+\mathrm{BA}_{i}^{p}(m) = \mu + \alpha\,\mathbf{1}[p = \text{pooled}] + \beta\,\mathbf{1}[m \neq m_0] + \gamma\,\mathbf{1}[p = \text{pooled}]\,\mathbf{1}[m \neq m_0] + u_i + \varepsilon_{ipm},
+\label{eq:mixed}
+\end{equation}
+with independent $u_i \sim (0, \sigma_u^2)$ and $\varepsilon_{ipm} \sim (0, \sigma^2)$, a random intercept for each subject and no random slopes.
+
+\begin{Proposition}[Same estimate, different variance]
+\label{prop:mixed}
+Suppose every subject is observed in all four cells. Then
+\begin{enumerate}[label=(\roman*)]
+\item for all $\sigma_u^2 \geq 0$ and $\sigma^2 > 0$, the generalised least-squares estimate of $\gamma$ is $\hat\gamma = -\bar\theta$;
+\item when the restricted maximum-likelihood (REML) estimate of $\sigma_u^2$ is positive, the model-based standard error of $\hat\gamma$ is $\widehat{\mathrm{SE}}_{\mathrm{mm}} = \sqrt{(s_a^2 + s_b^2 + s_\theta^2)/(3n)}$.
+\end{enumerate}
+\end{Proposition}
+
+The proof (Appendix~\ref{app:proof}) uses the fact that the fixed-effects design of one subject is square and invertible, so the generalised least-squares fit reproduces the four cell means whatever the variance components. The two analyses therefore never disagree about the size of the interaction; they disagree only about its precision, and part (ii) says by how much. The model with a random intercept alone assumes a common residual variance for all within-subject contrasts, so it pools the variation of the protocol and method contrasts into the error of the interaction.
+
+\subsection{Exact and Limiting Coverage of the Random-Intercept Interval}
+\label{sec:coverage}
+
+Let $C$ be the $3 \times 4$ matrix whose rows are the contrast vectors of Equation~\eqref{eq:contrasts}, let $\Omega = C \Sigma C^\top$ be the covariance of $(a_i, b_i, \theta_i)$ when $y_i$ has covariance $\Sigma$, with eigenvalues $\omega_1, \omega_2, \omega_3$, and define the variance ratio
+\begin{equation}
+\rho = \frac{\sigma_a^2 + \sigma_b^2}{2\,\sigma_\theta^2}, \qquad r = \sqrt{\frac{\sigma_a^2 + \sigma_b^2 + \sigma_\theta^2}{3\,\sigma_\theta^2}} = \sqrt{\frac{2\rho + 1}{3}}.
+\label{eq:rho}
+\end{equation}
+For $c > 0$ write $I_c = \bar\theta \pm c\,\widehat{\mathrm{SE}}_{\mathrm{mm}}$. By Proposition~\ref{prop:mixed}, $I_c$ is the random-intercept Wald interval whenever the REML estimate of $\sigma_u^2$ is positive.
+
+\begin{Theorem}[Exact coverage under normality]
+\label{thm:exact}
+Let $y_1, \dots, y_n$ be independent $N_4(\mu, \Sigma)$ with $n \geq 2$ and $\sigma_\theta^2 > 0$. Then
+\begin{equation}
+\Pr(\theta \in I_c) = \Pr\Bigl( Z^2 - \frac{c^2}{3(n-1)\,\sigma_\theta^2} \sum_{k=1}^{3} \omega_k X_k \leq 0 \Bigr),
+\label{eq:exact}
+\end{equation}
+where $Z \sim N(0, 1)$ and $X_1, X_2, X_3 \sim \chi^2_{n-1}$ are independent. The coverage depends on $\Sigma$ only through $\omega_1, \omega_2, \omega_3$ and $\sigma_\theta^2$, and it is the distribution function at zero of a linear combination of independent chi-square variables, which can be evaluated to any accuracy \citep{imhof1961}. Under sphericity, $\Omega = \omega I_3$, the interval $I_c$ with $c = t_{3(n-1),\,1-\alpha/2}$ has coverage exactly $1 - \alpha$.
+\end{Theorem}
+
+The proof (Appendix~\ref{app:proof}) uses the independence of the sample mean and the sample covariance of normal vectors and the spectral decomposition of a Wishart matrix. The next result drops normality and lets $n$ grow.
+
+\begin{Corollary}[Limiting coverage, size and power]
+\label{cor:coverage}
+Let $y_1, \dots, y_n$ be independent and identically distributed with finite second moments and $\sigma_\theta^2 > 0$, and suppose that the REML estimate of $\sigma_u^2$ is positive with probability tending to one. With $z = z_{1-\alpha/2}$,
+\begin{enumerate}[label=(\roman*)]
+\item $\Pr(\theta \in I_z) \to 2\,\Phi(z\, r) - 1$, so the random-intercept interval is asymptotically conservative if and only if $\rho > 1$, exact if $\rho = 1$, and anti-conservative if $\rho < 1$;
+\item the test that rejects $\theta = 0$ when $0 \notin I_z$ has asymptotic size $2\{1 - \Phi(z\, r)\}$ and, under local alternatives $\theta = h\,\sigma_\theta/\sqrt{n}$, asymptotic power $1 - \Phi(z\, r - h) + \Phi(-z\, r - h)$, which is the power of the paired test at level $2\{1 - \Phi(z\, r)\}$.
+\end{enumerate}
+\end{Corollary}
+
+\begin{proof}
+By the central limit theorem, $\sqrt{n}(\bar\theta - \theta)/\sigma_\theta \to N(0,1)$ in distribution, and by the law of large numbers and Proposition~\ref{prop:mixed}(ii), $\sqrt{n}\,\widehat{\mathrm{SE}}_{\mathrm{mm}} \to \sigma_\theta\, r$ in probability. By Slutsky's theorem, $(\bar\theta - \theta)/\widehat{\mathrm{SE}}_{\mathrm{mm}} \to N(0, r^{-2})$, which gives (i), since $2\Phi(z r) - 1 > 1 - \alpha$ exactly when $r > 1$, that is, $\rho > 1$. Under $\theta = h\sigma_\theta/\sqrt{n}$ the same argument gives $\bar\theta/\widehat{\mathrm{SE}}_{\mathrm{mm}} \to N(h/r, r^{-2})$, so the rejection probability $\Pr(|\bar\theta/\widehat{\mathrm{SE}}_{\mathrm{mm}}| > z)$ tends to $\Pr(|Z + h| > z r)$, which is (ii).
+\end{proof}
+
+\begin{Remark}[Relation to sphericity and to the random-slopes literature]
+\label{rem:barr}
+In the $2 \times 2$ design each effect has one degree of freedom, so the paired analysis, which tests each effect against its own error term, needs no assumption on $\Omega$. The random-intercept model instead uses the pooled error term of the classical split-plot analysis, which yields exact tests when $\Omega$ is spherical \citep{huynh1970} and biased tests otherwise \citep{box1954,greenhouse1959}. Theorem~\ref{thm:exact} gives that bias exactly for the interaction, and Corollary~\ref{cor:coverage} shows that asymptotic validity needs only $\rho = 1$, a trace condition weaker than sphericity, while the finite-sample coverage also depends on how unequal the eigenvalues of $\Omega$ are. Simulations have shown that random-intercept-only models of within-subject effects can have very high Type I error rates \citep{barr2013}, and that omitting the by-subject slope of an interaction inflates its Type I error in replicated $2 \times 2$ designs \citep{barr2013interactions}; the case $\rho < 1$ is that failure, in closed form. The case $\rho > 1$ is the opposite failure, a loss of power, and it arises whenever the pooled-minus-subject-disjoint gap varies between subjects more than a method's effect on it does. The exact null distribution of mixed-model tests under a wrongly assumed compound symmetry was given by \citet{gurka2011}, of which Equation~\eqref{eq:exact} is a special case, and the size and power of pooled-error contrast tests were bounded by \citet{boik1981}; the corollary adds the explicit dividing line $\rho = 1$ for this design. On the primary dataset $\hat\rho = \nCovRhoPrimary$ for EA, so by Corollary~\ref{cor:coverage}(ii) the random-intercept test at nominal level 5\% behaves asymptotically like a paired test at level \nCovEffAlpha.
+\end{Remark}
+
+\subsection{Inference and Decision Rule}
+\label{sec:stats}
+
+The estimator of $\theta$ is $\bar\theta$. Its 95\% interval $[L, U]$ is the percentile interval of the means of $10{,}000$ resamples of $n$ subjects drawn with replacement \citep{efron1994}; resampling subjects keeps the unit of inference at the level at which the estimand is defined \citep{varoquaux2018}. The two-sided permutation $p$-value is the proportion of $10{,}000$ random sign vectors $\varepsilon \in \{-1, 1\}^n$ with $|n^{-1} \sum_i \varepsilon_i \theta_i| \geq |\bar\theta|$, valid when each $\theta_i$ is symmetric about zero under the null hypothesis \citep{good2005}; a proportion of zero is reported as $<$.0001.
+
+\begin{Definition}[Decision rule]
+\label{def:rule}
+Given a margin $\delta > 0$ and the interval $[L, U]$ from $n$ subjects, the decision row is the first that applies of:
+A, if $L > 0$ and $U \geq \delta$ (the method closes the gap);
+D, if $U < 0$ (the method widens the gap);
+B, if $L > 0$ (it closes the gap by less than $\delta$);
+C, if $-\delta < L$ and $U < \delta$ (equivalence to no change);
+E otherwise (inconclusive). If $n < 15$, only rows A and D are available.
+\end{Definition}
+
+The preregistered margin is $\delta = 0.04$ in balanced accuracy, which plays the role of a region of practical equivalence \citep{benavoli2017}. Row C uses the 95\% interval and so is more conservative than two one-sided tests at the 5\% level, which use a 90\% interval \citep{lakens2017}. Secondary tests are decided by Holm's procedure \citep{holm1979} over their permutation $p$-values. The rule was fixed before the data were analysed; its operating characteristics at the realised sample size are the subject of the next section.

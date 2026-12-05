@@ -1,0 +1,43 @@
+wisdm {'subjects_released': 50, 'subjects_with_every_class': 45, 'windows': 15781, 'features': 91, 'classes': 18, 'chance': 0.05555555555555555}
+  none pooled seed 0: mean BA 0.871
+  none pooled seed 1: mean BA 0.869
+  none pooled seed 2: mean BA 0.870
+  none pooled seed 3: mean BA 0.872
+  none pooled seed 4: mean BA 0.869
+  none loso seed 0: mean BA 0.704
+wisdm {'pooled_mean_ba': 0.8703052527848438, 'loso_mean_ba': 0.7036941462900471, 'passed': True, 'failed': None}
+  z pooled seed 0: mean BA 0.911
+  z pooled seed 1: mean BA 0.908
+  z pooled seed 2: mean BA 0.910
+  z pooled seed 3: mean BA 0.909
+  z pooled seed 4: mean BA 0.911
+Traceback (most recent call last):
+  File "G:\Cognitive State Sensing\experiments\exp36_wearables.py", line 251, in <module>
+    {"gate": gate, "theta": theta}[sys.argv[1]](sys.argv[2:] or list(LOADERS))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Cognitive State Sensing\experiments\exp36_wearables.py", line 234, in theta
+    ps_z, chosen = per_subject_ba(name, zscore_by_subject(X, s), y, s, "z")
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Cognitive State Sensing\experiments\exp36_wearables.py", line 175, in per_subject_ba
+    model, best = tuned_fit(X[train], y[train], s[train], rung, seed)
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Cognitive State Sensing\experiments\exp36_wearables.py", line 153, in tuned_fit
+    scores = [np.mean([balanced_accuracy_score(y[v], clone(c).fit(X[t], y[t]).predict(X[v])) for t, v in inner])
+                                                     ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\sklearn\base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Python314\Lib\site-packages\sklearn\ensemble\_hist_gradient_boosting\gradient_boosting.py", line 956, in fit
+    grower.grow()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\sklearn\ensemble\_hist_gradient_boosting\grower.py", line 388, in grow
+    self.split_next()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\sklearn\ensemble\_hist_gradient_boosting\grower.py", line 620, in split_next
+    smallest_child.histograms = self.histogram_builder.compute_histograms_brute(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        smallest_child.sample_indices, smallest_child.allowed_features
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sklearn/ensemble/_hist_gradient_boosting/histogram.pyx", line 142, in sklearn.ensemble._hist_gradient_boosting.histogram.HistogramBuilder.compute_histograms_brute
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 455. KiB for an array with shape (91, 256) and data type [('sum_gradients', '<f8'), ('sum_hessians', '<f8'), ('count', '<u4')]

@@ -1,0 +1,23 @@
+WESAD S2
+WESAD S3
+WESAD S4
+WESAD S5
+WESAD S6
+WESAD S7
+WESAD S8
+WESAD S9
+WESAD S10
+WESAD S11
+WESAD S13
+WESAD S14
+WESAD S15
+WESAD S16
+WESAD S17
+wesad {'subjects_released': 15, 'subjects_with_every_class': 15, 'windows': 1015, 'features': 63, 'classes': 2, 'chance': 0.5}
+  none pooled seed 0: mean BA 0.992
+  none pooled seed 1: mean BA 0.990
+  none pooled seed 2: mean BA 0.992
+  none pooled seed 3: mean BA 0.990
+  none pooled seed 4: mean BA 0.997
+  none loso seed 0: mean BA 0.846
+wesad {'pooled_mean_ba': 0.9921932298047319, 'loso_mean_ba': 0.846044282842595, 'passed': False, 'failed': 'pooled accuracy at the ceiling'}

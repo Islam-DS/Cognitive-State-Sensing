@@ -1,0 +1,46 @@
+{
+  "label": "SEED-VIG ear-adjacent subsets, ladder pipeline, LOSO",
+  "17_full": {
+    "n_channels": 17,
+    "mean_balanced_accuracy": 0.6548257309403097,
+    "ci95": [
+      0.6025713273004999,
+      0.710937453263429
+    ],
+    "n_subjects": 21
+  },
+  "ear_6": {
+    "n_channels": 6,
+    "mean_balanced_accuracy": 0.6666019211430173,
+    "ci95": [
+      0.6164619642545555,
+      0.7192504254157129
+    ],
+    "n_subjects": 21
+  },
+  "ear_4": {
+    "n_channels": 4,
+    "mean_balanced_accuracy": 0.6456692830416704,
+    "ci95": [
+      0.5957050525825263,
+      0.699320120595975
+    ],
+    "n_subjects": 21
+  },
+  "ear_2": {
+    "n_channels": 2,
+    "mean_balanced_accuracy": 0.6443671942978272,
+    "ci95": [
+      0.5918428482179117,
+      0.7011535986702602
+    ],
+    "n_subjects": 21
+  },
+  "ear6_minus_full": {
+    "mean": 0.011776190202707546,
+    "ci95": [
+      -0.015868281963325393,
+      0.0339426051552913
+    ]
+  }
+}

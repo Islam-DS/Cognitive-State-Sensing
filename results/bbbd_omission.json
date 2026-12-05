@@ -1,0 +1,37 @@
+{
+  "label": "BBBD two-ear accuracy against the choice of omitted reference participant",
+  "two_ear_averaged": {
+    "isc_loso_ba": 0.7211637426900585,
+    "ba_ci95": [
+      0.6747786549707603,
+      0.7691478070175437
+    ],
+    "n": 57
+  },
+  "corrca_averaged": {
+    "isc_loso_ba": 0.7700350877192982,
+    "ba_ci95": [
+      0.7236373903508774,
+      0.8164749634502921
+    ],
+    "n": 57
+  },
+  "random_seeds": {
+    "n": 100,
+    "mean_ba": 0.7211637426900583,
+    "sd": 0.00476238855067867,
+    "min": 0.7115497076023392,
+    "max": 0.7350877192982457
+  },
+  "all_omissions": {
+    "n_pairs": 1568,
+    "mean_ba": 0.720594175170068,
+    "mean_of_worst": 0.6752923976608187,
+    "mean_of_best": 0.7640350877192982,
+    "share_participants_unchanged": 0.3508771929824561,
+    "median_within_participant_range": 0.08333333333333337
+  },
+  "no_omission": {
+    "mean_ba": 0.725
+  }
+}
