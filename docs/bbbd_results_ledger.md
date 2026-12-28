@@ -1,0 +1,112 @@
+# Results ledger, paper/bbbd
+
+Written by `python tests/ledger_bbbd.py`. Each value is read from its result file and compared with what the manuscript and the supplement print. "Not quoted" means that the document does not give the value in its text; it may appear in a generated table or a figure.
+
+| Section | Result | Main paper | Supplement | Result file | Verified |
+|---|---|---|---|---|---|
+| BBBD, viewing conditions | Two-ear accuracy | .72 | .72 | 0.721164 (`bbbd_omission.json: two_ear_averaged/isc_loso_ba`) | .72 |
+| BBBD, viewing conditions | lower limit | .67 | not quoted | 0.674779 (`bbbd_omission.json: two_ear_averaged/ba_ci95/0`) | .67 |
+| BBBD, viewing conditions | upper limit | .77 | not quoted | 0.769148 (`bbbd_omission.json: two_ear_averaged/ba_ci95/1`) | .77 |
+| BBBD, viewing conditions | ISC difference | .061 | .061 | 0.0607334 (`bbbd_reference.json: eog/attention_diff`) | .061 |
+| BBBD, viewing conditions | Accuracy, permutation p | 1 \times 10^{-4} | not quoted | 9.999e-05 (`bbbd_foldwise.json: dependence/ba_p_permutation`) | 1 \times 10^{-4} |
+| BBBD, viewing conditions | Video left out of threshold | .72 | not quoted | 0.71981 (`bbbd_controls.json: new_participant_and_video/ba`) | .72 |
+| BBBD, viewing conditions | No eye-movement correction | .69 | not quoted | 0.691228 (`bbbd_foldwise.json: no_eog/isc_loso_ba`) | .69 |
+| BBBD, viewing conditions | Mixed reference | .68 | not quoted | 0.684795 (`bbbd_foldwise.json: unlabelled_reference/isc_loso_ba`) | .68 |
+| BBBD, viewing conditions | One ear | .62 | .62 | 0.616228 (`bbbd_foldwise.json: one_ear/isc_loso_ba`) | .62 |
+| BBBD, viewing order | Order-matched accuracy | .58 | not quoted | 0.578758 (`bbbd_followup.json: order_matched/ba`) | .58 |
+| BBBD, viewing order | lower limit | .51 | not quoted | 0.508056 (`bbbd_followup.json: order_matched/ci95/0`) | .51 |
+| BBBD, viewing order | upper limit | .65 | not quoted | 0.649715 (`bbbd_followup.json: order_matched/ci95/1`) | .65 |
+| BBBD, viewing order | uncorrected p | .042 | not quoted | 0.041958 (`bbbd_followup.json: order_matched/p_permutation`) | .042 |
+| BBBD, viewing order | ISC drop, repetition | .032 | .032 | 0.032346 (`bbbd_reference.json: eog/repeat_drop`) | .032 |
+| BBBD, viewing order | First viewings called distracted, % | 31 | not quoted | 0.314539 (`bbbd_controls.json: repetition/called_distracted_first`) | 31 |
+| BBBD, viewing order | Second viewings called distracted, % | 52 | not quoted | 0.519078 (`bbbd_controls.json: repetition/called_distracted_second`) | 52 |
+| BBBD, viewing order | Distraction against repetition, one ear, p | not quoted | .378 | 0.377914 (`bbbd_practical.json: primary_T7TP7_T8TP8/repeat_viewing/excess_p_mannwhitney`) | .378 |
+| BBBD, choice of signal | Accuracy, chosen by inner accuracy | .72 | .72 | 0.721164 (`bbbd_selection.json: inner_accuracy/ba`) | .72 |
+| BBBD, choice of signal | Folds that chose two ears | 57 | 57 | 57 (`bbbd_selection.json: inner_accuracy/chosen/two ears, T7-T8`) | 57 |
+| BBBD, choice of signal | Accuracy, chosen by excess over repetition | not quoted | .72 | 0.721164 (`bbbd_selection.json: excess_over_repetition/ba`) | .72 |
+| BBBD, choice of signal | Distraction over repetition, selection-adjusted p | .020 | .020 | 0.019698 (`bbbd_selection.json: distraction_over_repetition/p_adjusted_for_selection`) | .020 |
+| BBBD, quiz | Two-ear rho | .23 | not quoted | 0.225093 (`bbbd_bipolar.json: memory/crosshead_T7T8/rho_subject`) | .23 |
+| BBBD, quiz | uncorrected p | not quoted | not quoted | 0.00630317 (`bbbd_bipolar.json: memory/crosshead_T7T8/p_subject`) | .006 |
+| BBBD, quiz | One-ear rho | .22 | not quoted | 0.223078 (`bbbd_bipolar.json: memory/unilateral_T7TP7_T8TP8/rho_subject`) | .22 |
+| BBBD, quiz | CorrCA rho | .30 | not quoted | 0.301349 (`bbbd_corrca.json: memory/rho_subject`) | .30 |
+| BBBD, requirements | 1 reference viewers | .62 | not quoted | 0.619868 (`bbbd_foldwise.json: reference_size/1/mean_ba`) | .62 |
+| BBBD, requirements | 5 reference viewers | .70 | not quoted | 0.696316 (`bbbd_foldwise.json: reference_size/5/mean_ba`) | .70 |
+| BBBD, requirements | 10 reference viewers | .70 | not quoted | 0.700731 (`bbbd_foldwise.json: reference_size/10/mean_ba`) | .70 |
+| BBBD, requirements | 60-s window | .65 | not quoted | 0.647016 (`bbbd_foldwise.json: window/60/mean_ba`) | .65 |
+| BBBD, other methods | CorrCA | .77 | not quoted | 0.770035 (`bbbd_omission.json: corrca_averaged/isc_loso_ba`) | .77 |
+| BBBD, other methods | Riemannian, tuned | .71 | not quoted | 0.710673 (`bbbd_tuned_riemann.json: ba`) | .71 |
+| BBBD, other methods | Boosted trees, two ears | .58 | not quoted | 0.581725 (`bbbd_practical.json: crosshead_T7T8/decoder_attention/loso/mean_ba`) | .58 |
+| BBBD, other methods | Boosted trees, 64 channels | .60 | not quoted | 0.598246 (`bbbd_full.json: attention_decoding/full64/loso/mean_ba`) | .60 |
+| BBBD, other methods | Boosted trees, 64 channels, pooled | .83 | not quoted | 0.833187 (`bbbd_full.json: attention_decoding/full64/pooled/mean_ba`) | .83 |
+| BBBD, other methods | EEGNet | .53 | not quoted | 0.525146 (`bbbd_eegnet.json: loso/mean_ba`) | .53 |
+| BBBD, other methods | EEGNet, tuned | .51 | not quoted | 0.514035 (`bbbd_tuned_eegnet.json: ba`) | .51 |
+| BBBD, other methods | Two-ear ISC minus trees | not quoted | .14 | 0.139439 (`bbbd_revision.json: paired/trees/mean`) | .14 |
+| BBBD, other methods | Two-ear ISC minus eegnet | not quoted | .20 | 0.196018 (`bbbd_revision.json: paired/eegnet/mean`) | .20 |
+| BBBD, other methods | Two-ear ISC minus eegnet_tuned | not quoted | .21 | 0.207129 (`bbbd_revision.json: paired/eegnet_tuned/mean`) | .21 |
+| BBBD, other methods | Two-ear ISC minus riemann | .01 | .01 | 0.0104912 (`bbbd_revision.json: paired/riemann/mean`) | .01 |
+| BBBD, other methods | Two-ear ISC minus corrca | -.05 | -.05 | -0.0465263 (`bbbd_revision.json: paired/corrca/mean`) | -.05 |
+| BBBD, other methods | Two-ear ISC minus eyes | -.11 | -.11 | -0.113424 (`bbbd_revision.json: paired/eyes/mean`) | -.11 |
+| BBBD, other methods | Two-ear ISC minus eyes_and_ear | not quoted | -.11 | -0.114711 (`bbbd_revision.json: paired/eyes_and_ear/mean`) | -.11 |
+| BBBD, comparison against a margin, post hoc | riemann: difference | not quoted | .01 | 0.0104912 (`bbbd_followup.json: non_inferiority/riemann/difference`) | .01 |
+| BBBD, comparison against a margin, post hoc | riemann: lower limit | not quoted | -.04 | -0.0419471 (`bbbd_followup.json: non_inferiority/riemann/ci95/0`) | -.04 |
+| BBBD, comparison against a margin, post hoc | riemann: upper limit | not quoted | .06 | 0.0645265 (`bbbd_followup.json: non_inferiority/riemann/ci95/1`) | .06 |
+| BBBD, comparison against a margin, post hoc | riemann: margin | not quoted | .08 | 0.0827467 (`bbbd_followup.json: non_inferiority/riemann/margin`) | .08 |
+| BBBD, comparison against a margin, post hoc | riemann: one-sided p | not quoted | not quoted | 0.00170597 (`bbbd_followup.json: non_inferiority/riemann/p_one_sided`) | .002 |
+| BBBD, comparison against a margin, post hoc | corrca: difference | not quoted | -.05 | -0.0465263 (`bbbd_followup.json: non_inferiority/corrca/difference`) | -.05 |
+| BBBD, comparison against a margin, post hoc | corrca: lower limit | not quoted | -.09 | -0.0873629 (`bbbd_followup.json: non_inferiority/corrca/ci95/0`) | -.09 |
+| BBBD, comparison against a margin, post hoc | corrca: upper limit | not quoted | -.01 | -0.00626221 (`bbbd_followup.json: non_inferiority/corrca/ci95/1`) | -.01 |
+| BBBD, comparison against a margin, post hoc | corrca: margin | not quoted | .11 | 0.111819 (`bbbd_followup.json: non_inferiority/corrca/margin`) | .11 |
+| BBBD, comparison against a margin, post hoc | corrca: one-sided p | not quoted | .001 | 0.00131601 (`bbbd_followup.json: non_inferiority/corrca/p_one_sided`) | .001 |
+| Eye tracking | Gaze ISC | .84 | not quoted | 0.836386 (`bbbd_eyes.json: eyes/ba`) | .84 |
+| Eye tracking | Gaze and ear | not quoted | not quoted | 0.837673 (`bbbd_eyes.json: both/ba`) | .84 |
+| Eye tracking | Two ears, same recordings | not quoted | .72 | 0.722962 (`bbbd_eyes.json: ear/ba`) | .72 |
+| Eye tracking | Gain over gaze | .001 | not quoted | 0.00128655 (`bbbd_eyes.json: both_minus_eyes/mean`) | .001 |
+| Eye tracking | p of the gain | .918 | not quoted | 0.917632 (`bbbd_eyes.json: both_minus_eyes/p`) | .918 |
+| Eye tracking | Recordings | not quoted | 581 | 581 (`bbbd_eyes.json: n_recordings`) | 581 |
+| Around-ear speaker, ds004015 | 10 min | .70 | not quoted | 0.695046 (`ceegrid.json: ba`) | .70 |
+| Around-ear speaker, ds004015 | 10 min, uncorrected p | not quoted | not quoted | 0.0231954 (`ceegrid.json: p_permutation`) | .023 |
+| Around-ear speaker, ds004015 | 30 min | .79 | not quoted | 0.788622 (`bbbd_followup.json: ceegrid_three_blocks/ba`) | .79 |
+| Around-ear speaker, ds004015 | 30 min, uncorrected p | not quoted | not quoted | 0.00079984 (`bbbd_followup.json: ceegrid_three_blocks/p_permutation`) | 8 \times 10^{-4} |
+| Around-ear speaker, ds004015 | 30 min, shifted reference | .48 | not quoted | 0.482828 (`bbbd_followup.json: ceegrid_three_blocks/shifted_reference`) | .48 |
+| Around-ear speaker, ds004015 | 10 min, other study only | .70 | .70 | 0.69582 (`bbbd_revision.json: ds004015/10_min_references_other/all/ba`) | .70 |
+| Around-ear speaker, ds004015 | 30 min, other study only | .81 | .81 | 0.810913 (`bbbd_revision.json: ds004015/30_min_references_other/all/ba`) | .81 |
+| Around-ear speaker, ds004015 | 30 min, no beamforming, all references | .78 | .78 | 0.781192 (`bbbd_omnidirectional.json: all/ba`) | .78 |
+| Around-ear speaker, ds004015 | 30 min, no beamforming, other references | not quoted | .77 | 0.765944 (`bbbd_omnidirectional.json: other/ba`) | .77 |
+| Around-ear speaker, ds004015 | 30 min, no beamforming, same references | not quoted | .62 | 0.615015 (`bbbd_omnidirectional.json: same/ba`) | .62 |
+| Around-ear speaker, ds004015 | 10 min, own study only | not quoted | .60 | 0.597988 (`bbbd_revision.json: ds004015/10_min_references_same/all/ba`) | .60 |
+| Around-ear speaker, ds004015 | 30 min, own study only | not quoted | .71 | 0.706966 (`bbbd_revision.json: ds004015/30_min_references_same/all/ba`) | .71 |
+| Ear-SAAD | scalp T7-T8, accuracy | .32 | .32 | 0.322222 (`ear_saad.json: scalp T7-T8/matching_accuracy`) | .32 |
+| Ear-SAAD | scalp T7-T8, uncorrected p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.00029997 (`ear_saad.json: scalp T7-T8/p_permutation`) | 3 \times 10^{-4} |
+| Ear-SAAD | around-ear, accuracy | .23 | .23 | 0.233333 (`ear_saad.json: around-ear/matching_accuracy`) | .23 |
+| Ear-SAAD | around-ear, uncorrected p | .054 | .054 | 0.0535946 (`ear_saad.json: around-ear/p_permutation`) | .054 |
+| Ear-SAAD | in-ear, accuracy | .26 | .26 | 0.255556 (`ear_saad.json: in-ear/matching_accuracy`) | .26 |
+| Ear-SAAD | in-ear, uncorrected p | .017 | .017 | 0.0171983 (`ear_saad.json: in-ear/p_permutation`) | .017 |
+| Ear-SAAD | around-ear, r with scalp | .51 | .51 | 0.511991 (`ear_saad.json: around-ear/r_with_scalp/mean`) | .51 |
+| Ear-SAAD | in-ear, r with scalp | .43 | .43 | 0.426799 (`ear_saad.json: in-ear/r_with_scalp/mean`) | .43 |
+| Negative results | Live lectures, difference | not quoted | .011 | 0.0106517 (`live_lectures.json: attentive_minus_wandering/mean`) | .011 |
+| Negative results | Live lectures, p | .277 | .277 | 0.276855 (`live_lectures.json: attentive_minus_wandering/p`) | .277 |
+| Negative results | Headband, shared signal, p | not quoted | .175 | 0.175354 (`edugage.json: isc_minus_shifted/p`) | .175 |
+| Negative results | Headband, after delay estimation, p | not quoted | .821 | 0.820892 (`edugage_delay.json: isc_minus_shifted/p`) | .821 |
+| Negative results | Tuned ear classifier, gain | not quoted | .020 | 0.0195175 (`bbbd_tuned_isc.json: tuned_minus_single/mean`) | .020 |
+| Negative results | Tuned ear classifier, uncorrected p | not quoted | .214 | 0.213693 (`bbbd_tuned_isc.json: tuned_minus_single/p`) | .214 |
+| SEED-VIG and STEW | SEED-VIG, new people | .65 | not quoted | 0.654826 (`ladder_seed_vig_summary.json: overlap_with_legacy/loso_vs_auto/new_mean`) | .65 |
+| SEED-VIG and STEW | SEED-VIG, known people | .80 | not quoted | 0.796496 (`ladder_seed_vig_summary.json: overlap_with_legacy/pooled_vs_auto/new_mean`) | .80 |
+| SEED-VIG and STEW | SEED-VIG, six ear channels | .67 | not quoted | 0.666602 (`seed_vig_ear_ladder.json: ear_6/mean_balanced_accuracy`) | .67 |
+| SEED-VIG and STEW | STEW lohi, new people | .90 | not quoted | 0.9 (`stew_partition_gap_summary.json: framings/lohi/loso/balanced_accuracy`) | .90 |
+| SEED-VIG and STEW | STEW lohi, known people | 1.00 | not quoted | 1 (`stew_partition_gap_summary.json: framings/lohi/pooled/balanced_accuracy`) | 1.00 |
+| SEED-VIG and STEW | STEW rating, new people | .55 | not quoted | 0.551401 (`stew_partition_gap_summary.json: framings/rating/loso/balanced_accuracy`) | .55 |
+| SEED-VIG and STEW | STEW rating, known people | 1.00 | 1.00 | 1 (`stew_partition_gap_summary.json: framings/rating/pooled/balanced_accuracy`) | 1.00 |
+| Holm, planned family of 3 | in-ear/p_permutation | .052 | .052 | 0.0515948 (`from ear_saad.json`) | .052 |
+| Holm, planned family of 3 | p_permutation | .052 | not quoted | 0.0515948 (`from ceegrid.json`) | .052 |
+| Holm, planned family of 3 | both_minus_eyes/p | .918 | not quoted | 0.917632 (`from bbbd_eyes.json`) | .918 |
+| Holm, follow-up family of 5 | order_matched/p_permutation | .126 | not quoted | 0.125874 (`from bbbd_followup.json`) | .126 |
+| Holm, follow-up family of 5 | ceegrid_three_blocks/p_permutation | .004 | not quoted | 0.0039992 (`from bbbd_followup.json`) | .004 |
+| Holm, follow-up family of 5 | non_inferiority/riemann/p_one_sided | not quoted | .007 | 0.00682389 (`from bbbd_followup.json`) | .007 |
+| Holm, follow-up family of 5 | isc_minus_shifted/p | not quoted | not quoted | 0.820892 (`from edugage_delay.json`) | .821 |
+| Holm, follow-up family of 5 | tuned_minus_single/p | not quoted | .427 | 0.427387 (`from bbbd_tuned_isc.json`) | .427 |
+| Holm, main family of 11 | memory/unilateral_T7TP7_T8TP8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
+| Holm, main family of 11 | memory/crosshead_T7T8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
+| Holm, main family of 11 | eog/diff_wilcoxon_p | 7 \times 10^{-9} | not quoted | 6.51661e-09 (`from bbbd_reference.json`) | 7 \times 10^{-9} |
+| Holm, main family of 11 | two_ear_repeat_mannwhitney_p | .019 | not quoted | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
+| Holm, main family of 11 | paired/trees/p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.000262321 (`from bbbd_revision.json`) | 3 \times 10^{-4} |
+| Holm, main family of 11 | paired/eegnet/p | 3 \times 10^{-6} | 3 \times 10^{-6} | 2.66622e-06 (`from bbbd_revision.json`) | 3 \times 10^{-6} |

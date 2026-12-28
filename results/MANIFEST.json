@@ -307,6 +307,13 @@
   "commit": "52f43f8+dirty",
   "written": "2026-11-29T04:19:52+00:00"
  },
+ "results/bbbd_controls.json": {
+  "sha256": "2b3a459a0526f8839a12333995702d3508b22e8872bc891b80668df9c4de1640",
+  "bytes": 588,
+  "writer": "exp51_bbbd_controls.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T02:10:11+00:00"
+ },
  "results/bbbd_corrca.json": {
   "sha256": "6e980033b079d99e0a82536eb06fc25a80cc0b3e8a40da935ffe00bf739fd6c0",
   "bytes": 825,
@@ -315,11 +322,25 @@
   "written": "2026-12-03T17:20:54+00:00"
  },
  "results/bbbd_eegnet.json": {
-  "sha256": "cf627a74704080fa4dec37b712ace5d80c25365084814d430b997ae414d5a264",
-  "bytes": 437,
+  "sha256": "54a092d1bd717d3ccff995c7765382fee6a00647c85ec83b38fb6ba9d2b9fe7b",
+  "bytes": 3713,
   "writer": "exp44_bbbd_eegnet.py",
-  "commit": "52f43f8+dirty",
-  "written": "2026-12-03T18:55:09+00:00"
+  "commit": "5e43492+dirty",
+  "written": "2026-12-05T16:28:00+00:00"
+ },
+ "results/bbbd_example_signal.csv": {
+  "sha256": "846c316062baefd90b0f802c6d13f64a099f05e4e9f0ca8176b26cbe4d0818e7",
+  "bytes": 21369,
+  "writer": "exp60_bbbd_figure_data.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T06:02:17+00:00"
+ },
+ "results/bbbd_eyes.json": {
+  "sha256": "d0a13f0255093dd78ef13543635db9305913242733462cac22bd177b2526762d",
+  "bytes": 1070,
+  "writer": "exp54_bbbd_eyes.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:04:09+00:00"
  },
  "results/bbbd_foldwise.json": {
   "sha256": "a571141a17e78dc79859fb70c48ff2d9bcb08979dc396a9b79933996de2efe5c",
@@ -327,6 +348,13 @@
   "writer": "exp47_bbbd_foldwise.py",
   "commit": "52f43f8+dirty",
   "written": "2026-12-05T11:11:14+00:00"
+ },
+ "results/bbbd_followup.json": {
+  "sha256": "aae808f845a0f3f82c33461a84c480a3057b505854d434efbd44cb651f910e61",
+  "bytes": 1397,
+  "writer": "exp57_followup.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:44:55+00:00"
  },
  "results/bbbd_full.json": {
   "sha256": "abda4b3ae0243d2b0dec0bb6ff1a42d3a8d8276d6c22129a5eae0d3c0e936d4e",
@@ -336,11 +364,25 @@
   "written": "2026-11-28T20:25:59+00:00"
  },
  "results/bbbd_omission.json": {
-  "sha256": "267079d71789ce736efb0f5d1b18497425d93ec3f59db4d89ad87f8594fed991",
-  "bytes": 923,
+  "sha256": "1dde8c9d2a4e35beabf649129c00aa7c9bc28290bc9e757295e38d427859c300",
+  "bytes": 3043,
   "writer": "exp48_bbbd_omission.py",
-  "commit": "5c14029+dirty",
-  "written": "2026-12-05T13:22:21+00:00"
+  "commit": "5e43492+dirty",
+  "written": "2026-12-05T15:11:38+00:00"
+ },
+ "results/bbbd_omnidirectional.json": {
+  "sha256": "20c849de1c53df9fc60d916e7e0536f5dfca1af51502c68d36d78fbaf95af7f9",
+  "bytes": 1066,
+  "writer": "exp62_selection.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T17:35:16+00:00"
+ },
+ "results/bbbd_participant_isc.csv": {
+  "sha256": "ef716e51eecf4cf150a3ea68ceda2ddf4fd7b88df4c31f667ae78b019c8be855",
+  "bytes": 5527,
+  "writer": "exp60_bbbd_figure_data.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T06:02:17+00:00"
  },
  "results/bbbd_pilot_exp2.json": {
   "sha256": "3dbc21c33ec37e066b94f3c8dfe5e86e967b130e8e7b7f8cf6ddccddeddecad0",
@@ -357,11 +399,11 @@
   "written": "2026-11-28T06:05:41+00:00"
  },
  "results/bbbd_practical.json": {
-  "sha256": "7d532db702d5cf191e353974c5af906fb7d2c79ba741b579d34a7d7df973c895",
-  "bytes": 4424,
+  "sha256": "3c02638d7475203e60bf4db705c7aed57c976790c57fda7a5853e9d9a2254388",
+  "bytes": 12186,
   "writer": "exp41_bbbd_practical.py",
-  "commit": "52f43f8+dirty",
-  "written": "2026-12-03T11:45:12+00:00"
+  "commit": "5e43492+dirty",
+  "written": "2026-12-05T15:16:19+00:00"
  },
  "results/bbbd_reference.json": {
   "sha256": "9c54ca5637861250f0fc01cf24d809c046463f9acc41a3424b6ffac09e50c05b",
@@ -377,12 +419,54 @@
   "commit": "52f43f8+dirty",
   "written": "2026-12-04T06:15:17+00:00"
  },
+ "results/bbbd_revision.json": {
+  "sha256": "6f547e17ba063d22491d4a2dc8d0184afea6a2d9ed7c96c0e328bf916cb67bb0",
+  "bytes": 5918,
+  "writer": "exp61_revision.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T16:44:23+00:00"
+ },
+ "results/bbbd_selection.json": {
+  "sha256": "bb686b45722868101060fbbbc9f50c8a8748361accb71dc32ad8a1443efd0e21",
+  "bytes": 1603,
+  "writer": "exp62_selection.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T17:34:43+00:00"
+ },
+ "results/bbbd_tuned_eegnet.json": {
+  "sha256": "59cd1e4a969478cb2cedd77a934ab798fe54f718b36e868de4b4eedcdd505e6c",
+  "bytes": 1971,
+  "writer": "exp53_bbbd_tuned.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:14:57+00:00"
+ },
+ "results/bbbd_tuned_isc.json": {
+  "sha256": "22173c09b0c3dddaa3b80cab03ad1186f232b412162cb5a17fb3d807b75402ae",
+  "bytes": 2810,
+  "writer": "exp59_tuned_isc.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:43:00+00:00"
+ },
+ "results/bbbd_tuned_riemann.json": {
+  "sha256": "8903fe7a1d902ffe8825a24d73486c94dc46b3a20d337cced1a728cedd4109f6",
+  "bytes": 2076,
+  "writer": "exp53_bbbd_tuned.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:26:12+00:00"
+ },
  "results/cao_inclusion.json": {
   "sha256": "818d56cb1942f35bf94e7b326c7dae8af32f95b0abfc053ebef219599265a2cd",
   "bytes": 415,
   "writer": "exp13_cao_inclusion.py",
   "commit": "9bfcb85",
   "written": "2026-10-11T21:22:24+00:00"
+ },
+ "results/ceegrid.json": {
+  "sha256": "f52b11f89d622dd8c65cf2ff31e64601cab8c990a97b21738a14840b7cb09306",
+  "bytes": 1567,
+  "writer": "exp52_ceegrid.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T02:26:36+00:00"
  },
  "results/cl_drive_per_subject.csv": {
   "sha256": "9c4592de55baae3bdf7a07f4cf919a7ae85745d147ece2492a3c439f81e1338d",
@@ -432,6 +516,27 @@
   "writer": "exp29_decoders_mechanisms.py",
   "commit": "52f43f8+dirty",
   "written": "2026-11-03T20:42:38+00:00"
+ },
+ "results/ear_saad.json": {
+  "sha256": "93801c7c3f7f69d5a65173f67ad23f86686485bf56b3c3513ae3433313f204eb",
+  "bytes": 5644,
+  "writer": "exp50_ear_saad.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T02:08:28+00:00"
+ },
+ "results/edugage.json": {
+  "sha256": "799017fbd26a1052c537174850463294e3f32812038e4d2b34025e6b30177cc1",
+  "bytes": 611,
+  "writer": "exp56_edugage.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T02:20:44+00:00"
+ },
+ "results/edugage_delay.json": {
+  "sha256": "eaabd3d455f50202b2cd612c298e97d77f1fcd69660da89fbeeee4a16b51b804",
+  "bytes": 555,
+  "writer": "exp58_edugage_delay.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T03:38:41+00:00"
  },
  "results/eegnet_cao.json": {
   "sha256": "2eeedaa8cbd8bdb84ef1c4f7a98552b56030cb0400c21c0c63728b0fac370cf9",
@@ -678,6 +783,13 @@
   "commit": "21bdd2d",
   "written": "2026-10-12T22:26:41+00:00"
  },
+ "results/live_lectures.json": {
+  "sha256": "d630d9cb820147719f00372ef53ce13d2a6b11e5fbaacf145abd65927e0365bb",
+  "bytes": 639,
+  "writer": "exp55_lectures.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T02:20:44+00:00"
+ },
  "results/online_ea_cao.json": {
   "sha256": "1596c46cd513daa7fff526439bb9b975a4b299814664f96e717d7b9af644b9f0",
   "bytes": 3891,
@@ -780,8 +892,8 @@
   "sha256": "3ff163705e8a967012000282a0d480c58083bf7ec52d82e3401f4902ec8410e7",
   "bytes": 3166,
   "writer": "check_numbers.py",
-  "commit": "5c14029+dirty",
-  "written": "2026-12-05T13:45:03+00:00"
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T17:36:47+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",

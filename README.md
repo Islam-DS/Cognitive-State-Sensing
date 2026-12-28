@@ -2,13 +2,12 @@
 
 This repository holds the code, results and manuscripts of two papers.
 
-1. **"Two Earbuds and a Shared Video: Training-Free Neural Synchrony Tracks Attention and
-   Learning in New Viewers"** (`paper/bbbd/`). Inter-subject correlation from a two-ear EEG
-   derivation, computed against a reference of other viewers' attentive viewing, classifies
-   attentive versus distracted viewing of educational video in participants never seen before.
+1. **"Attention Is What We Share"** (`paper/bbbd/`). Inter-subject correlation from a two-ear EEG
+   derivation, computed against a reference of other viewers' attentive viewing, separates
+   a first, attentive from a second, distracted viewing of educational video in participants never seen before.
    Every reference is rebuilt inside each leave-one-participant-out fold. Scripts, data and the
-   order to run them are under "Ear-level ISC on BBBD" below; the version submitted is tagged
-   `bbbd-submission-v1`.
+   order to run them are under "Ear-level ISC on BBBD" below; the version of 5 December
+   2026 is tagged `bbbd-submission-v1`, and the current one is described in `paper/bbbd/CHANGELOG.md`.
 2. **"When Pooled Evaluation Hides a Loss: A Preregistered Case Study of Euclidean Alignment in
    EEG Vigilance and Workload Decoding"** (`paper/v2/`), described next.
 
@@ -48,8 +47,7 @@ manuscript is a macro in `paper/v2/numbers.tex`, generated from the result files
 
 ## Ear-level ISC on BBBD
 
-`paper/bbbd/` holds a second manuscript, "Two Earbuds and a Shared Video: Training-Free Neural
-Synchrony Tracks Attention and Learning in New Viewers". It uses Experiments 2 to 5 of the Brain,
+`paper/bbbd/` holds a second manuscript, "Attention Is What We Share". It uses Experiments 2 to 5 of the Brain,
 Body, and Behaviour Dataset (https://doi.org/10.15387/fcp_indi.retro.bbbd, CC BY 4.0). Download
 the BIDS release and set `BBBD_DATA` to its folder; the default is `D:\Datasets\BBBD`. Run the
 scripts in this order:
@@ -66,10 +64,25 @@ scripts in this order:
 | `exp47_bbbd_foldwise.py` | `bbbd_foldwise.json` | Every accuracy with references rebuilt inside each fold; cluster bootstrap and full-pipeline permutation |
 | `exp48_bbbd_omission.py` | `bbbd_omission.json` | Two-ear and CorrCA accuracy averaged over 100 draws of the omitted reference participant; every omission; no omission |
 | `exp49_seed_vig_ear_ladder.py` | `seed_vig_ear_ladder.json` | SEED-VIG ear-adjacent subsets with the same pipeline as the 17-channel result (needs `exp14_ladder.py seed_vig` first) |
-| `exp42_bbbd_paper.py` | `paper/bbbd/numbers.tex`, tables, figures | Everything the manuscript quotes |
+| `exp50_ear_saad.py` | `ear_saad.json` | Two-ear signal in in-ear and around-ear electrodes (Ear-SAAD) |
+| `exp51_bbbd_controls.py` | `bbbd_controls.json` | Response of the attention classifier to repeated viewing; threshold fitted without the test video |
+| `exp52_ceegrid.py` | `ceegrid.json` | Attended speaker from one around-ear derivation (OpenNeuro ds004015) |
+| `exp53_bbbd_tuned.py` | `bbbd_tuned_riemann.json`, `bbbd_tuned_eegnet.json` | Tuned trained decoders; run with `riemann` and with `eegnet` |
+| `exp54_bbbd_eyes.py` | `bbbd_eyes.json` | Gaze ISC, two-ear ISC and both |
+| `exp55_lectures.py` | `live_lectures.json` | Live lectures with mind-wandering probes, exploratory |
+| `exp56_edugage.py` | `edugage.json` | Consumer headband with attention ratings, exploratory |
+| `exp57_followup.py` | `bbbd_followup.json` | Order-matched attention, around-ear three blocks, non-inferiority to 64 channels |
+| `exp58_edugage_delay.py` | `edugage_delay.json` | Consumer headband with one estimated delay per viewer |
+| `exp59_tuned_isc.py` | `bbbd_tuned_isc.json` | Tuned ear-level ISC classifier, nested selection |
+| `exp61_revision.py` | `bbbd_revision.json` | Around-ear result by source study; paired differences from two-ear ISC |
+| `exp62_selection.py` | `bbbd_selection.json`, `bbbd_omnidirectional.json` | Ear signal chosen inside cross-validation; thirty minutes of around-ear EEG without beamforming references; run with `selection` and with `omnidirectional` |
+| `exp60_bbbd_figure_data.py` | `bbbd_participant_isc.csv`, `bbbd_example_signal.csv` | Participant scores and one signal example for the figures |
+| `exp42_bbbd_paper.py` | `paper/bbbd/numbers.tex`, tables, figures | Everything the manuscript quotes; figures are drawn by `bbbd_figures.py` |
 
 `python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
-Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 26 to 30).
+`python tests/ledger_bbbd.py` compares its main numbers with the result files and `python tests/test_bbbd_references.py`
+tests the references for leakage. `paper/bbbd/README.md` maps each part of the paper to its scripts.
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 36).
 
 ## Data
 

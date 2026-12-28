@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\input{numbers}
+\def\codeurl{https://github.com/Islam-DS/Cognitive-State-Sensing}
+
+\title{Supplement to: Attention Is What We Share}
+\author{Md. Mahbubul Islam}
+\date{}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\maketitle
+
+\section{Detailed methods}
+
+\paragraph{Preprocessing (BBBD).} EEG and six EOG channels were released at 128~Hz. We applied a zero-phase FIR
+band-pass filter (1--45~Hz) and notch filters at 16 and 32~Hz (MNE-Python defaults), which remove an interference line
+present in Experiments~4 and~5. The six EOG channels, filtered in the same way, and an intercept were regressed out of every EEG
+channel by least squares. Signals were then resampled to 32~Hz. Recordings without an EOG file were
+excluded (27, all in Experiment~2). The 64-channel analyses used an average reference. One participant of
+Experiment~2 has no quiz record. The release does not link participants across experiments, so they were
+treated as different people.
+
+\paragraph{References in each fold.} With participant $A$ left out, the reference of a training recording was the
+attentive viewing of the other training participants. The reference of $A$'s recordings was the attentive viewing
+of the training participants with one of them, drawn at random for each video, left out, so that both references have the
+same size. The two-ear and CorrCA accuracies are averages over 100 such draws (seeds 0 to 99) per participant; other
+configurations use seed 0 unless stated. Scores were centred on the video mean of the training recordings.
+For the test of videos left out of threshold fitting, the threshold was fitted without the test video as well (averages over 10 draws). The reference and the mean score
+of that video still came from other viewers of it.
+
+\paragraph{CorrCA.} Spatial filters maximise the ratio of between-viewer to within-viewer covariance, and ISC is summed over the
+first \nCcK{} components. Filters were fitted without the test participant, within each experiment, with
+the within-viewer covariance shrunk towards its mean eigenvalue by \nCcGamma{}. These settings were fixed in
+advance.
+
+\paragraph{Boosted trees.} Histogram gradient boosting (200 iterations) on log band power of 4-s epochs in five bands
+(1--4, 4--8, 8--13, 13--30 and 30--45~Hz). Epoch probabilities were averaged per recording. Pooled cross-validation
+used five folds and kept recordings, but not participants, apart.
+
+\paragraph{EEGNet.} The default braindecode architecture on raw 4-s epochs at 128~Hz: Adam, learning rate $10^{-3}$, batch
+size 64, cross-entropy loss, at most 150 epochs, early stopping with a patience of 20 on four further training participants, who were not used for fitting. Signals were standardised with the mean and standard deviation of the
+training data.
+The tuned version used 30-s windows at 32~Hz and a first kernel of 16 samples. It had four configurations: learning rate $10^{-3}$ or
+$3 \times 10^{-4}$, crossed with 8 temporal filters and 25\% dropout or 16 filters and 50\% dropout. In each fold, ten training participants were held out, and the configuration
+with the lowest cross-entropy loss on them was applied to the test participant. The seed was the number of the fold.
+
+\paragraph{Riemannian decoder.} For each recording and frequency band we computed one covariance matrix over 64 channels, with oracle approximating
+shrinkage. The matrices were projected to the tangent space at the Riemannian mean of the training data and standardised on the
+training data, and an L2-penalised logistic regression was fitted. Ten configurations were compared: one broad band (1--15~Hz) or four bands
+(1--4, 4--8, 8--12 and 12--15~Hz), crossed with five penalties ($C = 10^{-4}$ to $1$ in powers of ten). They were compared by balanced
+accuracy in five-fold cross-validation that kept training participants apart. The test participant was used in no step.
+
+\paragraph{Eye tracking.} We used the filtered horizontal and vertical gaze position that BBBD releases as derived data. We added no blink correction of our own, so
+any trace of blinks left by that filtering remains in the signal. Marked gaps, if present, would be filled by linear interpolation. Gaze and EEG share one clock, and gaze was
+resampled from 128 to 32~Hz. Recordings without a gaze file, with a constant gaze signal, or with a length that
+differed from the EEG by two seconds or more were left out, which leaves \nGazeRec{} recordings with both. The gaze score is the mean of the
+ISC of the two directions, against the same reference viewers as the EEG. Scores were centred on the video mean and standardised on the training recordings.
+The combined classifier is a logistic regression on the two scores, $P(\mathrm{distracted}) = 1/(1 + e^{-(b_0 + b_1 z_{\mathrm{gaze}} + b_2 z_{\mathrm{ear}})})$, with weights
+fitted on the training participants. All three classifiers used the same folds and 100 draws of the reference. Alone, the two-ear signal
+reached \nGazeEar{} (\nGazeEarLo{}--\nGazeEarHi{}) on these recordings. Differences were tested by participant (Wilcoxon).
+
+\paragraph{Order-matched test.} The feature was the ISC of a second viewing minus the mean ISC of the training participants' first
+viewings of the same video. The logistic threshold used balanced class weights. Significance was tested by permuting the group label across participants (1000 permutations). The interval
+resamples participants within each group.
+
+\paragraph{Around-ear data (ds004015).} Signals were filtered at 1--45~Hz and resampled to 32~Hz. Channels that were flat
+or varied more than three times as much as the median channel were dropped. The signal is the mean of the remaining left electrodes minus the mean of the
+remaining right ones. For each listener, both reference groups were rebuilt without that listener, and the larger group was subsampled to the size of the
+smaller one (average over 20 draws). With thirty minutes, the similarity was averaged over the three blocks that the authors of the dataset selected for each
+listener. The attended side was permuted 5000 times. The dataset pools two studies: study~A (\nStALeft{} listeners attended left,
+\nStARight{} right) and study~B (\nStBLeft{} left, \nStBRight{} right). In study~B some blocks used beamforming, which makes the attended speaker louder, but
+none of the blocks selected for its listeners did. When a selected block is compared with the same block of other listeners,
+some of those had heard it with beamforming. This does not apply to the first block, the only one used in the ten-minute analysis. Section~S2 repeats the thirty-minute analysis
+without these recordings.
+
+\paragraph{Ear-SAAD.} We used the data as released by its authors (1--9~Hz, 20~Hz), with the first nine minutes of each excerpt. The scalp
+signal is T7$-$T8. The around-ear and in-ear signals are the mean of the left minus the mean of the right electrodes of that
+kind. All were recorded at the same time. A recording counts as matched when its correlation with the average of
+the other listeners is highest for the excerpt that was heard. Significance was tested by permuting excerpts within listeners.
+
+\paragraph{Resampling tests.} The cluster bootstrap (\nNBootCluster{} resamples) drew participants within each experiment and rebuilt
+all references. The permutation test for attention (\nNPerm{} permutations) swapped the two conditions within random
+participants and reran the whole pipeline, including references, centring and threshold. Quiz scores were permuted within experiments (\nNPermQuiz{} permutations).
+Confidence intervals use \nNBoot{} bootstrap resamples. Intervals and tests treat the participant as the unit. The \nHolmN{} main tests are the quiz relation and the ISC
+difference, each for the single-ear pairs, the two-ear signal, the 64-channel average and CorrCA; distraction against repetition; and ISC against each
+of the two default decoders. Their largest corrected $p$ is \nHolmMax{}.
+
+\paragraph{SEED-VIG and STEW.} Both used log band power and the same boosted trees. SEED-VIG: 17 channels, 8-s epochs, drowsy when
+PERCLOS (share of time the eyes are closed) was at least \nSvCutoff{}, first 300~s not scored. STEW: 14 channels, 4-s
+epochs, one recording at rest and one during multitasking per person, and self-ratings grouped as 1--3, 4--6 and 7--9. In STEW each
+class is one continuous recording, so a pooled split puts parts of the same recording on both sides; this is why its pooled
+accuracy reaches \nStewRatingPooled{}.
+
+\paragraph{Planning and families of tests.} No plan was deposited in a public registry; the order of events is documented in the code repository. The BBBD analysis
+plan was fixed on Experiment~2 before Experiments~3 to~5 were loaded, with the single-ear pairs as the primary test of the quiz relation. The two-ear signal
+was a secondary signal in that plan. It became the main signal for attention after the results were seen: with the single-ear pairs, the fall of ISC under distraction could not be told apart from its
+fall under repetition ($p = \nRepOneP{}$, with the reference used at that stage), and with two ears it could. The quiz relation, the primary test, is reported for both. Later reviews changed the reference and added the two comparisons with trained decoders to the main family, which grew from nine to eleven tests. The three planned tests on external data and eye tracking
+(in-ear matching, around-ear speaker with ten minutes, gain over eye tracking) were fixed before their results were computed. The five follow-up tests (order matching,
+thirty minutes of around-ear EEG, comparison with the Riemannian decoder against a margin, headband delays, tuned ear-level classifier) were planned after seeing the first external results. All other $p$ values, including
+Tables~\ref{tab:paired} and~\ref{tab:study}, are exploratory and uncorrected.
+
+\paragraph{Software.} MNE-Python \nVerMne{}, scikit-learn \nVerSklearn{}, SciPy \nVerScipy{}, NumPy \nVerNumpy{}, pandas
+\nVerPandas{}.
+
+\section{Robustness of the main result}
+
+Over the 100 draws of the omitted reference viewer, mean accuracy had a standard deviation of \nOmSeedSd{} (range
+\nOmSeedMin{}--\nOmSeedMax{}). Without any omission it was \nOmNone{}. When every possible omission was tried, the least and
+most favourable choices gave \nOmWorst{} and \nOmBest{}. The cluster bootstrap gave
+\nBaClusterLo{}--\nBaClusterHi{} for accuracy, \nDiffClusterLo{}--\nDiffClusterHi{} for the ISC difference,
+\nRatioClusterLo{}--\nRatioClusterHi{} for the ratio of distraction to repetition and \nRhoClusterLo{}--\nRhoClusterHi{} for
+the quiz relation. In relabelled data, the 95th percentile of accuracy was \nBaNullHi{}. The permutation $p$ of the quiz relation was
+\nRhoPermP{}; it did not differ significantly between experiments (Cochran's $Q = \nHetQ{}$, $p = \nHetP{}$), although this test has
+little power. A reference from the viewer's own condition, as in earlier work, gave \nCondBa{}, but it uses the label
+being predicted.
+
+\paragraph{Choice of the ear signal.} The two-ear signal was chosen after results had been seen, so we repeated the choice for each test participant from the other participants only.
+The candidates were the three signals that had been compared when the choice was made: T7$-$TP7 with T8$-$TP8 (accuracy \nIscBaOne{}), FT7$-$TP7 with FT8$-$TP8 (\nOneFrontBa{}) and T7$-$T8
+(\nIscBaTwo{}). Rule~(a) took the signal with the highest accuracy in an inner leave-one-participant-out loop. It chose the two-ear signal for \nNestTwo{} of \nNSubjAtt{}
+participants, with an accuracy of \nNest{} (\nNestLo{}--\nNestHi{}). Rule~(b) imitated the choice that was made in fact and took the signal whose ISC fell most under distraction compared with
+repetition. It chose the two-ear signal for \nNestExcessTwo{} participants (accuracy \nNestExcess{}). The choice is therefore stable, and in this analysis it did not use the test participant. This does not replace new data, because all
+candidates come from one dataset. ISC fell by \nOneDropDis{} under distraction and by \nOneDropRep{} under repetition with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
+\nAttDiffTwo{} and \nRepDrop{} with two ears. We tested the largest of the three standardised differences against its distribution when participants were randomly assigned to the two groups (10000
+permutations). This corrects for choosing among the three signals and gave $p = \nSelP{}$. It is not corrected for the other main tests as well.
+
+\paragraph{Paired comparisons.} Table~\ref{tab:paired} gives the difference between two-ear ISC and every other method in the same participants.
+We compare these differences, not whether separate intervals overlap.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Accuracy of two-ear ISC minus accuracy of the other method, by participant ($n = \nNSubjAtt{}$), with 95\% bootstrap intervals and two-sided Wilcoxon tests. Negative values
+favour the other method.}
+\label{tab:paired}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Other method & Signal & Difference & $p$ & Status \\
+\midrule
+Boosted trees & two ears & \nPdTrees{} [\nPdTreesLo{}, \nPdTreesHi{}] & $\nPdTreesP{}$ & main; corrected $\nCmpTreeHolm{}$ \\
+EEGNet & two ears & \nPdEegnet{} [\nPdEegnetLo{}, \nPdEegnetHi{}] & $\nPdEegnetP{}$ & main; corrected $\nCmpEegHolm{}$ \\
+EEGNet, tuned & two ears & \nPdEegnetTuned{} [\nPdEegnetTunedLo{}, \nPdEegnetTunedHi{}] & $\nPdEegnetTunedP{}$ & exploratory \\
+Riemannian, tuned & 64 channels & \nPdRiemann{} [$\nPdRiemannLo{}$, \nPdRiemannHi{}] & \nPdRiemannP{} & exploratory \\
+CorrCA & 64 channels & $\nPdCorrca{}$ [$\nPdCorrcaLo{}$, $\nPdCorrcaHi{}$] & \nPdCorrcaP{} & exploratory \\
+Gaze ISC & eye tracker & $\nPdEyes{}$ [$\nPdEyesLo{}$, $\nPdEyesHi{}$] & $\nPdEyesP{}$ & exploratory \\
+Gaze and two-ear ISC & eye tracker, two ears & $\nPdEyesAndEar{}$ [$\nPdEyesAndEarLo{}$, $\nPdEyesAndEarHi{}$] & $\nPdEyesAndEarP{}$ & exploratory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison against a margin (post hoc).} We also tested whether two-ear ISC loses less than half of the accuracy above chance that the 64-channel methods
+achieve, taken from the lower end of their intervals. The Riemannian comparison gave a difference of \nNiRie{} ($\nNiRieLo{}$ to \nNiRieHi{}; margin
+\nNiRieMargin{}; one-sided $p = \nNiRieRawP{}$, corrected \nNiRieHolm{}). CorrCA gave $\nNiCc{}$ ($\nNiCcLo{}$ to
+$\nNiCcHi{}$; margin \nNiCcMargin{}; $p = \nNiCcP{}$, uncorrected). The margins were set after the interval for the Riemannian decoder had been seen, and
+they come from the same data. These tests therefore do not establish non-inferiority, and the paper does not claim it. A confirmatory
+test needs a margin justified on other grounds and new participants. CorrCA was the more accurate method.
+
+\paragraph{Around-ear result by source study.} Table~\ref{tab:study} repeats the analysis of ds004015 by source study. The attended side is nearly balanced in both studies, so knowing the
+study says little about the attended side. With references from the other study only, accuracy was \nStTenOtherAll{} (ten minutes) and \nStThirtyOtherAll{} (thirty minutes). The
+shared response therefore carries over between two groups of listeners recorded in different studies. With references from the listener's own study only, accuracy was lower (\nStTenSameAll{} and
+\nStThirtySameAll{}). We do not know why; all these reference groups are small (six to nine listeners). With ten minutes, listeners of study~A alone gave \nStTenAnyA{} ($p = \nStTenAnyAP{}$), and the groups are too small for firm conclusions about one study.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Attended speaker from around-ear electrodes (ds004015): balanced accuracy with 95\% intervals, by source study of the listener (columns) and of the
+references (rows). Study~A: Jaeger et al.\ 2020, $n = \nStAN{}$. Study~B: Holtze et al.\ 2021, $n = \nStBN{}$ (as named in the dataset; \citealp{holtze2022eareeg}). $p$: one-sided, attended side permuted within study, uncorrected.
+The first and fourth rows repeat the analyses of the main text. Their intervals and $p$ values differ slightly
+because the reference listeners were drawn again and the permutation was restricted to listeners of the same study.}
+\label{tab:study}
+\resizebox{\linewidth}{!}{\input{tables/around_ear_by_study}}
+\end{table}
+
+\paragraph{Thirty minutes without beamforming.} We removed every block heard with beamforming from the references, so that test and reference recordings had the
+same, equally loud presentation. Accuracy from thirty minutes was \nOmniAny{} (\nOmniAnyLo{}--\nOmniAnyHi{}, $p = \nOmniAnyP{}$) with all references, \nOmniOther{}
+(\nOmniOtherLo{}--\nOmniOtherHi{}, $p = \nOmniOtherP{}$) with references from the other study and \nOmniSame{} (\nOmniSameLo{}--\nOmniSameHi{}, $p = \nOmniSameP{}$) with references from the own study only. The last analysis has
+the fewest references. These $p$ values are uncorrected.
+
+\section{Additional and negative results}
+
+\paragraph{Ear-SAAD by kind of electrode.} Table~\ref{tab:saad} separates the three kinds of electrodes, which were recorded at the same time in the same people.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Ear-SAAD ($n = \nSaadN{}$): matching a listener to one of six excerpts (chance \nSaadChance{}), and correlation of the signal with the scalp signal T7$-$T8. Brackets show
+95\% intervals. Only the in-ear test belonged to the planned family.}
+\label{tab:saad}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Electrodes & Accuracy & $p$ & Corrected $p$ & Correlation with scalp \\
+\midrule
+Scalp, T7$-$T8 & \nSaadSc{} [\nSaadScLo{}, \nSaadScHi{}] & $\nSaadScP{}$ & -- & -- \\
+Around-ear & \nSaadAr{} [\nSaadArLo{}, \nSaadArHi{}] & \nSaadArP{} & -- & \nSaadArR{} [\nSaadArRLo{}, \nSaadArRHi{}] \\
+In-ear & \nSaadIn{} [\nSaadInLo{}, \nSaadInHi{}] & \nSaadInP{} & \nSaadHolm{} & \nSaadInR{} [\nSaadInRLo{}, \nSaadInRHi{}] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither kind of ear electrode gave a result that is significant after correction. Two ear electrode sets that correlate differently with the
+scalp are expected, because they sit in different places.
+
+\paragraph{Around-ear excerpt matching.} Around-ear matching did not reach significance ($p = \nSaadArP{}$). The around-ear ISC was above its
+time-shifted level (\nSaadArIsc{}, $p = \nSaadArIscP{}$).
+
+\paragraph{Mind wandering in live lectures ($n = \nLecN{}$).} Listeners were asked 13 usable times whether they were paying attention
+\citep{dhindsa2019}. We compared the 30~s before ``attentive'' and ``mind wandering'' answers. ISC itself was above its time-shifted level (by \nLecIsc{}, $p = \nLecIscP{}$). The ISC difference was \nLecDiff{}
+($\nLecDiffLo{}$ to $\nLecDiffHi{}$, $p = \nLecP{}$). The dataset does not state its channel order; we inferred it from the
+signals before computing any ISC.
+
+\paragraph{Consumer headband ($n = \nEduN{}$).} People wore a Muse headband during video lectures and rated how hard it was to attend
+\citep{leng2026edugage}. ISC between the two ear electrodes was not above its time-shifted level ($p = \nEduIscP{}$), also
+after estimating each viewer's transmission delay on other videos ($p = \nEduLagRawP{}$). The correlation of ISC with rated difficulty was
+$\nEduRho{}$ ($p = \nEduRhoP{}$) before and $\nEduLagRho{}$ ($p = \nEduLagRhoP{}$) after this step. Without a detectable shared signal, we do not interpret it.
+Uncertain timing of the wireless samples is a possible reason. The method is thus not validated for consumer headbands.
+
+\paragraph{Tuned ear-level classifier (BBBD, $n = \nNSubjAtt{}$).} We searched \nTiConfigs{} configurations inside the training participants
+(ISC by frequency band, five derivations near the ears, statistics of 30-s windows; logistic regression or support vector machine).
+Accuracy was \nTiBa{} (\nTiBaLo{}--\nTiBaHi{}) against \nTiSingle{} for the single two-ear score on the same draws. The gain,
+\nTiDiff{} ($\nTiDiffLo{}$ to $\nTiDiffHi{}$), was not significant ($p = \nTiRawP{}$, corrected \nTiHolm{}), so we do not treat the tuning as an improvement.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

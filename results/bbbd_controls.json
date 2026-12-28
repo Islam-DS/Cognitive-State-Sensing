@@ -1,0 +1,25 @@
+{
+  "label": "BBBD controls on the two-ear derivation",
+  "n_draws": 100,
+  "new_participant_and_video": {
+    "ba": 0.7198099415204678,
+    "ci95": [
+      0.6740625,
+      0.7674290935672514
+    ],
+    "n": 57,
+    "n_draws": 10
+  },
+  "repetition": {
+    "called_distracted_first": 0.31453900709219845,
+    "called_distracted_second": 0.5190780141843969,
+    "difference": 0.20453900709219858,
+    "ci95": [
+      0.10531737588652482,
+      0.3095088652482269
+    ],
+    "p": 0.000562966251711588,
+    "ba_first_vs_second": 0.6022695035460993,
+    "n": 47
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "label": "Follow-up analyses, plan section 6 items 1 to 3",
+  "non_inferiority": {
+    "riemann": {
+      "difference": 0.010491228070175381,
+      "ci95": [
+        -0.04194707602339192,
+        0.06452653508771929
+      ],
+      "margin": 0.08274671052631583,
+      "n": 57,
+      "non_inferior": true,
+      "p_one_sided": 0.0017059731961594988
+    },
+    "corrca": {
+      "difference": -0.04652631578947374,
+      "ci95": [
+        -0.08736286549707611,
+        -0.006262207602339259
+      ],
+      "margin": 0.11181869517543869,
+      "n": 57,
+      "non_inferior": true,
+      "p_one_sided": 0.0013160085104650047
+    }
+  },
+  "order_matched": {
+    "ba": 0.5787576210028618,
+    "ci95": [
+      0.5080558666168968,
+      0.6497153011073784
+    ],
+    "attentive_correct": 0.6028368794326241,
+    "distracted_correct": 0.5546783625730994,
+    "auc_participants": 0.6603210153042179,
+    "p_permutation": 0.04195804195804196,
+    "null_mean": 0.5028711646136618,
+    "n_attentive": 47,
+    "n_distracted": 57,
+    "n_perm": 1000
+  },
+  "ceegrid_three_blocks": {
+    "ba": 0.7886222910216718,
+    "ci95": [
+      0.6719040247678019,
+      0.8952921826625385
+    ],
+    "p_permutation": 0.0007998400319936012,
+    "null_mean": 0.49793701238390087,
+    "shifted_reference": 0.48282817337461303,
+    "n": 36,
+    "missing_blocks": 0
+  }
+}

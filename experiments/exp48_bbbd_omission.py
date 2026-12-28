@@ -89,7 +89,8 @@ def main():
     draws = pd.concat([fold_ba(g23, rng=np.random.default_rng(s)) for s in range(100)], axis=1)
     seeds = draws.mean().to_numpy()
     ba = draws.mean(1)
-    out["two_ear_averaged"] = {"isc_loso_ba": float(ba.mean()), "ba_ci95": boot(ba), "n": int(len(ba))}
+    out["two_ear_averaged"] = {"isc_loso_ba": float(ba.mean()), "ba_ci95": boot(ba), "n": int(len(ba)),
+                               "per_subject": {str(k): float(v) for k, v in ba.items()}}
     cc = corrca_groups(i23)
     ba_cc = pd.concat([fold_ba(cc, agg=np.sum, within=True, rng=np.random.default_rng(s)) for s in range(100)], axis=1).mean(1)
     out["corrca_averaged"] = {"isc_loso_ba": float(ba_cc.mean()), "ba_ci95": boot(ba_cc), "n": int(len(ba_cc))}

@@ -1,0 +1,6 @@
+experiment 2 cached
+experiment 3 cached
+experiment 4 cached
+experiment 5 cached
+recordings 596 with gaze 581 length difference s: median 0.03125 max 0.0625
+{'label': 'BBBD attention from gaze ISC, two-ear ISC and both, shared recordings', 'n_recordings': 581, 'n_recordings_without_gaze': 15, 'n': 57, 'n_draws': 100, 'eyes': {'ba': 0.8363859649122807, 'ci95': [0.7874090643274853, 0.882048245614035]}, 'ear': {'ba': 0.7229619883040935, 'ci95': [0.678304678362573, 0.768779605263158]}, 'both': {'ba': 0.8376725146198831, 'ci95': [0.7877214181286547, 0.8846875000000003]}, 'both_minus_eyes': {'mean': 0.0012865497076024097, 'ci95': [-0.009144736842105232, 0.01227514619883049], 'p': 0.9176315934670087}, 'both_minus_ear': {'mean': 0.11471052631578955, 'ci95': [0.06674086257309951, 0.16346476608187144], 'p': 5.80524251046287e-05}, 'eyes_minus_ear': {'mean': 0.11342397660818714, 'ci95': [0.06734605263157889, 0.16104426169590647], 'p': 7.717175285145015e-05}}

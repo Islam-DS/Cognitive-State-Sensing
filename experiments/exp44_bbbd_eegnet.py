@@ -30,7 +30,8 @@ def score(subject, file, y, p):
     u = pd.DataFrame({"s": subject, "f": file, "y": y, "p": p}).groupby(["s", "f"]).mean().reset_index()
     u["hit"] = (u.p > 0.5) == u.y
     ba = u.groupby(["s", "y"]).hit.mean().groupby("s").mean()
-    return {"mean_ba": float(ba.mean()), "ci95": boot(ba), "n": int(len(ba))}
+    return {"mean_ba": float(ba.mean()), "ci95": boot(ba), "n": int(len(ba)),
+            "per_subject": {str(k): float(v) for k, v in ba.items()}}
 
 
 def run(X, y, subject, file, train, val, test, device):

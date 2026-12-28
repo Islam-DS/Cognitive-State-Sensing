@@ -2795,3 +2795,21 @@ readme read.
 **Holtze, B., Rosenkranz, M., Jaeger, M., Debener, S., & Mirkovic, B. (2022). Ear-EEG measures of auditory attention to continuous speech.** *Frontiers in Neuroscience*, 16, 869426. DOI: 10.3389/fnins.2022.869426. This study reports around-the-ear ISC tracking auditory attention to speech. It does not cover video or learning outcomes. Verification: PubMed record PMID 35592265.
 
 **Kidmose, P., Looney, D., Ungstrup, M., Rank, M. L., & Mandic, D. P. (2013). A study of evoked potentials from ear-EEG.** *IEEE Transactions on Biomedical Engineering*, 60(10), 2824–2830. DOI: 10.1109/TBME.2013.2264956. Verification: PubMed record PMID 23722447.
+
+## Batch added 2026-12-28: external datasets and closest prior work for the BBBD earable paper
+
+**Ki, J. J., Kelly, S. P., & Parra, L. C. (2016). Attention strongly modulates reliability of neural responses to naturalistic narrative stimuli.** *The Journal of Neuroscience*, 36(10), 3092–3101. DOI: 10.1523/JNEUROSCI.2942-15.2016. ISC of attentive against backward-counting listeners and viewers. Verification: DOI metadata and PubMed abstract; the full text was not available, so which group served as reference is not stated here.
+
+**Laforge, G., Gonzalez-Lara, L. E., Owen, A. M., & Stojanoski, B. (2020). Individualized assessment of residual cognition in patients with disorders of consciousness.** *NeuroImage: Clinical*, 28, 102472. DOI: 10.1016/j.nicl.2020.102472. Compares individuals with a stored reference group. Verification: DOI metadata.
+
+**Rosenkranz, M., Holtze, B., Jaeger, M., & Debener, S. (2021). EEG-based intersubject correlations reflect selective attention in a competing speaker scenario.** *Frontiers in Neuroscience*, 15, 685774. DOI: 10.3389/fnins.2021.685774. Verification: DOI metadata.
+
+**Geirnaert, S., Kappel, S. L., & Kidmose, P. (2025). A direct comparison of simultaneously recorded scalp, around-ear and in-ear EEG for neural selective auditory attention decoding to speech.** *Scientific Reports*, 15. DOI: 10.1038/s41598-025-25576-2. Source of the Ear-SAAD data (Zenodo 16536441). Verification: DOI metadata and the data release.
+
+**Rathnayake, T., Subasingha, S., Nawarathne, M., Sumathipala, P., & Vidanaralage, A. J. (2026). EEG based classification of attentive and distracted states during video based learning.** *2026 IEEE International Research Conference on Smart Computing and Systems Engineering (SCSE)*, 1–6. DOI: 10.1109/scse70081.2026.11499773. Trained classifiers on the same BBBD conditions; leave-one-subject-out SVM accuracy .60. Verification: DOI metadata and abstract.
+
+**Dhindsa, K., Acai, A., Wagner, N., Bosynak, D., Kelly, S., Bhandari, M., Petrisor, B., & Sonnadara, R. R. (2019). Individualized pattern recognition for detecting mind wandering from EEG during live lectures.** *PLOS ONE*, 14(9), e0222276. DOI: 10.1371/journal.pone.0222276. Data at OSF ywztx. Verification: DOI metadata and full text.
+
+**Leng, Z., Eyal, E., Shi, Y., Liu, Y., & He, J. (2026). EduGage Dataset.** figshare. DOI: 10.6084/m9.figshare.32145994.v9. Verification: figshare record and the README of the release.
+
+**Barachant, A., Bonnet, S., Congedo, M., & Jutten, C. (2012). Multiclass Brain–Computer Interface Classification by Riemannian Geometry.** *IEEE Transactions on Biomedical Engineering*, 59(4), 920–928. DOI: 10.1109/TBME.2011.2172210. Verification: DOI metadata.

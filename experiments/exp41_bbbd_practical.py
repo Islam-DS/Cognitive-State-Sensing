@@ -112,7 +112,8 @@ def decode(rows, cols):
         u = pd.DataFrame({"s": g, "f": fid, "y": y, "p": p}).groupby(["s", "f"]).mean().reset_index()
         u["hit"] = (u.p > 0.5) == u.y
         ba = u.groupby(["s", "y"]).hit.mean().groupby("s").mean()
-        res[arm] = {"mean_ba": float(ba.mean()), "ci95": boot(ba), "n": int(len(ba))}
+        res[arm] = {"mean_ba": float(ba.mean()), "ci95": boot(ba), "n": int(len(ba)),
+                    "per_subject": {str(k): float(v) for k, v in ba.items()}}
     return res
 
 

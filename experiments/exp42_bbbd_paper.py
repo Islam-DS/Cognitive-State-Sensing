@@ -8,23 +8,16 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-import matplotlib
-import matplotlib.ticker
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2, spearmanr
+from scipy.stats import chi2, wilcoxon
 from statsmodels.stats.multitest import multipletests
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 R, OUT = ROOT / "results", ROOT / "paper" / "bbbd"
 sys.path.insert(0, str(ROOT / "experiments"))
-from exp39_bbbd_full import TESTED, quiz  # noqa: E402
-
-ISC_C, DEC_C, EEG_C, POOL_C, INK = "#1f5f8b", "#c0612b", "#d9a441", "#9aa3ab", "#2b2f33"
-DIS_C = "#c0612b"
+from bbbd_figures import draw  # noqa: E402
+from exp39_bbbd_full import TESTED, boot, quiz  # noqa: E402
 
 
 def js(name):
@@ -130,7 +123,7 @@ def main():
          ("WinSixtyLo", f2(ref["window"]["60"]["ci95"][0])), ("WinSixtyHi", f2(ref["window"]["60"]["ci95"][1])),
          ("RepDrop", f3(a2["repeat_drop"])), ("RepDropLo", f3(a2["repeat_ci95"][0])), ("RepDropHi", f3(a2["repeat_ci95"][1])),
          ("RepN", str(part["exp5"]["eeg"])), ("RepExcessP", pv(mon["two_ear_repeat_mannwhitney_p"])),
-         ("RepRatio", f"{a2['ratio']:.1f}"),
+         ("RepRatio", f"{a2['ratio']:.1f}"), ("RepOneP", pv(one["repeat_viewing"]["excess_p_mannwhitney"])),
          ("SvPooled", f2(sv["pooled_vs_auto"]["new_mean"])), ("SvLoso", f2(sv["loso_vs_auto"]["new_mean"])),
          ("SvEarSix", f2(red["ear_6"]["mean_balanced_accuracy"])), ("SvEarTwo", f2(red["ear_2"]["mean_balanced_accuracy"])),
          ("SvFull", f2(red["17_full"]["mean_balanced_accuracy"])),
@@ -161,8 +154,19 @@ def main():
               mon["one_ear"]["diff_wilcoxon_p"], a2["diff_wilcoxon_p"],
               mon["full64_average"]["diff_wilcoxon_p"], ccd["diff_wilcoxon_p"],
               mon["two_ear_repeat_mannwhitney_p"]]
+    # paired comparison of two-ear ISC with each trained decoder on the same new viewers
+    isc_ps = pd.Series(om["two_ear_averaged"]["per_subject"])
+    for key, dec in (("Tree", two["decoder_attention"]["loso"]), ("Eeg", eeg["loso"])):
+        dd = (isc_ps - pd.Series(dec["per_subject"])).dropna()
+        p_cmp = float(wilcoxon(dd).pvalue)
+        family.append(p_cmp)
+        lo, hi = boot(dd)
+        n += [(f"Cmp{key}Diff", f2(dd.mean())), (f"Cmp{key}Lo", f2(lo)), (f"Cmp{key}Hi", f2(hi)),
+              (f"Cmp{key}P", pv(p_cmp)), (f"Cmp{key}Share", pct((dd > 0).mean())), (f"Cmp{key}N", str(len(dd)))]
     holm = multipletests(family, method="holm")[1]
     n += [("HolmN", str(len(family))), ("HolmMax", pv(max(holm)))]
+    for k, i in (("MemOne", 0), ("MemTwo", 1), ("AttTwo", 5), ("RepExcess", 8), ("CmpTree", 9), ("CmpEeg", 10)):
+        n.append((f"{k}Holm", pv(holm[i])))
     tc = pd.read_csv(R / "bbbd_isc_timecourse_attref.csv")
     w = tc.pivot_table(index=["experiment", "video", "t_mid_s"], columns="session", values="isc_mean").dropna()
     above = (w["ses-01"] > w["ses-02"]).groupby(level=[0, 1]).mean()
@@ -176,11 +180,96 @@ def main():
     wz = np.array([(nper[e]["n"] - 3) / 1.06 for e in ("2", "3", "4", "5")])
     q = float(np.sum(wz * (z - np.sum(wz * z) / wz.sum()) ** 2))
     n += [("HetQ", f"{q:.1f}"), ("HetP", f3(chi2.sf(q, 3)))]
+    # external ear-EEG datasets, controls and tuned decoders (exp50 to exp56), docs/bbbd_upgrade_plan.md
+    sa, ce, co, ey = js("ear_saad.json"), js("ceegrid.json"), js("bbbd_controls.json"), js("bbbd_eyes.json")
+    tr, te, ll, ed = js("bbbd_tuned_riemann.json"), js("bbbd_tuned_eegnet.json"), js("live_lectures.json"), js("edugage.json")
+
+    def with_ci(key, v, c, f=f2):
+        return [(key, f(v)), (f"{key}Lo", f(c[0])), (f"{key}Hi", f(c[1]))]
+
+    for k, d in (("In", sa["in-ear"]), ("Ar", sa["around-ear"]), ("Sc", sa["scalp T7-T8"])):
+        n += with_ci(f"Saad{k}", d["matching_accuracy"], d["ci95"]) + [(f"Saad{k}P", pv(d["p_permutation"])), (f"Saad{k}Isc", f3(d["isc"])),
+                                                                     (f"Saad{k}IscP", pv(d["isc_p_shift"]))]
+    rep = co["repetition"]
+    n += with_ci("SaadInR", sa["in-ear"]["r_with_scalp"]["mean"], sa["in-ear"]["r_with_scalp"]["ci95"])
+    n += with_ci("SaadArR", sa["around-ear"]["r_with_scalp"]["mean"], sa["around-ear"]["r_with_scalp"]["ci95"])
+    n += with_ci("CeBa", ce["ba"], ce["ci95"]) + [("CeP", pv(ce["p_permutation"])), ("CeShift", f2(ce["shifted_reference"]["mean"])), ("CeN", str(ce["n"]))]
+    n += [("SaadN", str(sa["n_participants"])), ("SaadChance", f2(sa["chance"]))]
+    n += with_ci("NewVid", co["new_participant_and_video"]["ba"], co["new_participant_and_video"]["ci95"])
+    n += [("RepFirst", pct(rep["called_distracted_first"])), ("RepSecond", pct(rep["called_distracted_second"])),
+          ("RepBa", f2(rep["ba_first_vs_second"])), ("RepClsP", pv(rep["p"]))]
+    for k in ("eyes", "ear", "both"):
+        n += with_ci(f"Gaze{k.title()}", ey[k]["ba"], ey[k]["ci95"])
+    n += with_ci("GazeAdd", ey["both_minus_eyes"]["mean"], ey["both_minus_eyes"]["ci95"], f3)
+    n += with_ci("GazeDiff", ey["eyes_minus_ear"]["mean"], ey["eyes_minus_ear"]["ci95"])
+    n += [("GazeAddP", pv(ey["both_minus_eyes"]["p"])), ("GazeN", str(ey["n"])), ("GazeRec", str(ey["n_recordings"]))]
+    for k, d in (("Rie", tr), ("Net", te)):
+        # against the draw-averaged ISC accuracy, as for the untuned decoders
+        dd = (isc_ps - pd.Series(d["per_subject"])).dropna()
+        n += with_ci(f"Tun{k}", d["ba"], d["ci95"]) + with_ci(f"Tun{k}Diff", dd.mean(), boot(dd)) + [(f"Tun{k}P", pv(float(wilcoxon(dd).pvalue)))]
+    lw = ll["attentive_minus_wandering"]
+    n += [("LecIsc", f3(ll["isc"]["minus_shifted"])), ("LecIscP", pv(ll["isc"]["p"])), ("LecN", str(lw["n"])), ("LecP", pv(lw["p"]))]
+    n += with_ci("LecDiff", lw["mean"], lw["ci95"], f3)
+    n += [("EduN", str(ed["n"])), ("EduIscP", pv(ed["isc_minus_shifted"]["p"]))]
+    # the three primary tests of the external analyses are corrected as their own family
+    ext = multipletests([sa["in-ear"]["p_permutation"], ce["p_permutation"], ey["both_minus_eyes"]["p"]], method="holm")[1]
+    n += [("SaadHolm", f3(ext[0])), ("CeHolm", f3(ext[1])), ("GazeHolm", f3(ext[2]))]
+    # follow-up analyses, section 6 of the plan (exp57 to exp59), with their own Holm family
+    fu, dl, ti = js("bbbd_followup.json"), js("edugage_delay.json"), js("bbbd_tuned_isc.json")
+    om2, c3, ni = fu["order_matched"], fu["ceegrid_three_blocks"], fu["non_inferiority"]
+    n += with_ci("OrdBa", om2["ba"], om2["ci95"]) + with_ci("CeThree", c3["ba"], c3["ci95"])
+    n += [("CeThreeShift", f2(c3["shifted_reference"]))]
+    for k, d in (("Rie", ni["riemann"]), ("Cc", ni["corrca"])):
+        n += with_ci(f"Ni{k}", d["difference"], d["ci95"]) + [(f"Ni{k}Margin", f2(d["margin"])), (f"Ni{k}P", pv(d["p_one_sided"]))]
+    n += with_ci("TiBa", ti["tuned"]["ba"], ti["tuned"]["ci95"]) + [("TiSingle", f2(ti["single"]["ba"])), ("TiConfigs", str(ti["n_configurations"]))]
+    n += with_ci("TiDiff", ti["tuned_minus_single"]["mean"], ti["tuned_minus_single"]["ci95"], f3)
+    raw = [om2["p_permutation"], c3["p_permutation"], ni["riemann"]["p_one_sided"], dl["isc_minus_shifted"]["p"], ti["tuned_minus_single"]["p"]]
+    for k, p0, p1 in zip(("Ord", "CeThree", "NiRie", "EduLag", "Ti"), raw, multipletests(raw, method="holm")[1]):
+        n += [(f"{k}RawP", pv(p0)), (f"{k}Holm", pv(p1))]
+    for k, d in (("EduRho", ed["rho_with_rating"]), ("EduLagRho", dl["rho_with_rating"])):
+        n += [(k, f2(d["mean"])), (f"{k}P", pv(d["p"]))]
+    # third round, section 7 of the plan (exp61): exploratory, no correction
+    rv = js("bbbd_revision.json")
+    # one bootstrap interval per difference in the paper: those of exp57 where it already computed them
+    for k in ("riemann", "corrca"):
+        rv["paired"][k]["ci95"] = ni[k]["ci95"]
+    for k, d in rv["paired"].items():
+        n += with_ci(f"Pd{k.title().replace('_', '')}", d["mean"], d["ci95"]) + [(f"Pd{k.title().replace('_', '')}P", pv(d["p"]))]
+    st, letters = rv["ds004015"], {"jaeger2020": "A", "holtze2021": "B", "all": "All"}
+    for s_, c in st["listeners"].items():
+        n += [(f"St{letters[s_]}N", str(c["left"] + c["right"])), (f"St{letters[s_]}Left", str(c["left"])), (f"St{letters[s_]}Right", str(c["right"]))]
+    lines = []
+    for m, mk in (("10", "Ten"), ("30", "Thirty")):
+        for src, sk, lab in (("all", "Any", "all other listeners"), ("other", "Other", "other study only"), ("same", "Same", "own study only")):
+            d = st[f"{m}_min_references_{src}"]
+            for g, gk in letters.items():
+                n += with_ci(f"St{mk}{sk}{gk}", d[g]["ba"], d[g]["ci95"]) + [(f"St{mk}{sk}{gk}P", pv(d[g]["p_permutation"]))]
+            lines.append(f"{m} min & {lab} & " + " & ".join(
+                f"{f2(d[g]['ba'])} [{f2(d[g]['ci95'][0])}, {f2(d[g]['ci95'][1])}] & ${pv(d[g]['p_permutation'])}$" for g in ("all", "jaeger2020", "holtze2021")) + " \\\\")
+    by_study = lines
+    # fourth round, section 8 of the plan (exp62): choice of signal inside the folds, no beamforming references
+    se, om3 = js("bbbd_selection.json"), js("bbbd_omnidirectional.json")
+    n += with_ci("Nest", se["inner_accuracy"]["ba"], se["inner_accuracy"]["ci95"])
+    n += [("NestTwo", str(se["inner_accuracy"]["chosen"]["two ears, T7-T8"])), ("NestExcess", f2(se["excess_over_repetition"]["ba"])),
+          ("NestExcessTwo", str(se["excess_over_repetition"]["chosen"]["two ears, T7-T8"])),
+          ("SelP", pv(se["distraction_over_repetition"]["p_adjusted_for_selection"])),
+          ("OneFrontBa", f2(se["fixed"]["one ear, FT7-TP7 and FT8-TP8"]["ba"]))]
+    for s_, k in (("one ear, T7-TP7 and T8-TP8", "One"), ("one ear, FT7-TP7 and FT8-TP8", "OneFront")):
+        n += [(f"{k}DropDis", f3(se["distraction_over_repetition"]["drop_distraction"][s_])), (f"{k}DropRep", f3(se["distraction_over_repetition"]["drop_repetition"][s_]))]
+    for src, k in (("all", "Any"), ("other", "Other"), ("same", "Same")):
+        n += with_ci(f"Omni{k}", om3[src]["ba"], om3[src]["ci95"]) + [(f"Omni{k}P", pv(om3[src]["p_permutation"]))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
     OUT.mkdir(exist_ok=True)
     (OUT / "numbers.tex").write_text("".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in n), encoding="utf-8")
     (OUT / "tables").mkdir(exist_ok=True)
+
+    head = ["\\begin{tabular}{llcccccc}", "\\toprule",
+            " & & \\multicolumn{2}{c}{All listeners} & \\multicolumn{2}{c}{Study A} & \\multicolumn{2}{c}{Study B} \\\\",
+            "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+            "Listening & References from & accuracy & $p$ & accuracy & $p$ & accuracy & $p$ \\\\", "\\midrule"]
+    (OUT / "tables" / "around_ear_by_study.tex").write_text(
+        "\n".join(head + by_study + ["\\bottomrule", "\\end{tabular}"]) + "\n", encoding="utf-8")
 
     # participants and recordings actually analysed, counted from the ISC table itself
     isc = pd.read_csv(R / "bbbd_isc_bipolar.csv").query("montage == 'crosshead_T7T8'")
@@ -206,7 +295,7 @@ def main():
     lines = [f"Experiment {e} & {nper[e]['n']} & " + " & ".join(f2(m["per_experiment"][e]) for m in mems) + " \\\\"
              for e in ("2", "3", "4", "5")]
     lines += ["\\midrule", f"All, centred & {m1['n_subjects']} & " + " & ".join(f2(m["rho_subject"]) for m in mems) + " \\\\",
-              "$p$ & & " + " & ".join(f"${pv(m['p_subject'])}$" for m in mems) + " \\\\"]
+              "$p$, uncorrected & & " + " & ".join(f"${pv(m['p_subject'])}$" for m in mems) + " \\\\"]
     head = ["\\begin{tabular}{lccccc}", "\\toprule",
             " & & & & \\multicolumn{2}{c}{64 channels} \\\\", "\\cmidrule(lr){5-6}",
             " & Participants & One ear & Two ears & average & CorrCA \\\\", "\\midrule"]
@@ -235,86 +324,7 @@ def main():
     (OUT / "tables" / "attention.tex").write_text(
         "\n".join(head + lines + ["\\bottomrule", "\\end{tabular}"]) + "\n", encoding="utf-8")
 
-    plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK})
-    (OUT / "figures").mkdir(exist_ok=True)
-
-    # attention is claimed only for the two-ear derivation, where it exceeds the repeat-viewing effect
-    fig, ax = plt.subplots(figsize=(3.6, 2.7))
-    dec64 = full["attention_decoding"]["full64"]
-    groups = [("two ears (T7−T8)", [({"mean_ba": a2["isc_loso_ba"], "ci95": a2["ba_ci95"]}, ISC_C), (two["decoder_attention"]["loso"], DEC_C),
-                                    (eeg["loso"], EEG_C), (two["decoder_attention"]["pooled"], POOL_C)]),
-              ("64-channel cap", [(ccb, ISC_C), (dec64["loso"], DEC_C), (None, EEG_C), (dec64["pooled"], POOL_C)])]
-    names = ["ISC, new viewers (64 ch: CorrCA)", "boosted trees, new viewers", "EEGNet, new viewers",
-             "boosted trees, pooled CV"]
-    for gi, (label, bars) in enumerate(groups):
-        for bi, (v, c) in enumerate(bars):
-            if v is None:
-                continue
-            x = gi + (bi - 1.5) * 0.2
-            ax.bar(x, v["mean_ba"] - 0.5, 0.17, bottom=0.5, color=c, label=names[bi] if gi == 0 else None)
-            ax.errorbar(x, v["mean_ba"], yerr=[[v["mean_ba"] - v["ci95"][0]], [v["ci95"][1] - v["mean_ba"]]],
-                        color=INK, lw=0.8, capsize=2)
-    ax.axhline(0.5, color=INK, lw=0.6, ls=":")
-    ax.set_xticks([0, 1], [g[0] for g in groups])
-    ax.set_ylim(0.45, 1.12)
-    ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
-    ax.set_ylabel("balanced accuracy")
-    ax.legend(frameon=False, fontsize=6.2, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.03),
-              handlelength=1, columnspacing=0.8)
-    fig.tight_layout()
-    fig.savefig(OUT / "figures" / "fig1_attention.pdf")
-
-    fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.2), sharey=True)
-    ks = [1, 2, 5, 10, 20]
-    for ax, xs, res in ((axes[0], ks, [ref["reference_size"][str(k)] for k in ks]),
-                        (axes[1], [30, 60, 120], [ref["window"][w] for w in ("30", "60", "120")])):
-        ax.fill_between(xs, [r["ci95"][0] for r in res], [r["ci95"][1] for r in res], color=ISC_C, alpha=0.15, lw=0)
-        ax.plot(xs, [r["mean_ba"] for r in res], marker="o", ms=3, lw=1.5, color=ISC_C)
-    axes[0].set_xscale("log")
-    axes[0].set_xticks(ks, [str(k) for k in ks])
-    axes[0].minorticks_off()
-    axes[0].set_xlabel("attentive viewers in the reference")
-    axes[0].set_ylabel("balanced accuracy, new viewers")
-    axes[1].set_xticks([30, 60, 120])
-    axes[1].set_xlabel("viewing window (s)")
-    for ax in axes:
-        ax.axhline(0.5, color=INK, lw=0.6, ls=":")
-    fig.tight_layout()
-    fig.savefig(OUT / "figures" / "fig2_practical.pdf")
-
-    s = subject_points("crosshead_T7T8")
-    fig, ax = plt.subplots(figsize=(3.0, 2.5))
-    ax.scatter(s.isc_c, 100 * s.acc_c, s=9, color=ISC_C, alpha=0.75, linewidths=0)
-    b = np.polyfit(s.isc_c, 100 * s.acc_c, 1)
-    xs = np.linspace(s.isc_c.min(), s.isc_c.max(), 10)
-    ax.plot(xs, np.polyval(b, xs), color=INK, lw=1)
-    ax.set_xlabel("ISC, two-ear derivation\n(relative to others on the same video)")
-    ax.set_ylabel("quiz accuracy relative to\nothers on the same video (points)")
-    ax.text(0.03, 0.95, f"ρ = {spearmanr(s.isc_c, s.acc_c).statistic:.2f}, n = {len(s)}", transform=ax.transAxes, va="top", color=INK)
-    fig.tight_layout()
-    fig.savefig(OUT / "figures" / "fig3_quiz.pdf")
-
-    # every video of Experiments 2 and 3, so no example is chosen
-    vids = list(tc.groupby(["experiment", "video"]).groups)
-    fig, axes = plt.subplots(3, 4, figsize=(7.0, 4.6), sharey=True)
-    for ax, (e, v) in zip(axes.flat, vids):
-        for ses, c, lab in (("ses-01", ISC_C, "attentive"), ("ses-02", DIS_C, "distracted")):
-            d = tc[(tc.experiment == e) & (tc.video == v) & (tc.session == ses)]
-            ax.fill_between(d.t_mid_s, d.isc_mean - d.isc_sem, d.isc_mean + d.isc_sem, color=c, alpha=0.2, lw=0)
-            ax.plot(d.t_mid_s, d.isc_mean, color=c, lw=1, label=lab)
-        ax.set_title(f"Exp. {e}, video {int(v[-2:])}", fontsize=7, color=INK)
-        ax.axhline(0, color=INK, lw=0.5, ls=":")
-        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3, integer=True))
-    for ax in axes.flat[len(vids):]:
-        ax.axis("off")
-    axes.flat[len(vids) - 1].legend(frameon=False, fontsize=7, loc="upper left", bbox_to_anchor=(1.15, 1))
-    for ax in axes[:, 0]:
-        ax.set_ylabel("ISC, two ears")
-    for ax in axes[-1]:
-        ax.set_xlabel("time in video (s)")
-    fig.tight_layout()
-    fig.savefig(OUT / "figures" / "fig4_timecourse.pdf")
+    draw(OUT / "figures", subject_points("crosshead_T7T8"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,66 @@
+C:\Python314\Lib\site-packages\braindecode\models\eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+C:\Python314\Lib\site-packages\braindecode\models\eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+experiment 2 cached
+experiment 3 cached
+experiment 4 cached
+experiment 5 cached
+fold 1 lr 0.001 F1 8
+fold 2 lr 0.001 F1 16
+fold 3 lr 0.001 F1 8
+fold 4 lr 0.001 F1 8
+fold 5 lr 0.001 F1 16
+fold 6 lr 0.0003 F1 8
+fold 7 lr 0.001 F1 8
+fold 8 lr 0.0003 F1 8
+fold 9 lr 0.0003 F1 8
+fold 10 lr 0.0003 F1 16
+fold 11 lr 0.0003 F1 16
+fold 12 lr 0.001 F1 8
+fold 13 lr 0.001 F1 16
+fold 14 lr 0.0003 F1 8
+fold 15 lr 0.001 F1 8
+fold 16 lr 0.0003 F1 16
+fold 17 lr 0.0003 F1 16
+fold 18 lr 0.001 F1 8
+fold 19 lr 0.001 F1 8
+fold 20 lr 0.001 F1 8
+fold 21 lr 0.001 F1 16
+fold 22 lr 0.001 F1 16
+fold 23 lr 0.001 F1 8
+fold 24 lr 0.001 F1 8
+fold 25 lr 0.0003 F1 8
+fold 26 lr 0.001 F1 8
+fold 27 lr 0.001 F1 8
+fold 28 lr 0.001 F1 8
+fold 29 lr 0.0003 F1 8
+fold 30 lr 0.001 F1 8
+fold 31 lr 0.001 F1 8
+fold 32 lr 0.0003 F1 16
+fold 33 lr 0.001 F1 16
+fold 34 lr 0.001 F1 16
+fold 35 lr 0.0003 F1 16
+fold 36 lr 0.001 F1 8
+fold 37 lr 0.001 F1 16
+fold 38 lr 0.0003 F1 8
+fold 39 lr 0.001 F1 16
+fold 40 lr 0.001 F1 8
+fold 41 lr 0.001 F1 16
+fold 42 lr 0.0003 F1 8
+fold 43 lr 0.001 F1 8
+fold 44 lr 0.001 F1 8
+fold 45 lr 0.001 F1 16
+fold 46 lr 0.0003 F1 8
+fold 47 lr 0.001 F1 16
+fold 48 lr 0.001 F1 16
+fold 49 lr 0.001 F1 8
+fold 50 lr 0.0003 F1 8
+fold 51 lr 0.0003 F1 16
+fold 52 lr 0.001 F1 8
+fold 53 lr 0.0003 F1 8
+fold 54 lr 0.0003 F1 16
+fold 55 lr 0.001 F1 16
+fold 56 lr 0.0003 F1 8
+fold 57 lr 0.001 F1 16
+{'label': 'BBBD tuned eegnet, leave one participant out', 'ba': 0.5140350877192983, 'ci95': [0.49707602339181284, 0.532748538011696], 'n': 57, 'chosen': {'lr 0.001 F1 8': 22, 'lr 0.001 F1 16': 15, 'lr 0.0003 F1 8': 12, 'lr 0.0003 F1 16': 8}, 'isc_ba': 0.7273391812865497, 'isc_minus_decoder': 0.21330409356725147, 'isc_minus_decoder_ci95': [0.1624269005847953, 0.2649122807017544], 'p': 3.6360545197747764e-08}

@@ -1,0 +1,9 @@
+C:\Python314\Lib\site-packages\braindecode\models\eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+C:\Python314\Lib\site-packages\braindecode\models\eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+experiment 2 cached
+experiment 3 cached
+experiment 4 cached
+experiment 5 cached
+{'label': 'BBBD tuned ear-level ISC, nested selection, leave one participant out', 'n': 57, 'n_draws': 10, 'n_configurations': 42, 'tuned': {'ba': 0.7450877192982457, 'ci95': [0.7033289473684211, 0.7866827485380118]}, 'single': {'ba': 0.7255701754385967, 'ci95': [0.679922880116959, 0.77318932748538]}, 'tuned_minus_single': {'mean': 0.019517543859649114, 'ci95': [-0.009283625730994154, 0.04969334795321636], 'p': 0.21369348381099917}, 'chosen': {'all | svm 1': 140, 'five derivations | logistic 0.1': 117, 'five derivations | svm 0.3': 59, 'five derivations | logistic 1': 54, 'five derivations | logistic 10': 50, 'all | logistic 0.1': 36, 'all | svm 0.3': 31, 'all | logistic 0.01': 31, 'five derivations | svm 1': 21, 'five derivations | svm 3': 14, 'all | logistic 1': 9, 'all | logistic 10': 3, 'five derivations | logistic 0.01': 2, 'all | svm 3': 2, 'derivations x bands | logistic 1': 1}}

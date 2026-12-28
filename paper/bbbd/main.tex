@@ -13,7 +13,7 @@
 \input{numbers}
 \def\codeurl{https://github.com/Islam-DS/Cognitive-State-Sensing}
 
-\title{Two Earbuds and a Shared Video: Training-Free Neural Synchrony Tracks Attention and Learning in New Viewers}
+\title{Attention Is What We Share\\[4pt] \large Ear-level neural synchrony during educational video viewing}
 \author{Md. Mahbubul Islam\\ \small Al-Farabi Kazakh National University, Almaty, Kazakhstan\\ \small \texttt{islam\_md\_mahbubul@live.kaznu.kz}}
 \date{}
 
@@ -21,33 +21,23 @@
 \maketitle
 
 \begin{abstract}
-Online video is now a main channel of education, yet a teacher cannot see whether a learner
-watching it is paying attention. EEG is a candidate signal, but two obstacles stand between it
-and a classroom: published attention decoders are usually evaluated on epochs from the same
-people they were trained on, and they assume a laboratory cap rather than something a learner
-would wear. We address both with the inter-subject correlation (ISC) of EEG, whose computation involves no
-training: it measures how closely a viewer's brain response follows a stored reference, the
-average response of other people's attentive viewing of the same video. Turning ISC into a
-decision needs only one population-level threshold, fitted on other participants, and no model
-training or calibration on the new viewer. Using \nNSubjAll{} adult participants (\nNSubjMem{}
-with quiz records) from four experiments of the
-open Brain, Body, and Behaviour Dataset, we restricted the signal to what a pair of earbuds can
-record, the potential difference between electrodes at the two ears (T7$-$T8). With a reference
-built only from other participants' attentive viewing, so that the state of the recording being
-classified is never used, and with every reference rebuilt inside each cross-validation fold so that no held-out EEG
-reaches the training data, ISC from this single derivation classified attentive versus distracted
-viewing in participants never seen before at a balanced accuracy of \nIscBaTwo{} (95\% CI
-\nIscBaTwoLo{}--\nIscBaTwoHi{}), \nNoEogBa{} without any eye-movement correction, and retained
-\nRetainAtt{}\% of the above-chance accuracy of 64-channel correlated component analysis
-(\nCcBa{}). Decoders trained on the same signal reached \nDecBaTwo{} (boosted trees) and \nEegLoso{}
-(EEGNet); a decoder using all 64 channels reached \nDecPoolFull{} only when its test data came from
-training participants, and \nDecLosoFull{} on new ones. Ear-level ISC also tracked quiz accuracy
-($\rho = \nMemRhoTwo{}$, $p = \nMemPTwo{}$; 64-channel analysis $\rho = \nCcRho{}$). The drop in ISC under
-distraction was \nRepRatio{} times the drop caused by watching a video a second time. The key
-two-ear results remained robust under cluster-bootstrap and permutation analyses that rebuilt
-the shared references and reran the complete classifier. Ear-level monitoring of attention without subject-specific training or calibration to educational video is therefore
-a realistic target for viewers a system has never seen, in support of quality education at
-scale (SDG~4).
+Millions of people learn from online video, but a video cannot tell when a learner stops paying
+attention. Brain signals (EEG) could help, but most EEG detectors need a laboratory cap and are tested on the
+same people they were trained on. We test a simple alternative. When people watch the same video attentively, their
+brain responses become similar. We compare a new viewer's signal, taken between two electrodes near the ears, with the
+average signal of other attentive viewers of the same video. The new viewer needs no calibration, but the video needs
+earlier viewers. In \nNSubjAtt{} viewers the method had never seen, it separated a first, attentive viewing from a
+second, distracted viewing with a balanced accuracy of \nIscBaTwo{} (95\% CI \nIscBaTwoLo{}--\nIscBaTwoHi{}; chance is one
+half). This two-ear signal was chosen after seeing results; choosing it inside the cross-validation gave the same accuracy (\nNest{}). The distracted
+viewing always came second, so the figure reflects both distraction and repetition. When
+only second viewings were compared, between different groups of viewers, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}),
+which was not significant after correction ($p = \nOrdHolm{}$). On the same viewers, two decoders trained on the
+two-ear signal were less accurate, a tuned 64-channel decoder reached \nTunRie{}, 64-channel synchrony
+\nCcBa{} and eye tracking \nGazeEyes{}. In \nNSubjMem{} viewers, synchrony was related to quiz scores, for the planned one-ear signals
+($\rho = \nMemRhoOne{}$, corrected $p = \nMemOneHolm{}$) and for the two-ear signal ($\rho = \nMemRhoTwo{}$, corrected $p = \nMemTwoHolm{}$). In \nCeN{} listeners with electrodes around the ear, the same comparison indicated which of two speakers they
+attended to with an accuracy of \nCeBa{} from ten minutes, not significant after correction ($p = \nCeHolm{}$), and \nCeThree{} from thirty minutes in a follow-up
+analysis of the same listeners. Two-ear synchrony is thus a promising signal for telling these viewing conditions apart in new people. Its
+sensitivity to attention itself, apart from viewing order and repetition, remains to be established.
 
 \medskip
 \noindent\textbf{Keywords:} video-based learning; attention; inter-subject correlation; ear-EEG;
@@ -56,408 +46,364 @@ wearable sensing; learning analytics
 
 \section{Introduction}
 
-Short educational videos are a main route by which people now learn, in school, at university
-and at home. A live teacher reads a class and adjusts; a video does not, and a learner whose
-attention drifts loses content without anyone noticing. A measure of attention that worked for
-any learner, with hardware a learner would actually wear, would let video platforms and teachers
-respond: pause, ask a question, or flag a segment that lost the room. This is a contribution to
-the United Nations Sustainable Development Goal~4 on inclusive, quality education, because it
-targets the format through which education is increasingly delivered at scale.
+A teacher in a classroom can see when students drift away. A video cannot. As more teaching moves to
+video, this blind spot grows, and it affects the learners who study alone most of all. A simple measure of
+attention could let a platform pause, ask a question, or show a teacher which part of a video lost its
+audience. This would support United Nations Sustainable Development Goal~4, quality education.
 
-EEG carries such a signal. When people attend to the same naturalistic stimulus, their EEG
-responses become correlated with each other, and this inter-subject correlation (ISC) falls when
-attention is diverted \citep{dmochowski2012correlated}. Two gaps separate this finding from a
-deployable tool: generalisation to viewers the system has never seen, using only information
-available at the time of use, and a sensor a learner would wear. We address both on the largest
-open EEG dataset of people watching educational videos \citep{madsen2026bbbd}. The contributions are:
+EEG offers a useful clue. When people pay attention to the same video, their brain signals rise
+and fall together. This similarity is called inter-subject correlation (ISC). It drops when attention
+moves elsewhere \citep{dmochowski2012correlated}. To use it outside the laboratory, two questions must be answered:
 \begin{enumerate}
-\item A single two-ear derivation (T7$-$T8), the signal a pair of earbuds provides, carries ISC
-that classifies attention in new viewers at \nIscBaTwo{} balanced accuracy against a reference of
-other viewers' attentive viewing, with no model training or calibration on the viewer, a single
-threshold fitted on other participants, no spatial filter and no eye-movement
-channels required, retaining most of the accuracy of the 64-channel method of prior work; the
-same signal tracks quiz performance.
-\item Under the same subject-wise evaluation, ISC is more accurate than the two trained decoders
-tested, boosted trees and the deep network EEGNet, on the same signal, and the apparent accuracy of a full-cap
-decoder is shown to come from evaluating on participants seen in training.
-\item The dependence of accuracy on the number of reference viewers and on the length of
-viewing is quantified, with uncertainty, as a basis for the design of a deployed system.
+\item Does it work for a person the system has never seen?
+\item Does it work with only a few electrodes near the ears, instead of a full cap?
+\end{enumerate}
+Earlier work answers parts of these questions: synchrony in educational video was studied with many electrodes, and synchrony
+at the ear was studied with speech. The combination, one ear-level signal, educational video and new viewers, has not been tested.
+
+We study both with open data. Our contributions are:
+\begin{enumerate}
+\item We show that one signal, the voltage between two electrodes near the ears, separates attentive from distracted
+viewing in new viewers and is related to quiz scores.
+\item We measure how much of this result can come from watching a video a second time.
+\item We compare the signal, on the same new viewers, with trained decoders, a 64-channel method and eye tracking.
+\item We test the same comparison with electrodes worn around and inside the ear, in listeners to speech.
+\item We show how many reference viewers and how many minutes of viewing it needs.
 \end{enumerate}
 
 \section{Related work}
 
-\paragraph{Neural synchrony and learning from video.} \citet{dmochowski2012correlated} showed
-that components of ongoing EEG correlated across viewers of the same film mark engaged
-attention. In educational videos, ISC is higher in attentive than in distracted viewing and
-predicts how much a viewer retains \citep{cohen2018engagement}; the same holds for synchrony
-of eye movements, which can be measured with a webcam \citep{madsen2021eye}. On the dataset used
-here, \citet{madsen2025state} found with 64-channel correlated component analysis (CorrCA) that
-ISC predicts test performance and that it reflects the attentional state during a video rather
-than a stable trait. \citet{poulsen2017classroom} recorded ISC in a real classroom with low-cost
-headsets. All of this work used a full or near-full head montage with a spatial filter fitted
-across electrodes, and computed each viewer's ISC against co-viewers in the same condition.
+\paragraph{Synchrony in educational video.} ISC marks engaged viewing of films
+\citep{dmochowski2012correlated} and rises with attention to stories and videos \citep{ki2016attention}. In
+educational videos it is higher for attentive viewers and predicts what they remember
+\citep{cohen2018engagement,madsen2025state}. Eye movements also synchronise across attentive viewers
+\citep{madsen2021eye}. ISC has been recorded in a classroom with low-cost headsets
+\citep{poulsen2017classroom}, and single persons have been compared with a stored reference group
+outside education \citep{laforge2020}. The studies of educational video used many electrodes and a
+spatial filter, that is, a learned weighting of them.
 
-\paragraph{Trained decoders and new users.} The common alternative to ISC is a classifier
-trained on labelled EEG. Its reported accuracy depends heavily on how data are partitioned:
-when epochs of the same person fall on both sides of a train--test split, the model can
-recognise the person rather than the state, and accuracy falls sharply when the test person
-is new \citep{brookshire2024,delpup2025}. A classroom tool meets new learners by definition, so
-only subject-wise evaluation describes its use.
+\paragraph{Trained decoders and new people.} The usual alternative is a classifier trained on labelled
+EEG. If data from one person are used in both training and testing, the classifier can recognise the person
+instead of the mental state. Accuracy then looks high and falls for new people
+\citep{brookshire2024,delpup2025}. On the dataset used here, trained classifiers reached about 60\% for
+people left out of training \citep{rathnayake2026}.
 
-\paragraph{Ear-level EEG.} In-ear and around-the-ear electrodes record evoked and ongoing
-activity \citep{kidmose2013eareeg,debener2015ceegrid}, and around-the-ear ISC follows auditory
-attention to continuous speech \citep{holtze2022eareeg}. Whether ear-level ISC, without a
-spatial filter, tracks attention and learning from educational video, and whether it does so
-for new viewers better than a trained decoder, has not been tested. That is the question here.
+\paragraph{EEG at the ear, and attention to speech.} Electrodes in and around the ear can record brain activity
+\citep{kidmose2013eareeg,debener2015ceegrid}. This work mostly concerns auditory selective attention: which of two voices a person
+follows. That is a different question from whether a viewer attends to a lesson. Around-ear ISC shows which speaker a listener attends to
+\citep{rosenkranz2021,holtze2022eareeg}, and in-ear electrodes carry a similar but weaker signal
+\citep{geirnaert2025ear}. To our knowledge, a single ear-to-ear signal without a spatial filter has not been
+tested for attention to educational video in new viewers.
 
-\section{Data and methods}
+\section{Data}
 
-\paragraph{Dataset.} The Brain, Body, and Behaviour Dataset (BBBD; \citealp{madsen2026bbbd},
-BIDS format) contains 64-channel BioSemi EEG and six EOG channels, released at 128~Hz, from
-adults watching short science videos of 2 to 8 minutes, followed by multiple-choice quizzes.
-We used Experiments~2 to~5, the four with EEG (Table~\ref{tab:data}). Recordings without an EOG
-file were excluded (27, all in Experiment~2), leaving \nNFiles{} recordings. Participants were
-aged \nAgeMin{} to \nAgeMax{} years, and \nShareStudent{}\% described their occupation as student;
-we therefore call them participants or viewers. Subject identifiers are numbered within each
-experiment, and the release does not link participants across experiments, so participants
-were treated as distinct per experiment. In Experiment~2, one of the 28 participants with EEG
-has no quiz record, so the learning analysis has 27 participants there and \nNSubjMem{} in total.
+\paragraph{Main dataset.} The Brain, Body, and Behaviour Dataset (BBBD; \citealp{madsen2026bbbd}) contains
+64-channel EEG, eye tracking and quiz scores from adults watching short science videos of 2 to 8 minutes.
+We used the four experiments with EEG: \nNSubjAll{} participants and \nNFiles{} recordings
+(Table~\ref{tab:data}). Participants were \nAgeMin{} to \nAgeMax{} years old, and \nShareStudent{}\% were
+students. In Experiments~2 and~3, each person watched the videos twice: first attentively, then while
+silently counting backwards in steps of seven. The second viewing is our ``distracted'' condition. It was always the second one, so
+distraction and repetition cannot be separated within these experiments. In
+Experiment~5, both viewings were attentive, which lets us measure the effect of simply seeing a video
+again.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Experiments and recordings analysed. Distracted viewing meant silently counting
-backwards in steps of seven while the video played.}
+\caption{The four BBBD experiments. ``Counting'' means silently counting backwards in sevens while the video played.}
 \label{tab:data}
 \resizebox{\linewidth}{!}{\input{tables/participants}}
 \end{table}
 
-\paragraph{Preprocessing.} Identical for every recording: zero-phase FIR band-pass 1--45~Hz and
-notch filters at 16 and 32~Hz (MNE-Python defaults, Hamming-windowed), the notch removing an
-interference line present in Experiments~4 and~5, and least-squares regression of all six
-equally filtered EOG channels (plus an intercept) from every EEG channel. We then formed local
-bipolar derivations, in which the recording reference cancels, as an earbud records: the
-two-ear derivation T7$-$T8, and the single-ear pairs T7$-$TP7 and T8$-$TP8. These are laboratory
-gel electrodes at ear-adjacent sites, so the result is earable-plausible, not a recording from
-an earbud. Because an earbud has no EOG channels, every attention and quiz result for the
-two-ear derivation was repeated without EOG regression. For comparison, the 64 channels were
-analysed with an average reference.
+\paragraph{Ear-electrode datasets.} The BBBD electrodes sit near the ears, not in them. We therefore added
+two open datasets recorded with ear electrodes. In the first (OpenNeuro ds004015;
+\citealp{holtze2022eareeg}), \nCeN{} people wore electrodes around the ears and listened to one of two
+audiobooks played at the same time. This dataset pools two earlier studies, with \nStAN{} listeners (study~A) and \nStBN{}
+listeners (study~B). In the second (Ear-SAAD; \citealp{geirnaert2025ear}), \nSaadN{} people
+listened to the same six lecture excerpts with scalp, around-ear and in-ear electrodes at once.
 
-\paragraph{Inter-subject correlation.} Signals were resampled to 32~Hz, which low-passes them at
-16~Hz; stimulus-locked synchrony in naturalistic viewing is carried by slow activity, and the
-lower rate makes every analysis below tractable. For viewer $i$ and video $v$, with derivation
-signals $x_{i,d}(t)$,
-\begin{equation}
-\mathrm{ISC}_{i} = \frac{1}{D}\sum_{d=1}^{D} r\!\left(x_{i,d},\ \frac{1}{|\mathcal{R}_i|}\sum_{j \in \mathcal{R}_i} x_{j,d}\right),
-\end{equation}
-where $r$ is the Pearson correlation over time and $D$ the number of derivations. No parameter
-is fitted to any viewer.
+\paragraph{Supporting datasets.} SEED-VIG \citep[driving vigilance, \nNSv{} people;][]{zheng2017} and STEW
+\citep[mental workload, \nNStew{} people;][]{lim2018stew} show whether trained decoders have the same
+problem with new people on other tasks. In live lectures \citep[\nLecN{} people;][]{dhindsa2019} we checked
+whether the shared signal appears outside the laboratory.
 
-\paragraph{Reference group.} The reference $\mathcal{R}_i$ decides what information the measure
-uses, so it was constructed as a deployed system would construct it. For the attention
-analyses, $\mathcal{R}_i$ is the set of other participants' first, attentive viewing of the same
-video, whatever the condition of recording $i$: attentive and distracted recordings are compared
-with the same reference, so the label of the recording being classified is never used, and none
-of the participant's own recordings enters it. This corresponds to a platform that stores the
-average response of previous attentive viewers of a video. The reference participants in this
-dataset were not recorded before the participant being classified; the analysis simulates a
-previously recorded reference cohort, and no chronological order is implied. ``Attentive'' denotes
-the experimentally instructed condition, not independently verified engagement. As sensitivity analyses we report an
-unlabelled reference, all other participants' recordings of the video in either condition, and
-the condition-specific reference of earlier work, which uses co-viewers in the same condition and
-therefore requires the very label being predicted. For the learning analysis, every viewing that
-preceded a quiz was attentive, so $\mathcal{R}_i$ is the other participants' recordings of the
-same viewing and carries no label information.
+\section{Method}
 
-\paragraph{Full-cap benchmark.} As the 64-channel reference we used the method of the prior work on
-this dataset, CorrCA \citep{dmochowski2012correlated,madsen2025state}: spatial filters that
-maximise the ratio of between-viewer to within-viewer covariance, with ISC summed over the first
-\nCcK{} components. Within each experiment the filters were fitted without the participant they
-were applied to: covariances were estimated from the training participants only, with the
-within-viewer covariance shrunk towards its mean eigenvalue by a factor of \nCcGamma{}. The
-shrinkage and the number of components were fixed before analysis, and all preprocessing has
-fixed parameters, so no step sees the test participant. The test participant's ISC was then
-computed against the same attentive reference as for the ear-level derivations. The 64-channel
-average of single-channel ISC is also reported.
-
-\paragraph{Learning.} Quiz accuracy is the fraction of correct answers per video. To remove video
-difficulty and differences between experiments, ISC and accuracy were each centred on the mean
-of their experiment and video. Each participant's centred values were averaged over videos, and
-the association was tested with Spearman's $\rho$ across participants.
-
-\paragraph{Attention for new viewers.} In Experiments~2 and~3 (\nNSubjAtt{} participants with both
-conditions), each recording was classified as attentive or distracted from its ISC alone, under
-leave-one-participant-out evaluation in which every reference was rebuilt inside each fold. With
-participant $A$ held out, the reference of a training recording was the attentive viewing of the
-other training participants, so that no recording of $A$ entered any training feature; the
-reference of $A$'s recordings was the attentive viewing of the training participants with one of
-them, drawn at random, left out, so that test and training references have the same size. The
-left-out participant was drawn separately for each recording, that is, for each video, from a
-generator seeded per draw. Because this choice is arbitrary, the two-ear and CorrCA accuracies
-reported are each participant's balanced accuracy averaged over 100 such draws (seeds 0 to 99);
-the other configurations use the single draw with seed 0. ISC was
-then centred on the video mean of the training recordings, a one-feature logistic threshold was
-fitted on them, and $A$'s recordings were classified. The same construction was used for every
-balanced accuracy reported, including the other derivations, the reference sizes and windows
-below, and 64-channel CorrCA, whose filters were in addition fitted without $A$ and whose
-threshold was fitted on the other participants of $A$'s experiment. As the trained comparator we used a histogram gradient-boosted tree (200
-iterations) on the log band power of 4-s epochs in five bands (delta 1--4, theta 4--8, alpha
-8--13, beta 13--30, gamma 30--45~Hz) of the same derivations, with epoch probabilities averaged
-per recording. It was evaluated with the same leave-one-participant-out split and, for comparison
-with common practice, with pooled five-fold cross-validation in which recordings, but not
-participants, were kept apart. As a deep comparator, EEGNet \citep{lawhern2018eegnet} was trained
-on the raw 4-s epochs of the two-ear derivation at 128~Hz with its published default
-architecture (braindecode implementation): Adam with learning rate $10^{-3}$, batch size 64,
-cross-entropy loss with no class weighting (the classes are balanced), at most 150 epochs, and
-early stopping on validation loss with a patience of 20 epochs, restoring the best weights.
-Inputs were standardised per channel with statistics from the training portion only. In each
-leave-one-participant-out fold four further training participants, drawn at random with a seed
-fixed per fold, formed the validation set; in the pooled arm a random fifth of the training
-recordings did. The network seed was fixed, and no hyperparameter was searched.
-
-\paragraph{Practical requirements and repeat viewing.} We recomputed attention classification
-with the reference restricted to $k$ randomly drawn attentive training viewers ($k = 1, 2, 5, 10,
-20$; ten draws each, accuracy averaged over draws per participant), and in non-overlapping
-windows of 30, 60 and 120~s. Because the distracted viewing was always the second one, we
-estimated the effect of repetition alone from Experiment~5, where both viewings were attentive,
-with the second viewing compared with the same attentive reference, and compared the
-attentive-minus-distracted change with the first-minus-second change. To show how the signal
-evolves within a video, two-ear ISC was also computed in 30-s windows stepped by 5~s for every
-video of Experiments~2 and~3; these windows overlap and are summarised descriptively only.
-
-\paragraph{Statistics.} Balanced accuracy was computed per participant and averaged across
-participants. Confidence intervals are percentile bootstrap intervals over participants
-(\nNBoot{} resamples). Paired condition differences were tested with the Wilcoxon signed-rank
-test, and the distraction and repetition effects were compared with the Mann--Whitney test; all
-tests are two-sided. The \nHolmN{} tests reported in the Results form one family: the quiz
-association and the attentive-minus-distracted difference, each for the single-ear pairs, the
-two-ear derivation, the 64-channel average and 64-channel CorrCA, and the distraction-versus-repetition
-comparison for the two-ear derivation. They were corrected with Holm's method; the largest
-corrected $p$ is \nHolmMax{}.
-
-Holm's correction addresses multiplicity, not dependence. Because each ISC is computed against
-a reference containing other participants, ISC values are not independent. For the main
-two-ear results we therefore repeated inference in two ways that respect this structure. A
-cluster bootstrap (\nNBootCluster{} resamples) drew participants with replacement within each
-experiment and rebuilt every reference from the resampled set, excluding copies of the same
-participant, before recomputing the attention difference, the classification accuracy (with
-its fold-wise references and leave-one-participant-out loop), the repetition ratio and the quiz
-association. For attention, a permutation test (\nNPerm{} permutations) swapped the two
-conditions within randomly chosen participants and reran the complete pipeline on the relabelled
-data: reference construction inside each fold, centring on the training video means, fitting of
-the logistic threshold, leave-one-participant-out prediction and balanced accuracy, as well as
-the attention difference. For learning, quiz scores were permuted among participants within each
-experiment (\nNPermQuiz{} permutations). Every ISC in these procedures was computed exactly from
-the Gram matrix of the recordings of a video, which makes rebuilding the references in every fold,
-resample and permutation inexpensive. Heterogeneity of the quiz association across experiments was
-assessed with Cochran's $Q$ on Fisher-transformed coefficients.
-
-The analysis plan was fixed on Experiment~2 before Experiments~3 to~5 were loaded, and the
-derivations were fixed before they were computed, with the single-ear pairs specified as the
-primary test of the quiz association. Analyses used MNE-Python \nVerMne{}, scikit-learn
-\nVerSklearn{}, SciPy \nVerScipy{}, NumPy \nVerNumpy{} and pandas \nVerPandas{}.
-
-\paragraph{Supporting datasets.} To show that the subject-wise gap of trained decoders extends to
-other study-relevant states, we report the same feature-based decoder under pooled and
-leave-one-subject-out evaluation on SEED-VIG, a driving-vigilance dataset of \nNSv{} subjects
-labelled by eyelid closure \citep{zheng2017}, and STEW, a mental-workload dataset of \nNStew{}
-subjects with self-rated workload \citep{lim2018stew}. On both, the features were log$_{10}$ band
-power per channel in the five bands above, from Welch spectra with 2-s segments, and the
-classifier was the same histogram gradient-boosted tree (200 iterations, no early stopping, no
-class weighting). No step was fitted on test data: the features are fixed transforms of each
-epoch, and trees need no scaling. On SEED-VIG the 17 channels were band-passed at 1--45~Hz and cut
-into the dataset's 8-s epochs; an epoch was labelled drowsy when its PERCLOS was at least \nSvCutoff{}, the
-first 300~s of each recording were not scored, and balanced accuracy was computed per subject and
-averaged over subjects. The pooled arm was stratified five-fold cross-validation over epochs,
-averaged over five fold assignments. SEED-VIG records six ear-adjacent channels (FT7, FT8, T7, T8,
-TP7, TP8), which allowed the earable restriction to be tested under leave-one-subject-out
-evaluation, with exactly the same preprocessing, epochs, labels and scoring as the 17-channel
-analysis; each subset uses its own channels' features. On STEW, the unfiltered 14 channels were cut into non-overlapping 4-s epochs. Each
-participant has one recording at rest and one during a multitasking test. The two labellings are
-rest against task, and the self-rating of each recording grouped as 1--3, 4--6 and 7--9, for the
-\nNStew{} participants with ratings. Epoch probabilities were averaged per recording, and
-balanced accuracy was computed over recordings, since every epoch of a recording carries the same
-label; the majority-class rate of the rating labels is \nStewRatingChance{}. Because each class is
-one continuous recording per participant, a pooled split places epochs of the same recording on
-both sides, and the decoder can recognise the recording itself; this is why pooled accuracy on
-STEW reaches \nStewRatingPooled{}. Table~\ref{tab:support} reports point estimates.
-
-\section{Results}
-
-\paragraph{Ear-level ISC tracks quiz performance.} Participants whose ISC was higher than that of
-others on the same video scored higher on the quiz (Table~\ref{tab:quiz}, Fig.~\ref{fig:quiz}).
-The pre-specified single-ear pairs gave $\rho = \nMemRhoOne{}$ ($p = \nMemPOne{}$, $n = \nNSubjMem{}$),
-positive in each of the four experiments ($\rho$ from \nMemRhoOneMin{} to \nMemRhoOneMax{}); the
-two-ear derivation gave $\rho = \nMemRhoTwo{}$ ($p = \nMemPTwo{}$; permutation $p = \nRhoPermP{}$;
-cluster-bootstrap CI \nRhoClusterLo{}--\nRhoClusterHi{}), and $\rho = \nNoEogRho{}$ without EOG
-regression. The 64-channel average gave $\rho = \nMemRhoFull{}$ ($p = \nMemPFull{}$), and 64-channel CorrCA,
-fitted without each participant, gave $\rho = \nCcRho{}$ ($p = \nCcP{}$). A single ear-level
-derivation thus carries \nRetainRho{}\% of the association that the full cap with optimised
-spatial filters achieves.
-
-The point estimates varied across experiments: for the two-ear derivation $\rho$ ranged from
-\nMemRhoTwoMin{} to \nMemRhoTwoMax{}, and every column of Table~\ref{tab:quiz} shows the same order,
-strongest in Experiments~2 and~3 and weakest in Experiment~5. With 27 to 47 participants per
-experiment this variation is not statistically significant (Cochran's $Q = \nHetQ{}$, 3 degrees of
-freedom, $p = \nHetP{}$), but the test has little power. The designs differ in ways that could
-explain it, although we did not test them. In Experiments~2 and~3 the quiz followed the viewing
-whose ISC was measured. In Experiment~4 it followed a session that contained other videos. In
-Experiment~5 the measured viewing was a second, incentivised viewing of a familiar video, where
-prior exposure may weaken the link between moment-to-moment synchrony and what is retained. The
-pooled association should therefore be read as an average over designs, not as a constant effect.
-
-\begin{table}[t]
-\centering
-\small
-\caption{Spearman correlation between ISC and quiz accuracy across participants, both centred
-within experiment and video.}
-\label{tab:quiz}
-\input{tables/quiz_per_experiment}
-\end{table}
+\paragraph{Idea in brief.} (1) Record the voltage between the two ears. (2) Compare it with the average signal
+of other people who watched the same video attentively. (3) If the two are similar enough, call the viewing
+attentive (Fig.~\ref{fig:method}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.48\linewidth]{fig3_quiz.pdf}
-\caption{Two-ear ISC and quiz accuracy, both relative to other participants on the same video,
-one point per participant averaged over videos ($n = \nNSubjMem{}$, four experiments).}
-\label{fig:quiz}
+\includegraphics[width=\linewidth]{fig1_method.pdf}
+\caption{The method. \textbf{a} The 64 electrodes seen from above. The two-ear signal is the voltage between T7 and T8;
+TP7 and TP8 serve only for the one-ear tests. \textbf{b} An example of the shared signal: the average of one half of the attentive viewers
+(grey) is similar to that of the other half (blue) and less similar to that of distracted viewers (orange). Averages of 12 to 14 viewers, first video of
+Experiment~2; the 15-s window was chosen because its similarity between the two halves is the median of the video. $r$ is the correlation in this window.
+\textbf{c} The steps from signal to decision}
+\label{fig:method}
 \end{figure}
 
-\paragraph{Ear-level ISC identifies attention in new viewers.} Against the reference of other
-participants' attentive viewing, two-ear ISC was higher in the attentive than in the distracted
-viewing for \nAttShareTwo{}\% of participants (mean difference \nAttDiffTwo{}, 95\% CI
-\nAttDiffTwoLo{}--\nAttDiffTwoHi{}, Wilcoxon $p = \nAttPTwo{}$, permutation $p = \nDiffPermP{}$, the
-smallest attainable with \nNPerm{} permutations;
-Table~\ref{tab:attention}). Used as a classifier on participants never seen in training, it
-reached a balanced accuracy of \nIscBaTwo{} (\nIscBaTwoLo{}--\nIscBaTwoHi{}; cluster bootstrap
-\nBaClusterLo{}--\nBaClusterHi{}; Fig.~\ref{fig:attention}). Rerunning the complete pipeline on
-relabelled data gave a null distribution centred on one half, with a 95th percentile of
-\nBaNullHi{}; no permutation reached the observed accuracy (permutation $p = \nBaPermP{}$). The full-cap benchmark, 64-channel
-CorrCA with filters fitted on other participants and the same reference, reached \nCcBa{}
-(\nCcBaLo{}--\nCcBaHi{}), so the two-ear derivation retains \nRetainAtt{}\% of its above-chance
-accuracy, that is, of its margin above the chance level of one half. Trained decoders on the same derivation did markedly worse on new viewers: boosted
-trees reached \nDecBaTwo{} (\nDecBaTwoLo{}--\nDecBaTwoHi{}) and EEGNet \nEegLoso{}
-(\nEegLosoLo{}--\nEegLosoHi{}). EEGNet stayed near chance even under pooled cross-validation
-(\nEegPool{}); in this configuration, raw 4-s epochs of one derivation did not give the network
-enough to learn the state, while the comparison with other viewers did. Giving the boosted trees
-all 64 channels did not close the gap on new viewers (\nDecLosoFull{}); it raised accuracy to
-\nDecPoolFull{} only under pooled cross-validation, where test recordings come from participants
-already in the training set. ISC from a single ear also separated the conditions in most
-participants (\nSingleShare{}\%) and classified new viewers at \nIscBaOne{}.
+\paragraph{The ear signal.} EEG was filtered (1--45~Hz), cleaned of eye-movement signals by regression, and
+resampled to 32~Hz. The two-ear signal is the difference between electrodes T7 and T8, which lie just above the
+left and right ears. We also tested one ear at a time (T7$-$TP7 and T8$-$TP8). In our plan, the one-ear signals were the primary
+ones. We made the two-ear signal the main one for attention after seeing the data, because only with it did ISC fall clearly more under
+distraction than under repetition. All two-ear attention results are therefore exploratory. To measure the effect of this choice, we repeated it inside
+the cross-validation: for each test participant, the signal was chosen among three candidates (the pairs above and FT7$-$TP7 with FT8$-$TP8) from the other participants only. An earbud has no
+eye electrodes, so we repeated the main analyses without the eye-movement step.
+
+\paragraph{The similarity score.} The score of viewer $i$ is the Pearson correlation between the viewer's signal
+$x_i$ and the average signal of a reference group $\mathcal{R}_i$:
+\begin{equation}
+\mathrm{ISC}_i = r\Big(x_i,\ \frac{1}{|\mathcal{R}_i|}\sum_{j\in\mathcal{R}_i} x_j\Big).
+\end{equation}
+With more than one signal, the scores are averaged. The reference group is the first, attentive viewing of
+the same video by \emph{other} people. A real platform could store this average. We never use the
+viewer's own label or the viewer's other recordings. ``Attentive'' means that people were told to attend; we
+could not verify that they did.
+
+\paragraph{Testing on new viewers.} We left out one participant at a time. The references, the average score
+of each video and the decision threshold (logistic regression on one number) were rebuilt from the other
+participants only. The left-out person's recordings were then classified. We report
+balanced accuracy, the mean of the accuracy for attentive and for distracted recordings; chance is one half.
+We also tested videos that were left out when the threshold was fitted. The reference of such a video still came from other
+viewers of the same video. The method therefore cannot be used on a new video until some people have watched it attentively with
+EEG.
+
+\paragraph{Methods we compared with.} All were tested on the same new viewers.
+\begin{itemize}
+\item \textbf{CorrCA}, the standard 64-channel ISC method, which learns a spatial filter
+\citep{dmochowski2012correlated,madsen2025state}.
+\item \textbf{Boosted trees} on band power, and \textbf{EEGNet}, a small neural network
+\citep{lawhern2018eegnet}, both on the two-ear signal. We also trained the trees on 64 channels, and a version of EEGNet tuned
+on the training participants.
+\item \textbf{Riemannian decoder}, a strong classical method \citep{barachant2012}, on all 64
+channels and tuned on the training participants.
+\item \textbf{Eye tracking}: the same similarity score, computed from horizontal and vertical gaze position, alone and
+together with the two-ear score.
+\end{itemize}
+We compared methods by the difference in accuracy within each participant, not by comparing their separate intervals.
+
+\paragraph{Is it attention, or just the second viewing?} The distracted viewing always came second, so we made
+two checks. First, we applied the fitted classifier to Experiment~5, where both viewings were attentive, and
+counted how often it called each viewing distracted. Second, we matched the order: we compared distracted
+second viewings (Experiments~2 and~3) with attentive second viewings (Experiment~5). These are different
+people and videos, so this is a check and not a clean measurement of attention.
+
+\paragraph{Ear electrodes.} The ear signal was the mean of the left electrodes minus the mean of the right
+ones. In ds004015, we assigned each listener to the group, ``left speaker'' or ``right speaker'', whose average signal
+was more similar to theirs. The listener was never part of either group, and both groups had the same size.
+We first used ten minutes, then the three blocks (thirty minutes) chosen by the
+authors of the dataset. In all these blocks the two speakers were equally loud. Because the dataset pools two studies, we repeated the
+analysis with references from the other study only. In Ear-SAAD nobody was distracted, so we asked a simpler question: does a listener's
+signal match the excerpt they heard better than the other five (chance \nSaadChance{})?
+
+\paragraph{Learning.} For each video, we compared ISC and quiz score with those of the other viewers in the same
+experiment. We averaged the results per person and tested the relation with Spearman's $\rho$.
+
+\paragraph{Statistics.} The person, not the recording, is the unit of analysis. We report 95\% bootstrap
+confidence intervals over people, two-sided Wilcoxon tests for paired comparisons and permutation tests for
+the main accuracies. Because viewers share references, we repeated the main tests with procedures that rebuild
+every reference.
+
+We corrected for multiple tests (Holm) in three families: \nHolmN{} main tests; three primary tests on external data
+and eye tracking, planned before those results were seen; and five follow-up tests, planned after them. The order-matched
+and the thirty-minute test are follow-up tests. Holm correction does not account for our choice of the two-ear signal, so we also corrected the
+comparison of distraction with repetition for a choice among three signals. Everything else, including the analysis by source study and the comparisons with
+the 64-channel decoder and with CorrCA, is exploratory. No analysis was registered in a public registry. Full settings, all
+paired differences and further analyses are in the Supplement.
+
+\section{Results}
+
+Table~\ref{tab:glance} gives the main findings. The text below explains them.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Attentive versus distracted viewing, Experiments~2 and~3 ($n = \nNSubjAtt{}$ participants).
-ISC is computed against other participants' attentive viewing for every recording. ISC
-difference is attentive minus distracted; balanced accuracies are means over participants, with
-95\% bootstrap intervals. Ear-level ISC is computed without training, and only its threshold is
-fitted on other participants; 64-channel CorrCA filters are also fitted on other participants; boosted trees use band power and EEGNet the raw signal. EEGNet was run on
-the two-ear derivation, the configuration the paper recommends.}
+\caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals. $p^{*}$ is
+Holm-corrected within its family of tests; ``--'' marks an estimate without a corrected test. ``Main'' tests
+belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
+tests after the first external results. The interval for the quiz relation comes from the cluster bootstrap.}
+\label{tab:glance}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllcl@{}}
+\toprule
+Question & Data & Result & $p^{*}$ & Type of test \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{First attentive against second distracted viewing (attention and order together)}} \\
+ISC, difference between viewings & BBBD, $n=\nNSubjAtt{}$ & \nAttDiffTwo{} [\nAttDiffTwoLo{}, \nAttDiffTwoHi{}] & $\nAttTwoHolm{}$ & main$^{\dagger}$ \\
+Accuracy & BBBD, $n=\nNSubjAtt{}$ & \nIscBaTwo{} [\nIscBaTwoLo{}, \nIscBaTwoHi{}] & -- & estimate \\
+\quad signal chosen inside cross-validation & BBBD, $n=\nNSubjAtt{}$ & \nNest{} [\nNestLo{}, \nNestHi{}] & -- & exploratory \\
+\quad video left out of threshold fitting & BBBD, $n=\nNSubjAtt{}$ & \nNewVid{} [\nNewVidLo{}, \nNewVidHi{}] & -- & estimate \\
+\quad without eye-movement correction & BBBD, $n=\nNSubjAtt{}$ & \nNoEogBa{} [\nNoEogBaLo{}, \nNoEogBaHi{}] & -- & estimate \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{How much is viewing order?}} \\
+Accuracy, second viewings only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nOrdBa{} [\nOrdBaLo{}, \nOrdBaHi{}] & \nOrdHolm{} & follow-up \\
+ISC fall, distraction against repetition (between experiments) & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nAttDiffTwo{} against \nRepDrop{} & \nRepExcessHolm{} & main$^{\dagger}$ \\
+Attentive viewings called distracted, first and second & BBBD, $n=\nRepN{}$ & \nRepFirst{}\% and \nRepSecond{}\% & -- & estimate \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Two-ear ISC minus another method, same viewers}} \\
+Boosted trees, two-ear signal & BBBD, $n=\nNSubjAtt{}$ & \nCmpTreeDiff{} [\nCmpTreeLo{}, \nCmpTreeHi{}] & $\nCmpTreeHolm{}$ & main$^{\dagger}$ \\
+EEGNet, two-ear signal & BBBD, $n=\nNSubjAtt{}$ & \nCmpEegDiff{} [\nCmpEegLo{}, \nCmpEegHi{}] & $\nCmpEegHolm{}$ & main$^{\dagger}$ \\
+Riemannian decoder, 64 channels & BBBD, $n=\nNSubjAtt{}$ & \nPdRiemann{} [$\nPdRiemannLo{}$, \nPdRiemannHi{}] & -- & exploratory \\
+CorrCA, 64 channels & BBBD, $n=\nNSubjAtt{}$ & $\nPdCorrca{}$ [$\nPdCorrcaLo{}$, $\nPdCorrcaHi{}$] & -- & exploratory \\
+Eye tracking & BBBD, $n=\nGazeN{}$ & $\nPdEyes{}$ [$\nPdEyesLo{}$, $\nPdEyesHi{}$] & -- & exploratory \\
+Gain from adding the ear to eye tracking & BBBD, $n=\nGazeN{}$ & \nGazeAdd{} [$\nGazeAddLo{}$, \nGazeAddHi{}] & \nGazeHolm{} & planned \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Learning}} \\
+Relation of ISC to quiz score ($\rho$), one ear & BBBD, $n=\nNSubjMem{}$ & \nMemRhoOne{} & \nMemOneHolm{} & main, primary in plan \\
+Relation of ISC to quiz score ($\rho$), two ears & BBBD, $n=\nNSubjMem{}$ & \nMemRhoTwo{} [\nRhoClusterLo{}, \nRhoClusterHi{}] & \nMemTwoHolm{} & main, secondary in plan \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Electrodes at the ear, speech}} \\
+Which speaker? Around-ear, 10 min & ds004015, $n=\nCeN{}$ & \nCeBa{} [\nCeBaLo{}, \nCeBaHi{}] & \nCeHolm{} & planned \\
+Which speaker? Around-ear, 30 min & ds004015, $n=\nCeN{}$ & \nCeThree{} [\nCeThreeLo{}, \nCeThreeHi{}] & \nCeThreeHolm{} & follow-up \\
+\quad no beamforming in the references & ds004015, $n=\nCeN{}$ & \nOmniAny{} [\nOmniAnyLo{}, \nOmniAnyHi{}] & -- & exploratory \\
+Which excerpt? In-ear (chance \nSaadChance{}) & Ear-SAAD, $n=\nSaadN{}$ & \nSaadIn{} [\nSaadInLo{}, \nSaadInHi{}] & \nSaadHolm{} & planned \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Two electrodes separate the two viewing conditions in new viewers.} ISC was higher during the first, attentive viewing
+than during the second, distracted one in \nAttShareTwo{}\% of participants (difference \nAttDiffTwo{}, corrected $p = \nAttTwoHolm{}$). It classified
+new viewers with an accuracy of \nIscBaTwo{} (\nIscBaTwoLo{}--\nIscBaTwoHi{}; permutation $p = \nBaPermP{}$;
+Fig.~\ref{fig:attention}, Table~\ref{tab:attention}). The result was similar on videos left out of threshold fitting, with a reference
+from other viewers of the same video (\nNewVid{}), and somewhat lower without eye-movement correction (\nNoEogBa{}) and when the
+reference group mixed attentive and distracted viewers (\nUnlBa{}). One ear alone gave \nIscBaOne{}.
+When the signal was chosen inside the cross-validation, the two-ear signal was chosen for all \nNestTwo{} test participants, so accuracy stayed at
+\nNest{} (\nNestLo{}--\nNestHi{}). The choice thus did not depend on the person being tested, but all three candidates were compared in one dataset, and new data are needed to confirm it. On average, attentive viewing scored higher than
+distracted viewing in \nTcShare{}\% of the 30-s windows of a video (Fig.~\ref{fig:timecourse}). The windows overlap, so this is a description and not a count of independent results. These figures compare a first viewing with a
+second one, so they describe attention and viewing order together.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Attentive versus distracted viewing (Experiments~2 and~3, $n = \nNSubjAtt{}$). The ISC difference is attentive
+minus distracted. ``New viewers'' were never seen in training. In ``pooled CV'', the same people appear in training
+and test data, which inflates accuracy. Brackets show 95\% intervals.}
 \label{tab:attention}
 \resizebox{\linewidth}{!}{\input{tables/attention}}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.5\linewidth]{fig1_attention.pdf}
-\caption{Attentive versus distracted viewing, balanced accuracy per participant with 95\%
-bootstrap CI ($n = \nNSubjAtt{}$). ISC is computed against other participants' attentive viewing;
-two-ear ISC is computed without training, with a threshold fitted on other participants, and
-64-channel ISC uses CorrCA filters fitted on other participants. Boosted trees use band power, EEGNet the raw signal. Pooled CV tests on
-participants who are also in the training set.}
+\includegraphics[width=\linewidth]{fig2_accuracy.pdf}
+\caption{Telling the first, attentive from the second, distracted viewing. \textbf{a} Two-ear ISC of each participant in the first and second
+viewing. Left: the second viewing was distracted (Experiments~2 and~3), so distraction and repetition act together. Right: both viewings were attentive (Experiment~5). Diamonds are means with 95\%
+intervals. The two groups watched different videos, so their levels should not be compared, only the change within each group. \textbf{b} Balanced accuracy with 95\% intervals, one row per method or test. Filled symbols are new people, never seen in
+training; open symbols are people who are also in the training data. ``Video left out of threshold'' still uses a reference from other viewers of that video. The band is the interval of the proposed method}
 \label{fig:attention}
 \end{figure}
 
-\paragraph{Robustness.} The result does not depend on eye-movement correction: without EOG
-regression the two-ear derivation reached \nNoEogBa{} (\nNoEogBaLo{}--\nNoEogBaHi{}), with an
-attentive-minus-distracted difference of \nNoEogDiff{}. Nor does it need labelled reference
-viewers: with all other participants' recordings as the reference, whatever their condition,
-accuracy was \nUnlBa{} (\nUnlBaLo{}--\nUnlBaHi{}). The condition-specific reference of earlier
-work gave \nCondBa{}, but it requires the label being predicted and is not used for any claim
-here. Rebuilding references inside each fold, as in every accuracy reported, did not change the
-result: computing each ISC once against all other participants, which lets a held-out
-participant's attentive recording enter the references of training participants, gave
-\nGlobalBa{}. Nor does the random omission that equalises reference sizes matter: over 100 draws
-the mean accuracy had a standard deviation of \nOmSeedSd{} (range \nOmSeedMin{}--\nOmSeedMax{}; the
-single draw with seed 0 gave \nSingleDrawBa{}). Leaving out each training participant of the same
-experiment in turn, in every video of the fold, gave a mean of \nOmAll{}; for \nOmUnchanged{}\% of
-participants no omission changed their accuracy, and averaged over participants the least and
-most favourable omissions gave \nOmWorst{} and \nOmBest{}. Without any omission, so that the test
-reference was one participant larger, accuracy was \nOmNone{}. The cluster bootstrap that rebuilds references gave somewhat wider intervals than the
-participant-level bootstrap, as expected when shared references are taken into account, but
-every one still excluded no effect: attention difference \nDiffClusterLo{}--\nDiffClusterHi{},
-balanced accuracy \nBaClusterLo{}--\nBaClusterHi{}, quiz association \nRhoClusterLo{}--\nRhoClusterHi{}.
-Both permutation tests remained significant.
-
-\paragraph{The effect is attention, not repetition.} Watching a video a second time while still
-attentive lowered two-ear ISC by \nRepDrop{} (\nRepDropLo{}--\nRepDropHi{}, Experiment~5,
-$n = \nRepN{}$); distraction lowered it by \nRepRatio{} times as much (cluster bootstrap
-\nRatioClusterLo{}--\nRatioClusterHi{}; Mann--Whitney $p = \nRepExcessP{}$), and by \nNoEogRatio{}
-times without EOG regression. The second viewing in Experiment~5 followed an incentive to answer
-correctly, which may have raised attention in that viewing and made the repetition effect look
-smaller. The two effects were measured in different participants, experiments and videos, so the
-ratio is an approximate, between-experiment comparison, not a controlled within-participant
-contrast of distraction and repetition.
-
-\paragraph{Reference size and viewing time.} Accuracy rose with the number of attentive
-viewers forming the reference: one gave \nRefOne{}, five \nRefFive{} (\nRefFiveLo{}--\nRefFiveHi{}) and
-ten \nRefTen{} (Fig.~\ref{fig:practical}). Shorter windows lowered it clearly: one minute of
-viewing gave \nWinSixty{} (\nWinSixtyLo{}--\nWinSixtyHi{}) and two minutes \nWinOneTwenty{}, against
-\nIscBaTwo{} for whole videos. A one-minute estimate is above chance but well below whole-video
-accuracy, and even at whole-video accuracy about \nErrTwo{}\% of recordings are misclassified.
-Accuracy above chance is not the same as educational usefulness; which level suffices depends
-on the use, and this study does not establish it. The figures support feedback that aggregates
-over a whole video or over many viewers, such as identifying material that loses its audience,
-more readily than decisions about one learner from one minute of data.
+\paragraph{Viewing order explains part of the result.} In Experiment~5, people watched a video twice, both times attentively. ISC still
+fell by \nRepDrop{} (Fig.~\ref{fig:attention}a). In Experiments~2 and~3, distraction and repetition together lowered it by \nAttDiffTwo{}, \nRepRatio{} times
+as much. This ratio only describes a difference between experiments with other people and other videos, and the second viewing in Experiment~5 came with an incentive. The difference had a
+corrected $p$ of \nRepExcessHolm{}, and $p = \nSelP{}$ when corrected for choosing among three signals. It does not isolate an effect of attention. The classifier also reacted to repetition alone: it called \nRepFirst{}\% of first and \nRepSecond{}\% of
+second viewings in Experiment~5 distracted, although all were attentive ($p = \nRepClsP{}$). When only second viewings were
+compared, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}). This was not significant after correction (uncorrected
+$p = \nOrdRawP{}$, corrected $p = \nOrdHolm{}$). It does not show that attention has no effect: the interval is wide, and the two groups differed in people and videos.
+It does show that \nIscBaTwo{} must not be read as the accuracy of detecting attention by itself. These data cannot give that number.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{fig2_practical.pdf}
-\caption{Two-ear ISC against other participants' attentive viewing: new-viewer balanced accuracy
-for attention against the number of reference viewers (left) and the length of the viewing
-window (right), with 95\% bootstrap intervals.}
-\label{fig:practical}
-\end{figure}
-
-\paragraph{ISC over the course of a video.} Fig.~\ref{fig:timecourse} shows two-ear ISC over time
-for all \nTcVideos{} videos of Experiments~2 and~3, against the attentive reference. Averaged over
-videos, attentive viewing lay above distracted viewing in \nTcShare{}\% of windows (per video
-\nTcMin{}\% to \nTcMax{}\%); the windows overlap, so this is a description, not a count of
-independent confirmations. Within attentive viewing the group ISC varied markedly over each
-video. Whether such dips mark moments at which learners disengage is a question for prospective
-studies.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig4_timecourse.pdf}
-\caption{Two-ear ISC in 30-s windows (5-s steps) against other participants' attentive viewing,
-mean $\pm$ standard error across participants, for every video of Experiments~2 and~3. Blue,
-attentive viewing; orange, distracted viewing.}
+\includegraphics[width=\linewidth]{fig3_timecourse.pdf}
+\caption{Two-ear ISC over time for all \nTcVideos{} videos of Experiments~2 and~3 (30-s windows moved in steps of 5~s, so neighbouring windows overlap; mean $\pm$ standard error). Percentages give
+the share of windows in which attentive viewing scored higher}
 \label{fig:timecourse}
 \end{figure}
 
-\paragraph{Trained decoders show the same pattern on vigilance and workload.} Table~\ref{tab:support}
-shows that the gap between pooled and subject-wise evaluation is not specific to video
-attention. On STEW the pooled split reached \nStewRatingPooled{} for the rating-based workload
-levels, against \nStewRatingLoso{} for new subjects (chance \nStewRatingChance{}). On SEED-VIG the
-six ear-adjacent channels, processed identically, did as well as the full montage for new
-subjects (\nSvEarSix{} against \nSvFull{}; paired difference \nSvEarDiff{}, 95\% CI
-$\nSvEarDiffLo{}$ to $\nSvEarDiffHi{}$), and T7 and T8 alone gave \nSvEarTwo{}, consistent with the
-ear-level result above.
+\paragraph{Comparison with trained decoders.} On the same two-ear signal, boosted trees reached
+\nDecBaTwo{} and EEGNet \nEegLoso{}. ISC was more accurate than both, by \nCmpTreeDiff{} (\nCmpTreeLo{}--\nCmpTreeHi{}) and
+\nCmpEegDiff{} (\nCmpEegLo{}--\nCmpEegHi{}). A tuned EEGNet did not do better (\nTunNet{}). With all 64 channels, boosted trees reached \nDecPoolFull{} when
+tested on people they already knew, but only \nDecLosoFull{} on new people. The tuned Riemannian decoder reached
+\nTunRie{} (\nTunRieLo{}--\nTunRieHi{}). Two-ear ISC differed from it by \nPdRiemann{}, with an interval from $\nPdRiemannLo{}$ to $\nPdRiemannHi{}$, so
+the data do not tell which of the two is better. CorrCA, with 64 channels, was more accurate (\nCcBa{}; difference $\nPdCorrca{}$, $\nPdCorrcaLo{}$ to $\nPdCorrcaHi{}$). Two
+electrodes kept \nRetainAtt{}\% of its above-chance accuracy. The comparisons with the Riemannian decoder and CorrCA are
+descriptive. They do not prove that two electrodes are as good as 64.
+
+\paragraph{Eye tracking is more accurate.} Gaze similarity reached \nGazeEyes{}
+(\nGazeEyesLo{}--\nGazeEyesHi{}). On the same recordings it was more accurate than the two-ear signal, by
+\nGazeDiff{} (\nGazeDiffLo{}--\nGazeDiffHi{}). Adding the ear signal did not improve it (difference \nGazeAdd{}, $p = \nGazeAddP{}$).
+The ear signal is thus an option where no camera can be used, not an addition to one.
+
+\paragraph{Electrodes worn at the ear: preliminary evidence from speech.} With around-ear electrodes, ten minutes of
+listening indicated the attended speaker with an accuracy of \nCeBa{} (\nCeBaLo{}--\nCeBaHi{}; corrected $p = \nCeHolm{}$;
+Fig.~\ref{fig:ear}a). Thirty minutes gave \nCeThree{} (\nCeThreeLo{}--\nCeThreeHi{}; corrected $p = \nCeThreeHolm{}$). The thirty-minute analysis was planned
+after the ten-minute result was known, on the same listeners, so it is not an independent confirmation.
+When the references were shifted in time, accuracy fell to chance (\nCeThreeShift{}), as it should. The result does not come from the mix of two studies: with references from the other
+study only, accuracy was \nStTenOtherAll{} from ten minutes and \nStThirtyOtherAll{} from thirty, and similar in both groups of listeners (Supplement, Table~S2).
+Some reference listeners had heard the attended speaker louder in the later blocks. Without these recordings, accuracy from thirty minutes was \nOmniAny{} (\nOmniAnyLo{}--\nOmniAnyHi{}).
+
+In Ear-SAAD, three kinds of electrodes were recorded at the same time (Fig.~\ref{fig:ear}b). The correct lecture excerpt was found
+in \nSaadSc{} of cases with scalp electrodes T7 and T8, in \nSaadAr{} with around-ear and in \nSaadIn{} with in-ear electrodes (chance
+\nSaadChance{}). Only the in-ear result belonged to the planned tests, and it did not reach significance after correction
+($p = \nSaadInP{}$, corrected \nSaadHolm{}). The uncorrected values were $p = \nSaadScP{}$ for the scalp and
+\nSaadArP{} around the ear. The signal at the ear followed the scalp signal with a correlation of \nSaadArR{} around the ear and \nSaadInR{} in the ear. These results show
+that a response to the same speech can probably be recorded at the ear. They do not test attention to
+educational video.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4_ear.pdf}
+\caption{The shared signal at ear electrodes. \textbf{a} Finding the attended speaker from around-ear electrodes (ds004015, $n=\nCeN{}$).
+The thirty-minute analysis is a follow-up on the same listeners.
+Crosses: the same analysis with the references shifted in time, which should give chance. \textbf{b} Matching a listener to the lecture excerpt they heard
+(Ear-SAAD, $n=\nSaadN{}$). Small dots are participants, large dots are means. Bars show 95\% intervals}
+\label{fig:ear}
+\end{figure}
+
+\paragraph{Viewers with higher ISC scored better on the quiz.} The planned primary test used the one-ear signals and gave
+$\rho = \nMemRhoOne{}$ (corrected $p = \nMemOneHolm{}$). The two-ear signal, secondary in the plan, gave a similar $\rho = \nMemRhoTwo{}$ (corrected $p = \nMemTwoHolm{}$;
+Fig.~\ref{fig:quiz}, Table~\ref{tab:quiz}), and CorrCA \nCcRho{}. The relation is modest. It was strongest in Experiments~2 and~3 and almost absent for two ears in Experiment~5 (\nMemRhoTwoMin{}),
+where people watched a familiar video again. It describes groups; it cannot predict one person's score.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Supporting datasets: the same band-power decoder, balanced accuracy.}
+\caption{Relation between ISC and quiz score (Spearman's $\rho$ across participants, relative to others on the same video).}
+\label{tab:quiz}
+\input{tables/quiz_per_experiment}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig5_quiz.pdf}
+\caption{ISC and quiz score. \textbf{a} Two-ear ISC and quiz score, one symbol per participant, with the linear trend and its 95\% band.
+\textbf{b} Spearman's $\rho$ in each experiment and overall, with 95\% intervals, for two ears and for the 64-channel method}
+\label{fig:quiz}
+\end{figure}
+
+\paragraph{Ten reference viewers are enough; short clips are harder.} Accuracy was \nRefOne{} with one reference viewer,
+\nRefFive{} with five and \nRefTen{} with ten (Fig.~\ref{fig:practical}). One minute of viewing gave \nWinSixty{},
+against \nIscBaTwo{} for a whole video. Even then, about \nErrTwo{}\% of recordings are classified wrongly. The method
+therefore suits feedback on whole videos or groups better than decisions about one person in one minute.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig6_practical.pdf}
+\caption{What the method needs. Accuracy for new viewers by \textbf{a} the number of attentive viewers in the reference and \textbf{b} the length of
+viewing. Diamonds show the full method, with all reference viewers and whole videos. Bands and bars are 95\% intervals; the dotted line is chance}
+\label{fig:practical}
+\end{figure}
+
+\paragraph{Other tasks show why testing on new people matters.} Table~\ref{tab:support} shows the same trained
+decoder on vigilance and workload. Accuracy was always higher when the test people were already known. On STEW it
+fell from \nStewRatingPooled{} to \nStewRatingLoso{} for rated workload, close to the chance level of
+\nStewRatingChance{}. On SEED-VIG, six channels near the ears did about as well as all 17 (\nSvEarSix{} and
+\nSvFull{}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Balanced accuracy of the same trained decoder on people it knows (pooled split) and on new people. Pooled figures show
+leakage, not real performance.}
 \label{tab:support}
 \begin{tabular}{llcc}
 \toprule
-Dataset & State & Pooled split & New subjects \\
+Dataset & State & Known people & New people \\
 \midrule
-SEED-VIG & vigilance (PERCLOS) & \nSvPooled{} & \nSvLoso{} \\
-SEED-VIG, six ear channels & vigilance (PERCLOS) & -- & \nSvEarSix{} \\
-STEW & workload, rest vs task & \nStewLohiPooled{} & \nStewLohiLoso{} \\
+SEED-VIG & vigilance & \nSvPooled{} & \nSvLoso{} \\
+SEED-VIG, six ear channels & vigilance & -- & \nSvEarSix{} \\
+STEW & workload, rest or task & \nStewLohiPooled{} & \nStewLohiLoso{} \\
 STEW & workload, rated level & \nStewRatingPooled{} & \nStewRatingLoso{} \\
 BBBD, 64 channels & attention & \nDecPoolFull{} & \nDecLosoFull{} \\
 \bottomrule
@@ -466,95 +412,78 @@ BBBD, 64 channels & attention & \nDecPoolFull{} & \nDecLosoFull{} \\
 
 \section{Discussion}
 
-A pair of ear-level electrodes and a stored reference of other viewers' attentive viewing are enough
-to tell, for a viewer the system has never seen and at well above chance, whether that viewer
-is following the material, and the same signal tracks quiz performance. The signal itself is
-computed without training; the only fitted quantity is one threshold shared by all viewers, and
-there is no model training or calibration on the new viewer, so the method does not inherit the subject-wise collapse that limits
-trained decoders; it uses only the derivation two earbuds provide, and it does not need eye
-channels. Its requirement, previous viewers of the same content, is the normal condition of
-education: a class, a lecture stream or a popular course video.
+\paragraph{What the data show.} A single signal between two electrodes near the ears, compared with a stored average of other
+viewers, differs between a first, attentive and a second, distracted viewing, in people the system has never met. This needs no training on
+the viewer and no eye electrodes. On this signal the simple comparison was more accurate than two trained decoders. ISC was also related to quiz scores.
 
-\paragraph{Relation to previous work.} The association between ISC and quiz performance on this
-dataset was established with a 64-channel cap and a spatial filter fitted across all electrodes,
-with each viewer compared with co-viewers in the same condition \citep{madsen2025state}. We show
-that a single ear-level derivation, with no spatial filter, carries most of the association and attentional
-accuracy of the optimised full-cap method, when both are evaluated on participants left out of
-fitting and against a reference that does not use the label being predicted. CorrCA itself
-generalised to new viewers (\nCcBa{}) where a trained decoder on the same 64 channels did not
-(\nDecLosoFull{}): what transfers across people is the shared, stimulus-locked response, not an
-individual's spectral pattern. Among the ear-level derivations, the two-ear one carries the
-largest attentional contrast. One hypothesis, not tested here, is that the potential across the
-head at the ears integrates activity from both temporal regions while cancelling the reference. The
-comparison with the trained decoders makes a point that matters for any classroom deployment: an
-accuracy figure from a pooled split describes people the model has already met, and only a
-subject-wise figure describes the next learner. The EEGNet result describes this configuration,
-a default network on one derivation, and should not be read as a limit on deep learning for
-ear-level EEG in general.
+\paragraph{What they do not show.} They do not show how well attention alone can be detected, because distraction always came
+second. They do not show that two electrodes match a full cap or eye tracking; 64-channel ISC and eye tracking were
+more accurate. They do not show that an earbud can do this with video.
 
-\paragraph{Implications for education.} The results suggest uses that a prospective study could
-test: feedback when a learner's synchrony with previous attentive viewers drops, segment-level
-maps of where a video loses its audience, and evaluation of instructional videos without
-questionnaires. Because ISC compares a viewer with others, it measures attention to the material
-itself, and because the reference is a stored average of previous attentive viewers, a learner
-watching alone at home can be compared with it. A deployed system would have to choose those
-viewers. Possible rules are viewers who completed the video and scored well on its quiz, or a
-small cohort recorded under supervision when a video is published. The unlabelled reference
-(\nUnlBa{}) suggests that accuracy degrades only modestly when the reference is not screened at all. For SDG~4 the point is scale: the hardware is
-consumer-grade in form, and the analysis is a correlation, cheap enough to run on a phone.
+\paragraph{A likely reason.} ISC uses what people share, the response to the video itself, while a trained decoder can also pick up
+patterns that differ from person to person. This would explain why the simple score carries over to new people. We did not test this explanation directly.
 
-\paragraph{Privacy and responsible use.} Neural data are personal, and a measure of attention can
-be misused for surveillance or grading. The measure is suited to formative feedback to the
-learner and aggregate feedback about the material, and should not be used to assess or rank
-individuals. Because ISC needs only a correlation with a reference signal, it can be computed on
-the learner's own device against a shared, anonymous group average, so raw EEG need never leave
-the device and need not be retained after the correlation is computed; the stored reference is
-an average across many viewers. Any deployment should be opt-in, with informed consent that
-states what is measured, where it is processed, how long anything is kept and who can see it,
-and with the option to withdraw without consequence for the learner's assessment.
+\paragraph{How it could be used.} The method needs earlier viewers of the same video, recorded with EEG. A course that is
+shown many times could collect them; about ten are enough. If a study with balanced viewing order confirms the effect, the
+signal could show a teacher which parts of a video lose the audience, compare two versions of a lesson, or
+give a learner private feedback after a video. Each of these uses still has to be tested with real
+learners.
 
-\paragraph{Limitations.} The electrodes were laboratory electrodes at ear-adjacent positions,
-not earbuds, and in a quiet, controlled room; validation with in-ear hardware in a classroom is
-the necessary next step, and no prospective test of feedback was performed. The attention
-contrast is against a demanding dual task, and milder, spontaneous lapses will be harder to
-detect. The association with quiz scores, though positive in every experiment, is moderate in
-size and describes groups rather than predicting an individual's score. With a single ear, the
-attention contrast could not be separated from the effect of repeated viewing, which is why the
-two-ear derivation is the recommended configuration. The reference assumes that its viewers
-were attentive; here that was an instructed condition, not verified engagement, and the
-reference cohort was simulated from participants recorded in the same study rather than
-recorded before the viewer being classified. Participants were adults, most of them
-students, and the videos were short science videos. The measure reports attention to the
-stimulus; it does not measure understanding or learning directly.
+\paragraph{Privacy.} Brain data are personal. The method should support learners, not grade or monitor them. The
+comparison can run on the learner's own device, so raw EEG never has to leave it. Use should be voluntary, with clear
+consent.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{Viewing order.} The distracted viewing always came second, so attention and repetition are mixed in the main result, and
+the order-matched check was not significant after correction. A study is needed in which attentive and distracted
+viewing each come first for half of the viewers.
+\item \textbf{Choice of signal.} The two-ear signal was chosen over the planned one-ear signals after seeing results on the same data. This is a selection
+bias: ordinary cross-validation and the corrected $p$ values do not remove it. Choosing the signal inside the cross-validation gave the same accuracy, but the result remains
+exploratory until it is repeated in new data. With the planned one-ear signals, accuracy was \nIscBaOne{}, and the fall of ISC under distraction (\nOneDropDis{}) was no larger than under repetition (\nOneDropRep{}).
+\item \textbf{Hardware.} The video results come from laboratory electrodes near the ears, not from earbuds. The
+ear-electrode datasets used speech, not video. With a consumer headband we found no shared signal.
+\item \textbf{Type of distraction.} Counting backwards is a strong distraction. Everyday mind wandering is milder; in live lectures
+we could not detect it ($p = \nLecP{}$).
+\item \textbf{New videos.} Each video needs its own reference viewers. The method cannot judge a video that nobody has watched with EEG.
+\item \textbf{Generalisation.} All video results come from one research group's recordings. Participants were adults, mostly
+students, and the videos were short science videos.
+\item \textbf{Exploratory comparisons.} The comparisons with 64-channel methods and the thirty-minute result were
+planned after related results were known. They need confirmation in new data.
+\item \textbf{Meaning.} The signal reflects the shared response to the video. It does not measure understanding.
+\end{itemize}
+The Supplement reports the analyses without a significant result in full: mind wandering in live lectures, a consumer
+headband, tuning of the ear-level classifier, and around-ear excerpt matching.
 
 \section{Conclusion}
 
-Inter-subject correlation from a two-ear derivation, computed without training against a
-reference of other viewers' attentive viewing and with no calibration on the viewer, identifies attentive viewing of educational video in new
-viewers at \nIscBaTwo{} balanced accuracy, more accurately than the two trained decoders tested on
-the same signal (\nDecBaTwo{} and \nEegLoso{}), retains most of the accuracy of the 64-channel method of prior work,
-needs no eye-movement channels, and tracks quiz performance. This makes earbud-based attention
-feedback for online and classroom learning a realistic target for prospective validation.
+Two electrodes near the ears and a stored average of other viewers separated a first, attentive from a second, distracted viewing of
+educational video in new people (accuracy \nIscBaTwo{}), without training on them. Part of this result reflects viewing order, and the part
+due to attention alone remains to be measured (\nOrdBa{} with order matched, not significant after correction). The same comparison gave preliminary
+evidence of attention to speech with electrodes worn around the ear. Two-ear synchrony is thus a promising signal for telling viewing conditions apart in
+new people, and its sensitivity to attention itself remains to be established. The next step is a study with balanced viewing order, real ear devices and
+educational video.
 
 \section*{Declarations}
 
-\paragraph{Ethics.} This study is a secondary analysis of openly released, de-identified data.
-Recruitment, informed consent and ethical approval are described in the original dataset
-publications \citep{madsen2026bbbd,zheng2017,lim2018stew}. No new data were collected.
+\paragraph{Ethics.} This study only used open, de-identified data. Consent and ethical approval are described
+in the original publications \citep{madsen2026bbbd,zheng2017,lim2018stew,geirnaert2025ear,holtze2022eareeg,dhindsa2019,leng2026edugage}.
 
-\paragraph{Author contributions.} The author conceived the study, performed the analyses and wrote
-the manuscript.
+\paragraph{Author contributions.} The author conceived the study, performed the analyses and wrote the manuscript.
 
-\paragraph{Funding.} This research received no specific grant from any funding agency in the
-public, commercial, or not-for-profit sectors.
+\paragraph{Funding.} This research received no specific grant from any funding agency in the public, commercial, or
+not-for-profit sectors.
+
+\paragraph{Use of artificial intelligence.} A large language model (Claude, Anthropic) was used to write analysis code, to run the analyses
+and to draft and edit the text. The author is responsible for the content.
 
 \paragraph{Competing interests.} The author declares no competing interests.
 
-\paragraph{Data and code availability.} BBBD is openly available under CC BY 4.0
-(\url{https://doi.org/10.15387/fcp_indi.retro.bbbd}). SEED-VIG and STEW are available from their
-publishers. All analysis code, and the scripts that generate every number, table and figure in
-this paper from the result files, are available \ifdefined\codeurl at \url{\codeurl}\else from the
-author on request\fi.
+\paragraph{Data and code availability.} BBBD is available under CC BY 4.0
+(\url{https://doi.org/10.15387/fcp_indi.retro.bbbd}), Ear-SAAD from Zenodo (record 16536441), the around-ear data from
+OpenNeuro (ds004015), the live-lecture data from OSF (ywztx) and EduGage from figshare. SEED-VIG and STEW are available
+from their publishers. The code that produces every number, table and figure is available \ifdefined\codeurl at
+\url{\codeurl}\else from the author on request\fi.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

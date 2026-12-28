@@ -702,3 +702,60 @@ most favourable per participant average .68 and .76; 35% of participants unaffec
 
 On the exp14 features (1-45 Hz, 300-s exclusion), LOSO: 17 channels .655, six ear-adjacent .667,
 four .646, T7 and T8 .644. Six minus 17: +.012 [-.016, .034].
+
+## BBBD: ISC against the trained decoders, paired by participant (exp42)
+
+Over the same 57 participants, draw-averaged two-ear ISC exceeded boosted trees by .14 [.09, .20]
+(higher for 68%, Wilcoxon p = 4e-5) and EEGNet by .20 [.14, .26] (75%, p = 4e-7). The EEGNet
+rerun needed for per-participant output gave LOSO .525 (previously .528, GPU nondeterminism).
+
+## BBBD paper: external data, controls and tuned decoders (exp50 to exp56)
+
+Ear-SAAD, n = 15, excerpt matching (chance .167): T7-T8 .32 [.24, .39], p .0003; in-ear .26 [.17,
+.34], p .017; around-ear .23 [.17, .30], p .054. ISC .0068, .0033, .0057, all above the shifted null.
+Correlation with T7-T8: in-ear .43, around-ear .51.
+
+ds004015, n = 36, attended side from one around-ear derivation: .70 [.55, .83], permutation p .023;
+shifted reference .49.
+
+BBBD, eyes against ear, n = 57: gaze ISC .84 [.79, .88], two-ear .72 [.68, .77], both .84; both minus
+gaze .001 [-.009, .012], p .92; gaze minus ear .11 [.07, .16].
+
+Holm over the three primary tests: in-ear .052, ds004015 .052, gain over gaze .92.
+
+Repetition (classifier of Experiments 2 and 3 applied to Experiment 5): 31% of first and 52% of second
+attentive viewings called distracted, difference .20 [.11, .31], p .0006, equivalent accuracy .60.
+New participant and new video: .72 [.67, .77].
+
+Tuned decoders on new viewers: Riemannian, 64 channels, .71 [.67, .76], not different from two-ear ISC;
+EEGNet, 30-s windows, .51 [.50, .53].
+
+Exploratory. Live lectures, n = 15: ISC above shifted null (p .010); attentive minus mind wandering
+.011 [-.006, .027], p .28. EduGage, n = 16: ISC not above shifted null (p .18), so timing alignment
+is not established; correlation with attention difficulty -.08 [-.16, .003], p .16.
+
+## BBBD paper: follow-up analyses (exp57 to exp59)
+
+Order-matched second viewings: .58 [.51, .65], permutation p .042, Holm .13; participant-level AUC .66.
+Around-ear, three blocks: .79 [.67, .90], p .0008, Holm .004; shifted reference .48.
+Two-ear minus Riemannian .01 [-.04, .06], margin .083, non-inferior, p .0017; minus CorrCA -.05
+[-.09, -.01], margin .112, non-inferior but lower.
+EduGage with delays from other videos: ISC minus shifted -.0003, p .82. Correlation with attention
+difficulty +.11 [.03, .17], p .021, opposite to the expected sign and without detectable ISC, so it is not
+interpreted.
+Tuned ear-level ISC, 42 configurations, nested: .75 [.70, .79] against .73 for the single feature on the
+same draws, difference .020 [-.009, .050], p .21.
+
+## BBBD paper: around-ear result by source study and paired differences (exp61)
+
+ds004015, balanced accuracy, permutation within source study. Study A n = 15, study B n = 21. Ten minutes: all references .70 (A .63, B .74), other
+study only .70 (A .69, B .70, p .019), own study only .60 (p .16). Thirty minutes: .79, .81 (p .0004), .71 (p .008).
+
+Two-ear ISC minus: boosted trees .14, EEGNet .20, tuned EEGNet .21, Riemannian .01 (p .88), CorrCA -.05 (p .037), gaze -.11, gaze
+and ear -.11. All values are checked in docs/bbbd_results_ledger.md.
+
+## BBBD paper: choice of the ear signal and beamforming (exp62)
+
+Fixed signals: T7-TP7 with T8-TP8 .62, FT7-TP7 with FT8-TP8 .66, T7-T8 .72. Chosen inside the folds: .72 [.67, .77], T7-T8 in 57 of 57 folds under both rules.
+ISC drop under distraction and under repetition: .019 and .019, .031 and .025, .061 and .032. Selection-adjusted p .020. ds004015, thirty minutes, no beamforming in the
+references: .78 [.65, .90], other study .77, own study .62.

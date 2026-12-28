@@ -253,3 +253,115 @@ in-ear hardware was tested.
 **Proofreading.** The manuscript was proofread. Every number is regenerated from the result files
 by script, and the check that no number is typed by hand passes. Every citation is traced to a
 verified source, and bibliography compilation reports no warnings.
+
+# Response to Reviewer 2, sixth round
+
+**Paired comparison with the trained decoders.** The decoders' per-participant accuracies are now
+saved, and ISC is compared with each within the same 57 participants. ISC exceeded the boosted
+trees by .14 (95% CI .09 to .20; higher for 68% of participants; Wilcoxon p = 4 × 10⁻⁵) and EEGNet
+by .20 (.14 to .26; 75%; p = 4 × 10⁻⁷). Both tests are included in the Holm family, now eleven
+tests; the largest corrected p is still .019. Obtaining EEGNet's per-participant accuracies
+required rerunning it; GPU training is not bit-reproducible, and its mean moved from .528 to .525,
+which is unchanged at the two decimals reported.
+
+**Bootstrap and averaging over draws.** The Statistics paragraph now states the order: each
+participant's balanced accuracy is first averaged over the 100 draws of the omitted reference
+participant, and the participant bootstrap then resamples these averages. In the cluster
+bootstrap, each replicate resamples participants, rebuilds the references from the resampled set
+and then recomputes ISC, threshold and accuracy.
+
+**SEED-VIG.** The text now says the ear-adjacent subsets performed comparably to the full montage
+and that the comparison is not a formal test of equivalence.
+
+**STEW.** The pooled accuracy of 1.00 is now presented as an illustration of recording-level
+leakage, not as a benchmark.
+
+**Abstract.** The abstract now describes "a two-ear derivation that could be implemented with
+ear-level electrodes".
+
+**Repository.** The 404 errors had a single cause: the repository's visibility was still set to
+private when the reviewer checked, although its content had been pushed. It is now public, and
+the script links in the README and the tag `bbbd-submission-v1` resolve. We regret the
+misstatement in the previous response, which described the repository as public before its
+visibility had been changed.
+
+# Response to Reviewer 2, seventh round
+
+The reviewer's main points were right, and several claims are now weaker. Every number below is
+taken from the result files; `docs/bbbd_results_ledger.md` lists 98 of them against the text.
+
+**1. Viewing order.** *Why it matters:* distraction always came second, so .72 cannot be read as the
+accuracy of detecting attention. *Change:* the abstract, contributions, results, discussion, limitations and
+conclusion now describe the contrast as first attentive against second distracted viewing. The order-matched
+accuracy (.58, 95% CI .51 to .65, uncorrected p = .042, corrected p = .126) is in the abstract and has its own
+place in Table 2. We say that it is not significant, and also that it does not show that attention has no effect. *Remaining:* the
+data cannot isolate attention. We recommend a counterbalanced study. A subtitle now names the setting.
+
+**2. Non-inferiority.** *Why it matters:* the margin was set after the interval for the Riemannian decoder had been
+seen. *Change:* the claim is removed from the abstract, results, table and discussion. The main text gives the paired
+differences (Riemannian .01, -.04 to .06; CorrCA -.05, -.09 to -.01). The two margin tests are in Supplement S2, labelled post hoc, with
+a statement that they establish nothing confirmatory. *Remaining:* a confirmatory test needs an independent margin and new participants.
+
+**3. ds004015.** *Why it matters:* the dataset pools two studies. *New analysis:* 15 listeners come from Jaeger et al.
+2020 (7 attended left, 8 right) and 21 from Holtze et al. 2021 (12 left, 9 right). With references from the other study only, accuracy was .70 (ten
+minutes) and .81 (thirty minutes), so the result carries over between studies. With references from the own study only it was .60 and .71. All values, by
+study, are in Table S2. Every block scored presented the two speakers equally loud; some reference recordings in blocks after the first
+had heard beamforming, and the supplement says so. The listener is excluded from both groups, the groups are rebuilt for every
+listener and have equal size. The thirty-minute result is labelled a follow-up on the same listeners; it belongs to the family of five follow-up tests. *Remaining:* samples per study are small.
+
+**4. Ear-SAAD.** The numbers were not in conflict: .23 and .51 are the around-ear electrodes, .26 and .43 the
+in-ear electrodes, .32 the scalp pair. All three are now together in the main text, Figure 4b and Table S3. Only the in-ear test was planned, and it
+does not survive correction (p = .017, corrected .052). The section is called preliminary evidence from speech.
+
+**5. Unseen video.** We now write "videos left out of threshold fitting" and state in the methods, results and limitations that each
+video needs earlier viewers recorded with EEG.
+
+**6. Eye tracking.** Supplement S1 gives the gaze features, treatment of missing data, alignment, standardisation, the formula of the combined classifier and the
+tests. We added no blink correction to the released, filtered gaze files, and say so. Gaze was more accurate than the ear signal by .11 (.07 to .16).
+
+**7. Live lectures and headband.** The results stay in the supplement and are now named in the main limitations.
+
+**8. Statistics.** We checked the code against the text. The participant is the unit of inference; references are rebuilt in each fold; the permutation test
+reruns the full pipeline. A new automated test confirms that no reference contains the held-out participant. Table S1 reports the
+paired difference from seven comparators, five of them exploratory.
+
+**9. Tuned models.** Supplement S1 lists the search spaces (ten Riemannian and four EEGNet configurations), inner validation, selection
+metric and seeds. The tuned ear-level classifier is reported as no improvement.
+
+**10. Families of tests.** The three families are unchanged. The supplement now also says that the main family grew from nine to eleven tests during review.
+
+**A point the reviewer did not raise.** In our plan the single-ear pairs were the primary signal. The two-ear signal became the main one for attention after
+we had seen that only it separated distraction from repetition. An earlier version said this, and the shortened version had lost it. It is again in
+the methods, the limitations and the supplement.
+
+**Repository.** Scripts, results, checks and a guide (`paper/bbbd/README.md`) are complete in the working copy. The public
+repository has to be updated and made visible before submission. SEED-VIG and STEW cannot be redistributed.
+
+# Response to Reviewer 2, eighth round
+
+**1. Selection of the two-ear signal.** The reviewer is right that disclosure does not remove selection bias. We did both things proposed. *Nested
+selection:* for each test participant, the signal was chosen among the three derivations that had been compared originally, using the other participants only. The
+two-ear signal was chosen for all 57 participants, by inner accuracy and also by the rule we had used in fact (largest fall under distraction compared with
+repetition). Accuracy was .72 (.67 to .77). *Labelling:* all two-ear attention results are now called exploratory in the methods, marked in
+Table 2, and listed as a selection bias in the limitations. *Remaining:* the candidates come from one dataset, so new data are needed.
+
+**2. The .019 comparison and the ratio of 1.9.** The ratio is now described as a difference between experiments with other people, other videos and an incentive in the second viewing
+of Experiment 5. We added a permutation test that takes the largest of the three signals each time and so corrects for the choice: p = .020. The text says that neither
+value isolates an effect of attention. With the planned one-ear signals, ISC fell by .019 both under distraction and under repetition, and the limitations say so.
+
+**3. Beamforming in the references.** We removed every beamforming recording from the references. Accuracy from thirty minutes was .78 (.65 to .90) against .79 before, .77 with
+references from the other study, and .62 (p = .101) with references from the own study, where few recordings remain. The first figure is in the main text and Table 2, all three are in Supplement S2.
+
+**4. Ear-SAAD.** Unchanged, as the reviewer advised.
+
+**5. Unseen video.** Unchanged.
+
+**6. Quiz.** The planned one-ear result now comes first (rho = .22, corrected p = .019), in the abstract, Table 2 and the results. The two-ear result (rho = .23, corrected
+p = .019) is called secondary in the plan.
+
+**Minor comments.** The ten-minute result is called not significant after correction in the abstract. The 30-s windows move in 5-s steps and overlap; this is in the caption of Figure 3
+and in the text, with the remark that they are not independent. Table S2 explains its slightly different intervals. The uncorrected p-values of the source-study analysis stay labelled as such.
+
+**Repository.** The scripts for ds004015, Ear-SAAD, eye tracking, the Riemannian decoder, tuned EEGNet, order matching, live lectures, the headband, the source studies and
+the nested selection are exp50 to exp62. They were missing from the linked repository because it still held the version of 5 December. The current version, with an updated README, is to be published
+under the tag `bbbd-submission-v2` before resubmission.

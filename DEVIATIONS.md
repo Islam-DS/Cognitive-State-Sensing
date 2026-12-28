@@ -723,3 +723,68 @@ band-pass filtering or the 300-s exclusion) with the 17-channel result of the ma
 identically; its 17-channel result reproduces exp14 exactly (.6548). LOSO: 17 channels .65
 [.60, .71], six ear channels .67 [.62, .72], four .65, T7 and T8 .64; six minus 17 is .012
 [-.016, .034]. The paper now quotes these.
+
+### 31. Paired comparison of ISC with the trained decoders (2026-12-05)
+
+The BBBD paper compared ISC with boosted trees and EEGNet only through their separate intervals.
+exp41 and exp44 now also save each participant's balanced accuracy, and exp42 tests the
+per-participant difference from the draw-averaged two-ear ISC with a Wilcoxon signed-rank test and
+a bootstrap interval; both tests join the Holm family, which grows from nine to eleven. Rerunning
+exp41 reproduced every earlier figure exactly. EEGNet on the GPU is not bit-reproducible: its LOSO
+mean moved from .528 to .525 and its median stopping epoch from 45 to 44, while the pooled result
+was unchanged; the paper uses the new run, and every figure it prints is the same to two decimals.
+ISC minus boosted trees .14 [.09, .20], p = 4e-5; ISC minus EEGNet .20 [.14, .26], p = 4e-7; the
+largest Holm-corrected p remains .019.
+
+### 32. External ear-EEG datasets, controls and tuned decoders (2026-12-28)
+
+exp50 to exp56 follow docs/bbbd_upgrade_plan.md, written before any of their results. One change was
+made before computation: the eye comparison uses gaze position instead of EOG, whose electrode numbering
+differs between participants. The channel order of the live-lecture data is not stated by its authors
+and was inferred from channel similarity against electrode distance (-.91 for the order used, -.73 for
+the alternative) before any ISC was computed. The Riemannian classifier was rerun after two memory
+failures that produced no result, with the features rotated into the row space of the training data,
+which leaves an L2-penalised fit unchanged.
+
+Consequences for the text. Repeated viewing alone moves the classifier (52% of second against 31% of
+first attentive viewings called distracted), so the heading that called the effect attention and not
+repetition was changed and the order confound is stated. A tuned Riemannian decoder on 64 channels
+reaches .71 on new viewers, so the statement that trained decoders do not generalise was withdrawn.
+Gaze ISC is more accurate than two-ear ISC and gains nothing from it. After Holm correction over the
+three primary tests, in-ear matching and the around-ear attended side both have p = .052.
+
+### 33. Follow-up analyses after the first external results (2026-12-28)
+
+exp57 to exp59 follow Section 6 of docs/bbbd_upgrade_plan.md, written after the results of entry 32
+were known and prompted by them; the paper labels them follow-up. exp57 was run twice: the CorrCA
+non-inferiority comparison was missing in the first run because exp48 had not saved CorrCA accuracy per
+participant, and one draw was recomputed; the other results were identical. The order-matched
+permutation used 1000 permutations. Holm over five tests: around-ear three blocks .004, non-inferiority
+.007, order-matched .13, tuned against single feature .43, headband .82.
+
+### 34. BBBD paper rewritten in plain language, with a supplement (2026-12-28)
+
+The manuscript was shortened from 16 to 11 pages and written in simpler language. No result changed. Detailed
+settings and robustness checks moved to paper/bbbd/supplement.tex. Four analyses without a significant
+result (around-ear excerpt matching, mind wandering in live lectures, the consumer headband, the tuned
+ear-level classifier) are reported there and named in the main text. check_numbers_bbbd.py now also
+checks the supplement.
+
+### 35. Source studies of ds004015, paired differences, and weaker claims in the BBBD paper (2026-12-28)
+
+exp61 follows Section 7 of docs/bbbd_upgrade_plan.md, written after all earlier results were known and
+labelled exploratory. A first run was stopped before it printed any around-ear result because it was slow, and the resampling was
+rewritten in matrix form with the same design. References from the other source study only gave .70 (ten minutes) and .81 (thirty
+minutes); from the own study only .60 and .71.
+
+The BBBD paper no longer claims non-inferiority to 64-channel methods, because the margin was set after the interval had been seen. It
+describes the main contrast as first attentive against second distracted viewing. The statement in entry 25, that the
+two-ear derivation became the main attention signal after results had been seen, had been lost in the rewrite of entry 34 and is restored.
+
+### 36. Choice of the ear signal inside cross-validation; references without beamforming (2026-12-28)
+
+exp62 follows Section 8 of docs/bbbd_upgrade_plan.md, written before it was run and labelled exploratory. Both selection rules chose T7-T8 in 57 of
+57 folds (accuracy .72). Distraction against repetition, corrected for a choice among three derivations: p = .020. Thirty minutes of around-ear EEG
+without beamforming references: .78 (all), .77 (other study), .62 (own study, p = .10). The beamforming analysis was run twice: in the first run some
+permutations left one side of a reference group empty and gave undefined correlations. Such blocks are now skipped; the accuracies were identical and
+one p-value moved from .1012 to .1008.

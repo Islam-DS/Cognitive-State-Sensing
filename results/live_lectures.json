@@ -1,0 +1,29 @@
+{
+  "label": "Live lectures: T7-T8 ISC before attentive and mind-wandering reports",
+  "exploratory": true,
+  "channel_order": "inferred, see docstring",
+  "answers": {
+    "1": 120,
+    "2": 66,
+    "3": 9
+  },
+  "isc": {
+    "mean": 0.014144603251637083,
+    "minus_shifted": 0.013223278509710197,
+    "ci95": [
+      0.004203201959893818,
+      0.022654552523167996
+    ],
+    "p": 0.01025390625
+  },
+  "attentive_minus_wandering": {
+    "mean": 0.010651667777949013,
+    "ci95": [
+      -0.005805421043771231,
+      0.027173409527544292
+    ],
+    "p": 0.27685546875,
+    "n": 15,
+    "n_positive": 10
+  }
+}
