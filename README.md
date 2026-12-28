@@ -71,7 +71,7 @@ scripts in this order:
 | `exp54_bbbd_eyes.py` | `bbbd_eyes.json` | Gaze ISC, two-ear ISC and both |
 | `exp55_lectures.py` | `live_lectures.json` | Live lectures with mind-wandering probes, exploratory |
 | `exp56_edugage.py` | `edugage.json` | Consumer headband with attention ratings, exploratory |
-| `exp57_followup.py` | `bbbd_followup.json` | Order-matched attention, around-ear three blocks, non-inferiority to 64 channels |
+| `exp57_followup.py` | `bbbd_followup.json` | Order-matched attention, around-ear three blocks, comparison with 64-channel methods against a margin |
 | `exp58_edugage_delay.py` | `edugage_delay.json` | Consumer headband with one estimated delay per viewer |
 | `exp59_tuned_isc.py` | `bbbd_tuned_isc.json` | Tuned ear-level ISC classifier, nested selection |
 | `exp61_revision.py` | `bbbd_revision.json` | Around-ear result by source study; paired differences from two-ear ISC |
@@ -82,7 +82,7 @@ scripts in this order:
 `python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
 `python tests/ledger_bbbd.py` compares its main numbers with the result files and `python tests/test_bbbd_references.py`
 tests the references for leakage. `paper/bbbd/README.md` maps each part of the paper to its scripts.
-Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 36).
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 37).
 
 ## Data
 

@@ -1,5 +1,14 @@
 # Change log of the manuscript
 
+## 2026-12-28, ninth review round
+
+- The two p-values for distraction against repetition are kept apart: .019 is Holm-corrected across the 11 main tests, .020 is corrected for choosing among three
+  signals only. Each has its own row in Table 2. Text and supplement state that both assume exchangeable groups, that the groups are different experiments without random
+  assignment, and that the values do not establish a causal effect of attention.
+- The first contribution in the introduction names the two viewing conditions instead of attention.
+- The lower around-ear accuracy with references from the listener's own study is in the results and is a separate limitation.
+- No analysis was added and no number changed.
+
 ## 2026-12-28, eighth review round
 
 - New: the ear signal is chosen inside the cross-validation (exp62). The two-ear signal was chosen for all 57 test participants, accuracy .72. All

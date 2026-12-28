@@ -73,8 +73,8 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Around-ear speaker, ds004015 | 30 min, no beamforming, all references | .78 | .78 | 0.781192 (`bbbd_omnidirectional.json: all/ba`) | .78 |
 | Around-ear speaker, ds004015 | 30 min, no beamforming, other references | not quoted | .77 | 0.765944 (`bbbd_omnidirectional.json: other/ba`) | .77 |
 | Around-ear speaker, ds004015 | 30 min, no beamforming, same references | not quoted | .62 | 0.615015 (`bbbd_omnidirectional.json: same/ba`) | .62 |
-| Around-ear speaker, ds004015 | 10 min, own study only | not quoted | .60 | 0.597988 (`bbbd_revision.json: ds004015/10_min_references_same/all/ba`) | .60 |
-| Around-ear speaker, ds004015 | 30 min, own study only | not quoted | .71 | 0.706966 (`bbbd_revision.json: ds004015/30_min_references_same/all/ba`) | .71 |
+| Around-ear speaker, ds004015 | 10 min, own study only | .60 | .60 | 0.597988 (`bbbd_revision.json: ds004015/10_min_references_same/all/ba`) | .60 |
+| Around-ear speaker, ds004015 | 30 min, own study only | .71 | .71 | 0.706966 (`bbbd_revision.json: ds004015/30_min_references_same/all/ba`) | .71 |
 | Ear-SAAD | scalp T7-T8, accuracy | .32 | .32 | 0.322222 (`ear_saad.json: scalp T7-T8/matching_accuracy`) | .32 |
 | Ear-SAAD | scalp T7-T8, uncorrected p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.00029997 (`ear_saad.json: scalp T7-T8/p_permutation`) | 3 \times 10^{-4} |
 | Ear-SAAD | around-ear, accuracy | .23 | .23 | 0.233333 (`ear_saad.json: around-ear/matching_accuracy`) | .23 |
@@ -107,6 +107,6 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Holm, main family of 11 | memory/unilateral_T7TP7_T8TP8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | memory/crosshead_T7T8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | eog/diff_wilcoxon_p | 7 \times 10^{-9} | not quoted | 6.51661e-09 (`from bbbd_reference.json`) | 7 \times 10^{-9} |
-| Holm, main family of 11 | two_ear_repeat_mannwhitney_p | .019 | not quoted | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
+| Holm, main family of 11 | two_ear_repeat_mannwhitney_p | .019 | .019 | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
 | Holm, main family of 11 | paired/trees/p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.000262321 (`from bbbd_revision.json`) | 3 \times 10^{-4} |
 | Holm, main family of 11 | paired/eegnet/p | 3 \times 10^{-6} | 3 \times 10^{-6} | 2.66622e-06 (`from bbbd_revision.json`) | 3 \times 10^{-6} |

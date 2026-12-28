@@ -135,7 +135,10 @@ participants, with an accuracy of \nNest{} (\nNestLo{}--\nNestHi{}). Rule~(b) im
 repetition. It chose the two-ear signal for \nNestExcessTwo{} participants (accuracy \nNestExcess{}). The choice is therefore stable, and in this analysis it did not use the test participant. This does not replace new data, because all
 candidates come from one dataset. ISC fell by \nOneDropDis{} under distraction and by \nOneDropRep{} under repetition with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
 \nAttDiffTwo{} and \nRepDrop{} with two ears. We tested the largest of the three standardised differences against its distribution when participants were randomly assigned to the two groups (10000
-permutations). This corrects for choosing among the three signals and gave $p = \nSelP{}$. It is not corrected for the other main tests as well.
+permutations). This corrects for choosing among the three signals and gave $p = \nSelP{}$. It is not corrected for the other main tests; the Holm-corrected
+value in the main text ($p = \nRepExcessHolm{}$) covers those tests but not the choice of signal. The permutation assumes that participants are exchangeable between the two groups. The
+groups correspond to different experiments, with different videos and an incentive in the second viewing of Experiment~5, and were not randomly assigned. The $p$ value
+therefore does not establish a causal effect of attention.
 
 \paragraph{Paired comparisons.} Table~\ref{tab:paired} gives the difference between two-ear ISC and every other method in the same participants.
 We compare these differences, not whether separate intervals overlap.
@@ -171,7 +174,7 @@ test needs a margin justified on other grounds and new participants. CorrCA was 
 \paragraph{Around-ear result by source study.} Table~\ref{tab:study} repeats the analysis of ds004015 by source study. The attended side is nearly balanced in both studies, so knowing the
 study says little about the attended side. With references from the other study only, accuracy was \nStTenOtherAll{} (ten minutes) and \nStThirtyOtherAll{} (thirty minutes). The
 shared response therefore carries over between two groups of listeners recorded in different studies. With references from the listener's own study only, accuracy was lower (\nStTenSameAll{} and
-\nStThirtySameAll{}). We do not know why; all these reference groups are small (six to nine listeners). With ten minutes, listeners of study~A alone gave \nStTenAnyA{} ($p = \nStTenAnyAP{}$), and the groups are too small for firm conclusions about one study.
+\nStThirtySameAll{}). We do not know why. All these reference groups are small (six to nine listeners), which may contribute, but we did not establish this. With ten minutes, listeners of study~A alone gave \nStTenAnyA{} ($p = \nStTenAnyAP{}$), and the groups are too small for firm conclusions about one study.
 
 \begin{table}[ht]
 \centering
@@ -187,7 +190,7 @@ because the reference listeners were drawn again and the permutation was restric
 \paragraph{Thirty minutes without beamforming.} We removed every block heard with beamforming from the references, so that test and reference recordings had the
 same, equally loud presentation. Accuracy from thirty minutes was \nOmniAny{} (\nOmniAnyLo{}--\nOmniAnyHi{}, $p = \nOmniAnyP{}$) with all references, \nOmniOther{}
 (\nOmniOtherLo{}--\nOmniOtherHi{}, $p = \nOmniOtherP{}$) with references from the other study and \nOmniSame{} (\nOmniSameLo{}--\nOmniSameHi{}, $p = \nOmniSameP{}$) with references from the own study only. The last analysis has
-the fewest references. These $p$ values are uncorrected.
+the fewest references, but we did not establish that this is why it is lower. These $p$ values are uncorrected, and the analysis is exploratory.
 
 \section{Additional and negative results}
 

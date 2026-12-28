@@ -365,3 +365,23 @@ and in the text, with the remark that they are not independent. Table S2 explain
 **Repository.** The scripts for ds004015, Ear-SAAD, eye tracking, the Riemannian decoder, tuned EEGNet, order matching, live lectures, the headband, the source studies and
 the nested selection are exp50 to exp62. They were missing from the linked repository because it still held the version of 5 December. The current version, with an updated README, is to be published
 under the tag `bbbd-submission-v2` before resubmission.
+
+# Response to Reviewer 2, ninth round
+
+**1. Exchangeability of the selection-adjusted test.** We agree. The permutation corrects for choosing among three signals, but the groups are different experiments and were not
+randomly assigned. The results section and Supplement S2 now say this and state that the p-value does not establish a causal effect of attention. The same assumption underlies the
+Mann-Whitney test behind the Holm-corrected value, so the statement covers both.
+
+**2. The two corrected p-values.** The text and Supplement S2 now say what each one corrects for: p = .019 across the 11 main tests (Holm), p = .020 for the choice among three signals only. In Table 2 the
+second value has its own row, marked exploratory, with a note in the caption.
+
+**3. First contribution in the introduction.** It now reads "distinguishes a first, attentive from a second, distracted viewing in new viewers".
+
+**4. Around-ear references.** The lower accuracy with references from the listener's own study (.60 and .71, against .70 and .81 with the other study) is now in the main results and
+is a limitation of its own. We say that small reference groups may explain it and that this was not tested.
+
+**5. Exploratory label.** All tests of attention with the two-ear signal keep the dagger in Table 2, and the methods and limitations call them exploratory.
+
+**6. Quiz.** Unchanged: the one-ear result is primary and the two-ear result is secondary.
+
+No analysis was added in this round and no reported number changed.

@@ -788,3 +788,8 @@ exp62 follows Section 8 of docs/bbbd_upgrade_plan.md, written before it was run 
 without beamforming references: .78 (all), .77 (other study), .62 (own study, p = .10). The beamforming analysis was run twice: in the first run some
 permutations left one side of a reference group empty and gave undefined correlations. Such blocks are now skipped; the accuracies were identical and
 one p-value moved from .1012 to .1008.
+
+### 37. Reading of the selection-adjusted test (2026-12-28)
+
+The permutation test in exp62 shuffles participants between Experiments 2 and 3 and Experiment 5. Participants were not randomly assigned to these experiments, so
+exchangeability is an assumption. The paper now says so, for this test and for the Mann-Whitney test in the main family, and treats both p-values as exploratory. No analysis changed.

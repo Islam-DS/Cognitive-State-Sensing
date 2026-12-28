@@ -63,8 +63,8 @@ at the ear was studied with speech. The combination, one ear-level signal, educa
 
 We study both with open data. Our contributions are:
 \begin{enumerate}
-\item We show that one signal, the voltage between two electrodes near the ears, separates attentive from distracted
-viewing in new viewers and is related to quiz scores.
+\item We show that one signal, the voltage between two electrodes near the ears, distinguishes a first, attentive from a
+second, distracted viewing in new viewers and is related to quiz scores.
 \item We measure how much of this result can come from watching a video a second time.
 \item We compare the signal, on the same new viewers, with trained decoders, a 64-channel method and eye tracking.
 \item We test the same comparison with electrodes worn around and inside the ear, in listeners to speech.
@@ -222,7 +222,7 @@ Table~\ref{tab:glance} gives the main findings. The text below explains them.
 \small
 \caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals. $p^{*}$ is
 Holm-corrected within its family of tests; ``--'' marks an estimate without a corrected test. ``Main'' tests
-belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
+belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. The double dagger marks a $p$ value corrected for choosing among three signals, not with Holm across the main tests. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
 tests after the first external results. The interval for the quiz relation comes from the cluster bootstrap.}
 \label{tab:glance}
 \resizebox{\linewidth}{!}{%
@@ -240,6 +240,7 @@ Accuracy & BBBD, $n=\nNSubjAtt{}$ & \nIscBaTwo{} [\nIscBaTwoLo{}, \nIscBaTwoHi{}
 \multicolumn{5}{@{}l}{\emph{How much is viewing order?}} \\
 Accuracy, second viewings only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nOrdBa{} [\nOrdBaLo{}, \nOrdBaHi{}] & \nOrdHolm{} & follow-up \\
 ISC fall, distraction against repetition (between experiments) & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nAttDiffTwo{} against \nRepDrop{} & \nRepExcessHolm{} & main$^{\dagger}$ \\
+\quad same comparison, corrected for the choice of signal only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & -- & \nSelP{}$^{\ddagger}$ & exploratory \\
 Attentive viewings called distracted, first and second & BBBD, $n=\nRepN{}$ & \nRepFirst{}\% and \nRepSecond{}\% & -- & estimate \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Two-ear ISC minus another method, same viewers}} \\
@@ -296,8 +297,12 @@ training; open symbols are people who are also in the training data. ``Video lef
 
 \paragraph{Viewing order explains part of the result.} In Experiment~5, people watched a video twice, both times attentively. ISC still
 fell by \nRepDrop{} (Fig.~\ref{fig:attention}a). In Experiments~2 and~3, distraction and repetition together lowered it by \nAttDiffTwo{}, \nRepRatio{} times
-as much. This ratio only describes a difference between experiments with other people and other videos, and the second viewing in Experiment~5 came with an incentive. The difference had a
-corrected $p$ of \nRepExcessHolm{}, and $p = \nSelP{}$ when corrected for choosing among three signals. It does not isolate an effect of attention. The classifier also reacted to repetition alone: it called \nRepFirst{}\% of first and \nRepSecond{}\% of
+as much. This ratio only describes a difference between experiments with other people and other videos, and the second viewing in Experiment~5 came with an incentive. The difference had
+$p = \nRepExcessHolm{}$ after Holm correction across the 11 main tests. A separate permutation test, corrected for choosing among three signals but not for the other main tests, gave
+$p = \nSelP{}$. Both tests treat participants of the two groups as exchangeable, but the groups come from different experiments and were not randomly
+assigned. These $p$ values are therefore exploratory and do not establish a causal effect of attention.
+
+The classifier also reacted to repetition alone: it called \nRepFirst{}\% of first and \nRepSecond{}\% of
 second viewings in Experiment~5 distracted, although all were attentive ($p = \nRepClsP{}$). When only second viewings were
 compared, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}). This was not significant after correction (uncorrected
 $p = \nOrdRawP{}$, corrected $p = \nOrdHolm{}$). It does not show that attention has no effect: the interval is wide, and the two groups differed in people and videos.
@@ -331,6 +336,7 @@ Fig.~\ref{fig:ear}a). Thirty minutes gave \nCeThree{} (\nCeThreeLo{}--\nCeThreeH
 after the ten-minute result was known, on the same listeners, so it is not an independent confirmation.
 When the references were shifted in time, accuracy fell to chance (\nCeThreeShift{}), as it should. The result does not come from the mix of two studies: with references from the other
 study only, accuracy was \nStTenOtherAll{} from ten minutes and \nStThirtyOtherAll{} from thirty, and similar in both groups of listeners (Supplement, Table~S2).
+With references from the listener's own study only, it was lower (\nStTenSameAll{} and \nStThirtySameAll{}).
 Some reference listeners had heard the attended speaker louder in the later blocks. Without these recordings, accuracy from thirty minutes was \nOmniAny{} (\nOmniAnyLo{}--\nOmniAnyHi{}).
 
 In Ear-SAAD, three kinds of electrodes were recorded at the same time (Fig.~\ref{fig:ear}b). The correct lecture excerpt was found
@@ -443,6 +449,8 @@ bias: ordinary cross-validation and the corrected $p$ values do not remove it. C
 exploratory until it is repeated in new data. With the planned one-ear signals, accuracy was \nIscBaOne{}, and the fall of ISC under distraction (\nOneDropDis{}) was no larger than under repetition (\nOneDropRep{}).
 \item \textbf{Hardware.} The video results come from laboratory electrodes near the ears, not from earbuds. The
 ear-electrode datasets used speech, not video. With a consumer headband we found no shared signal.
+\item \textbf{Around-ear references.} The around-ear result depends on which listeners form the reference. It was lower with references from the listener's
+own study than with those from the other study. Small reference groups may explain this, but we could not test it.
 \item \textbf{Type of distraction.} Counting backwards is a strong distraction. Everyday mind wandering is milder; in live lectures
 we could not detect it ($p = \nLecP{}$).
 \item \textbf{New videos.} Each video needs its own reference viewers. The method cannot judge a video that nobody has watched with EEG.
