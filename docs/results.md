@@ -763,3 +763,5 @@ references: .78 [.65, .90], other study .77, own study .62.
 ## BBBD paper: permutation test with the choice of signal repeated (exp63)
 
 Nested accuracy .72, p = 1/10001. Permuted accuracy: mean .50, 95th percentile .56, largest .64. In permuted data the choice was spread over the three signals (.39, .20, .40).
+
+Cluster bootstrap of the nested accuracy (5000 resamples, choice of signal repeated): .64 to .78; with two ears fixed, on the same resamples, .65 to .78.

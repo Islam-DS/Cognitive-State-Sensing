@@ -182,3 +182,13 @@ also chooses the signal. Reported whatever it shows.
 3. A fast implementation is used. Before the test it must give the same per-participant accuracies as `fold_ba` of exp47 when both leave out the same viewer.
    (Added before the test was run: with scikit-learn's default tolerance the two differed, by one recording in the true labels of one signal and by more in
    swapped labels. With the solver run to convergence they are identical in every comparison, so the check uses that setting.)
+
+## 10. Sixth round, written 2026-12-29 after all results of Sections 1 to 9 were known
+
+Prompted by review: the interval of the nested accuracy resamples the 57 accuracies and treats references and choice of signal as given.
+
+1. **Cluster bootstrap of the nested accuracy.** Participants are drawn with replacement within each experiment, 5000 times, and the whole procedure of Section 9 is repeated on
+   each sample: references, centring, threshold, choice of signal, prediction. Copies of a participant keep one identity, so they never serve as reference for each other or cross a fold,
+   as in exp47. Percentile interval, reported next to the participant-level interval whatever it shows.
+2. Copies are handled as weights. Before the run the weighted code must again equal `fold_ba` of exp47 on resampled data.
+3. The permutation test of Section 9 is rerun with the final script and must give the same values.

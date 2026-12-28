@@ -255,7 +255,9 @@ def main():
           ("SelP", pv(se["distraction_over_repetition"]["p_adjusted_for_selection"])),
           ("OneFrontBa", f2(se["fixed"]["one ear, FT7-TP7 and FT8-TP8"]["ba"]))]
     # fifth round, section 9 of the plan (exp63): permutation test that repeats the choice of signal
-    ne = js("bbbd_nested_permutation.json")["nested"]
+    ne, cb = (js("bbbd_nested_permutation.json")[k] for k in ("nested", "cluster_bootstrap"))
+    n += [("NestClusterLo", f2(cb["nested_ci95"][0])), ("NestClusterHi", f2(cb["nested_ci95"][1])),
+          ("NestBootShare", pct(cb["two_ears_chosen_share"])), ("NestBootAll", pct(cb["two_ears_chosen_for_all"]))]
     n += [("NestPermP", pv(ne["p_permutation"])), ("NestNullHi", f2(ne["null_95"])), ("NestNullMax", f2(ne["null_max"]))]
     for s_, k in (("one ear, T7-TP7 and T8-TP8", "One"), ("one ear, FT7-TP7 and FT8-TP8", "OneFront")):
         n += [(f"{k}DropDis", f3(se["distraction_over_repetition"]["drop_distraction"][s_])), (f"{k}DropRep", f3(se["distraction_over_repetition"]["drop_repetition"][s_]))]

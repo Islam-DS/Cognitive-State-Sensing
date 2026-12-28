@@ -42,6 +42,10 @@ ROWS = [
         ("Accuracy, chosen by excess over repetition", "NestExcess", "bbbd_selection", "excess_over_repetition/ba", 2),
         ("Distraction over repetition, selection-adjusted p", "SelP", "bbbd_selection", "distraction_over_repetition/p_adjusted_for_selection", "p"),
         ("Accuracy, permutation p with the choice repeated", "NestPermP", "bbbd_nested_permutation", "nested/p_permutation", "p"),
+        ("Nested accuracy, cluster interval, low", "NestClusterLo", "bbbd_nested_permutation", "cluster_bootstrap/nested_ci95/0", 2),
+        ("Nested accuracy, cluster interval, high", "NestClusterHi", "bbbd_nested_permutation", "cluster_bootstrap/nested_ci95/1", 2),
+        ("Two ears chosen across resamples, %", "NestBootShare", "bbbd_nested_permutation", "cluster_bootstrap/two_ears_chosen_share", "%"),
+        ("Resamples that chose two ears for all, %", "NestBootAll", "bbbd_nested_permutation", "cluster_bootstrap/two_ears_chosen_for_all", "%"),
         ("Permuted accuracy, 95th percentile", "NestNullHi", "bbbd_nested_permutation", "nested/null_95", 2),
         ("Permuted accuracy, largest", "NestNullMax", "bbbd_nested_permutation", "nested/null_max", 2)]),
     ("BBBD, quiz", [

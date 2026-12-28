@@ -95,7 +95,7 @@ the other listeners is highest for the excerpt that was heard. Significance was 
 \paragraph{Resampling tests.} The cluster bootstrap (\nNBootCluster{} resamples) drew participants within each experiment and rebuilt
 all references. The permutation test for attention (\nNPerm{} permutations) swapped the two conditions within random
 participants and reran the whole pipeline, including references, centring and threshold, with the two-ear signal fixed. Section~S2 gives the test that also repeats the choice of signal. Quiz scores were permuted within experiments (\nNPermQuiz{} permutations).
-Confidence intervals use \nNBoot{} bootstrap resamples. Intervals and tests treat the participant as the unit. The \nHolmN{} main tests are the quiz relation and the ISC
+All other confidence intervals use \nNBoot{} bootstrap resamples of the scores of the participants and are conditional on the references used. Intervals and tests treat the participant as the unit. The \nHolmN{} main tests are the quiz relation and the ISC
 difference, each for the single-ear pairs, the two-ear signal, the 64-channel average and CorrCA; distraction against repetition; and ISC against each
 of the two default decoders. Their largest corrected $p$ is \nHolmMax{}.
 
@@ -120,7 +120,7 @@ Tables~\ref{tab:paired} and~\ref{tab:study}, are exploratory and uncorrected.
 
 Over the 100 draws of the omitted reference viewer, mean accuracy had a standard deviation of \nOmSeedSd{} (range
 \nOmSeedMin{}--\nOmSeedMax{}). Without any omission it was \nOmNone{}. When every possible omission was tried, the least and
-most favourable choices gave \nOmWorst{} and \nOmBest{}. The cluster bootstrap gave
+most favourable choices gave \nOmWorst{} and \nOmBest{}. With the two-ear signal fixed, the cluster bootstrap gave
 \nBaClusterLo{}--\nBaClusterHi{} for accuracy, \nDiffClusterLo{}--\nDiffClusterHi{} for the ISC difference,
 \nRatioClusterLo{}--\nRatioClusterHi{} for the ratio of distraction to repetition and \nRhoClusterLo{}--\nRhoClusterHi{} for
 the quiz relation. In relabelled data, the 95th percentile of accuracy was \nBaNullHi{}. The permutation $p$ of the quiz relation was
@@ -136,8 +136,15 @@ repetition. It chose the two-ear signal for \nNestExcessTwo{} participants (accu
 permutation. The two conditions were swapped within random participants, and the whole procedure was repeated \nNPerm{} times: references, centring, threshold, choice of signal in the inner loop and
 prediction of the test participant. For the reference of a test participant, accuracy was averaged over every possible omitted viewer, in the true and the permuted data. The 95th percentile of permuted
 accuracy was \nNestNullHi{} and the largest value \nNestNullMax{}, against \nNest{} in the true data ($p = \nNestPermP{}$, the smallest value possible). The test accounts for choosing among the three signals. It does not
-separate attention from viewing order. The analysis does not replace new data, because all
-candidates come from one dataset. ISC fell by \nOneDropDis{} under distraction and by \nOneDropRep{} under repetition with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
+separate attention from viewing order.
+
+The interval above resamples the \nNSubjAtt{} accuracies. It is conditional on the references and on the signals chosen. We therefore also ran a cluster bootstrap of rule~(a): participants were drawn with replacement
+within each experiment, and the whole procedure, including the choice of signal, was repeated on each of \nNBootCluster{} resamples. Copies of a participant never served as reference for each other
+or crossed a fold. The interval was \nNestClusterLo{}--\nNestClusterHi{}, a little wider, as expected. The two-ear signal was chosen for \nNestBootShare{}\% of the test participants across resamples, and for all of
+them in \nNestBootAll{}\% of the resamples. The analysis does not replace new data, because all
+candidates come from one dataset.
+
+ISC fell by \nOneDropDis{} under distraction and by \nOneDropRep{} under repetition with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
 \nAttDiffTwo{} and \nRepDrop{} with two ears. We tested the largest of the three standardised differences against its distribution when participants were randomly assigned to the two groups (10000
 permutations). This corrects for choosing among the three signals and gave an exploratory $p$ of \nSelP{}. It is not corrected for the other main tests; the Holm-corrected
 value in the main text ($p = \nRepExcessHolm{}$) covers those tests but not the choice of signal. The permutation assumes that participants are exchangeable between the two groups. The

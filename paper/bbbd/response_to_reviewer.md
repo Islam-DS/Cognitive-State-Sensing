@@ -401,3 +401,18 @@ also say that the new test does not separate attention from viewing order.
 **3. The value of .020.** It is now called an exploratory p-value in the text and in Supplement S2.
 
 **4. Viewing order and around-ear references.** Unchanged, as the reviewer advised.
+
+# Response to Reviewer 2, eleventh round
+
+**1. Confidence interval of the nested accuracy.** The reviewer is right that .67 to .77 came from resampling the 57 accuracies. We did both things proposed. *New analysis:* a cluster bootstrap
+drew participants with replacement within each experiment, 5000 times, and repeated the complete nested procedure on each sample, including references, threshold and choice of signal. The
+interval is .64 to .78. The two-ear signal was chosen for 97% of the test participants across resamples, and for all of them in 87% of the resamples. *Description:* the
+participant-level interval is kept and described as conditional on the references. The statistics section, the caption of Table 2 and Supplement S1 now say this for all intervals of this kind. The cluster interval for
+the fixed two-ear signal (.65 to .78) is given separately in Supplement S2.
+
+**2. Reproducibility of exp63.** We reran the script in full. All values of the permutation test were identical to those of the first run. Before each run the script checks that it gives the same
+accuracies as exp47, now also on resampled data. The script, its output and its log are part of the files for the submission release.
+
+**3. Abstract.** It now separates the fixed two-ear analysis from the analysis with nested selection.
+
+**4. Qualifications.** The statements on viewing order, on the exploratory p of .020 and on causal claims are unchanged.

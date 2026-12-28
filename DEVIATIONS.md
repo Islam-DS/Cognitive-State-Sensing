@@ -799,3 +799,9 @@ exchangeability is an assumption. The paper now says so, for this test and for t
 exp63 follows Section 9 of docs/bbbd_upgrade_plan.md, written before it was run. p = 1/10001 for the nested accuracy of .72; the largest permuted accuracy was .64. The fast
 implementation gives the same per-participant accuracies as exp47 once scikit-learn's solver is run to convergence. With its default tolerance the solver stops early: accuracy
 of the planned one-ear signal differed by .0015 in the true labels for one fixed omission, and the other two signals did not differ. The published accuracies keep the default setting.
+
+### 39. Cluster bootstrap of the nested accuracy (2026-12-29)
+
+exp63 was extended following Section 10 of docs/bbbd_upgrade_plan.md, written before the run. Interval of the nested accuracy: .64 to .78 (participant level: .67 to .77). Two ears were chosen for
+97% of test participants across resamples and for all of them in 87% of resamples. The weighted code equals fold_ba of exp47 on resampled data. All 10000 permutations were rerun with the
+extended script and every permutation value was identical to the first run.

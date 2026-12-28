@@ -32,5 +32,19 @@
     "one ear, T7-TP7 and T8-TP8": 9.999000099990002e-05,
     "one ear, FT7-TP7 and FT8-TP8": 9.999000099990002e-05,
     "two ears, T7-T8": 9.999000099990002e-05
+  },
+  "cluster_bootstrap": {
+    "n_boot": 5000,
+    "nested_ci95": [
+      0.6448769693453852,
+      0.7772380483615379
+    ],
+    "nested_mean": 0.7108427725750113,
+    "two_ears_fixed_ci95": [
+      0.6496287275087779,
+      0.7774997053457531
+    ],
+    "two_ears_chosen_share": 0.9725087719298247,
+    "two_ears_chosen_for_all": 0.868
   }
 }

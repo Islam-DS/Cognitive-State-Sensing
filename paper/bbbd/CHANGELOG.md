@@ -1,5 +1,13 @@
 # Change log of the manuscript
 
+## 2026-12-29, eleventh review round
+
+- New: a cluster bootstrap of the nested accuracy that repeats the choice of signal and rebuilds every reference (exp63), interval .64 to .78. The interval of .67 to .77 is kept and
+  described as resampling participants with the references taken as given. The statistics section, the caption of Table 2 and Supplement S1 now say this for all such intervals.
+- The abstract separates the fixed two-ear analysis from the nested one.
+- The permutation test of exp63 was rerun with the final script and gave identical values.
+- The results ledger now holds 113 values.
+
 ## 2026-12-29, tenth review round
 
 - New: a permutation test of the accuracy that repeats the choice of the ear signal in every permutation (exp63), p = .0001. It is reported with the nested accuracy in the results,

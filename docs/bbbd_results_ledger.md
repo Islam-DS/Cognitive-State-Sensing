@@ -26,6 +26,10 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, choice of signal | Accuracy, chosen by excess over repetition | not quoted | .72 | 0.721164 (`bbbd_selection.json: excess_over_repetition/ba`) | .72 |
 | BBBD, choice of signal | Distraction over repetition, selection-adjusted p | .020 | .020 | 0.019698 (`bbbd_selection.json: distraction_over_repetition/p_adjusted_for_selection`) | .020 |
 | BBBD, choice of signal | Accuracy, permutation p with the choice repeated | 1 \times 10^{-4} | 1 \times 10^{-4} | 9.999e-05 (`bbbd_nested_permutation.json: nested/p_permutation`) | 1 \times 10^{-4} |
+| BBBD, choice of signal | Nested accuracy, cluster interval, low | .64 | .64 | 0.644877 (`bbbd_nested_permutation.json: cluster_bootstrap/nested_ci95/0`) | .64 |
+| BBBD, choice of signal | Nested accuracy, cluster interval, high | .78 | .78 | 0.777238 (`bbbd_nested_permutation.json: cluster_bootstrap/nested_ci95/1`) | .78 |
+| BBBD, choice of signal | Two ears chosen across resamples, % | not quoted | 97 | 0.972509 (`bbbd_nested_permutation.json: cluster_bootstrap/two_ears_chosen_share`) | 97 |
+| BBBD, choice of signal | Resamples that chose two ears for all, % | not quoted | 87 | 0.868 (`bbbd_nested_permutation.json: cluster_bootstrap/two_ears_chosen_for_all`) | 87 |
 | BBBD, choice of signal | Permuted accuracy, 95th percentile | not quoted | .56 | 0.562445 (`bbbd_nested_permutation.json: nested/null_95`) | .56 |
 | BBBD, choice of signal | Permuted accuracy, largest | not quoted | .64 | 0.638811 (`bbbd_nested_permutation.json: nested/null_max`) | .64 |
 | BBBD, quiz | Two-ear rho | .23 | not quoted | 0.225093 (`bbbd_bipolar.json: memory/crosshead_T7T8/rho_subject`) | .23 |
