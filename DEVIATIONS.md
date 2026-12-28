@@ -793,3 +793,9 @@ one p-value moved from .1012 to .1008.
 
 The permutation test in exp62 shuffles participants between Experiments 2 and 3 and Experiment 5. Participants were not randomly assigned to these experiments, so
 exchangeability is an assumption. The paper now says so, for this test and for the Mann-Whitney test in the main family, and treats both p-values as exploratory. No analysis changed.
+
+### 38. Permutation test that repeats the choice of signal (2026-12-29)
+
+exp63 follows Section 9 of docs/bbbd_upgrade_plan.md, written before it was run. p = 1/10001 for the nested accuracy of .72; the largest permuted accuracy was .64. The fast
+implementation gives the same per-participant accuracies as exp47 once scikit-learn's solver is run to convergence. With its default tolerance the solver stops early: accuracy
+of the planned one-ear signal differed by .0015 in the true labels for one fixed omission, and the other two signals did not differ. The published accuracies keep the default setting.

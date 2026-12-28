@@ -168,3 +168,17 @@ thirty-minute analysis had heard beamforming. All exploratory; reported whatever
    three derivations. Null: group (Experiments 2 and 3 against 5) permuted across participants, 10000 times, with the maximum taken again each time.
 3. **Thirty minutes without beamforming.** As exp61, with every beamforming block removed from the references. References from all listeners, the
    other study and the own study; 5000 permutations within study.
+
+## 9. Fifth round, written 2026-12-29 after all results of Sections 1 to 8 were known
+
+Prompted by review: the permutation p-value of the accuracy was computed with T7-T8 fixed, so it does not test the procedure that
+also chooses the signal. Reported whatever it shows.
+
+1. **Selection-aware permutation test of the accuracy.** Statistic: balanced accuracy of the complete nested procedure of Section 8, rule (a). Null: the two
+   conditions swapped within randomly chosen participants (all videos of a participant together), 10000 times. Each time everything is repeated: references, centring,
+   threshold, choice of signal in the inner loop, prediction of the outer participant. One-sided p with the observed value counted.
+2. The test participant's reference leaves out one more listener so that reference sizes match. In place of random draws, accuracy is averaged over every possible
+   omission, in both loops, for the observed and the permuted data alike. This makes the statistic free of random draws.
+3. A fast implementation is used. Before the test it must give the same per-participant accuracies as `fold_ba` of exp47 when both leave out the same viewer.
+   (Added before the test was run: with scikit-learn's default tolerance the two differed, by one recording in the true labels of one signal and by more in
+   swapped labels. With the solver run to convergence they are identical in every comparison, so the check uses that setting.)

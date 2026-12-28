@@ -759,3 +759,7 @@ and ear -.11. All values are checked in docs/bbbd_results_ledger.md.
 Fixed signals: T7-TP7 with T8-TP8 .62, FT7-TP7 with FT8-TP8 .66, T7-T8 .72. Chosen inside the folds: .72 [.67, .77], T7-T8 in 57 of 57 folds under both rules.
 ISC drop under distraction and under repetition: .019 and .019, .031 and .025, .061 and .032. Selection-adjusted p .020. ds004015, thirty minutes, no beamforming in the
 references: .78 [.65, .90], other study .77, own study .62.
+
+## BBBD paper: permutation test with the choice of signal repeated (exp63)
+
+Nested accuracy .72, p = 1/10001. Permuted accuracy: mean .50, 95th percentile .56, largest .64. In permuted data the choice was spread over the three signals (.39, .20, .40).

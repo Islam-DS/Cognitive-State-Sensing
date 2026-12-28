@@ -254,6 +254,9 @@ def main():
           ("NestExcessTwo", str(se["excess_over_repetition"]["chosen"]["two ears, T7-T8"])),
           ("SelP", pv(se["distraction_over_repetition"]["p_adjusted_for_selection"])),
           ("OneFrontBa", f2(se["fixed"]["one ear, FT7-TP7 and FT8-TP8"]["ba"]))]
+    # fifth round, section 9 of the plan (exp63): permutation test that repeats the choice of signal
+    ne = js("bbbd_nested_permutation.json")["nested"]
+    n += [("NestPermP", pv(ne["p_permutation"])), ("NestNullHi", f2(ne["null_95"])), ("NestNullMax", f2(ne["null_max"]))]
     for s_, k in (("one ear, T7-TP7 and T8-TP8", "One"), ("one ear, FT7-TP7 and FT8-TP8", "OneFront")):
         n += [(f"{k}DropDis", f3(se["distraction_over_repetition"]["drop_distraction"][s_])), (f"{k}DropRep", f3(se["distraction_over_repetition"]["drop_repetition"][s_]))]
     for src, k in (("all", "Any"), ("other", "Other"), ("same", "Same")):

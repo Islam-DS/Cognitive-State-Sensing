@@ -208,8 +208,8 @@ every reference.
 
 We corrected for multiple tests (Holm) in three families: \nHolmN{} main tests; three primary tests on external data
 and eye tracking, planned before those results were seen; and five follow-up tests, planned after them. The order-matched
-and the thirty-minute test are follow-up tests. Holm correction does not account for our choice of the two-ear signal, so we also corrected the
-comparison of distraction with repetition for a choice among three signals. Everything else, including the analysis by source study and the comparisons with
+and the thirty-minute test are follow-up tests. Holm correction does not account for our choice of the two-ear signal, so we repeated the permutation test of
+the accuracy with the choice of signal made anew in every permutation, and corrected the comparison of distraction with repetition for a choice among three signals. Everything else, including the analysis by source study and the comparisons with
 the 64-channel decoder and with CorrCA, is exploratory. No analysis was registered in a public registry. Full settings, all
 paired differences and further analyses are in the Supplement.
 
@@ -222,7 +222,7 @@ Table~\ref{tab:glance} gives the main findings. The text below explains them.
 \small
 \caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals. $p^{*}$ is
 Holm-corrected within its family of tests; ``--'' marks an estimate without a corrected test. ``Main'' tests
-belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. The double dagger marks a $p$ value corrected for choosing among three signals, not with Holm across the main tests. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
+belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. The double dagger marks permutation $p$ values that account for choosing among three signals and are not corrected with Holm across the main tests. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
 tests after the first external results. The interval for the quiz relation comes from the cluster bootstrap.}
 \label{tab:glance}
 \resizebox{\linewidth}{!}{%
@@ -233,14 +233,14 @@ Question & Data & Result & $p^{*}$ & Type of test \\
 \multicolumn{5}{@{}l}{\emph{First attentive against second distracted viewing (attention and order together)}} \\
 ISC, difference between viewings & BBBD, $n=\nNSubjAtt{}$ & \nAttDiffTwo{} [\nAttDiffTwoLo{}, \nAttDiffTwoHi{}] & $\nAttTwoHolm{}$ & main$^{\dagger}$ \\
 Accuracy & BBBD, $n=\nNSubjAtt{}$ & \nIscBaTwo{} [\nIscBaTwoLo{}, \nIscBaTwoHi{}] & -- & estimate \\
-\quad signal chosen inside cross-validation & BBBD, $n=\nNSubjAtt{}$ & \nNest{} [\nNestLo{}, \nNestHi{}] & -- & exploratory \\
+\quad signal chosen inside cross-validation & BBBD, $n=\nNSubjAtt{}$ & \nNest{} [\nNestLo{}, \nNestHi{}] & $\nNestPermP{}$ & exploratory$^{\ddagger}$ \\
 \quad video left out of threshold fitting & BBBD, $n=\nNSubjAtt{}$ & \nNewVid{} [\nNewVidLo{}, \nNewVidHi{}] & -- & estimate \\
 \quad without eye-movement correction & BBBD, $n=\nNSubjAtt{}$ & \nNoEogBa{} [\nNoEogBaLo{}, \nNoEogBaHi{}] & -- & estimate \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{How much is viewing order?}} \\
 Accuracy, second viewings only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nOrdBa{} [\nOrdBaLo{}, \nOrdBaHi{}] & \nOrdHolm{} & follow-up \\
 ISC fall, distraction against repetition (between experiments) & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & \nAttDiffTwo{} against \nRepDrop{} & \nRepExcessHolm{} & main$^{\dagger}$ \\
-\quad same comparison, corrected for the choice of signal only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & -- & \nSelP{}$^{\ddagger}$ & exploratory \\
+\quad same comparison, corrected for the choice of signal only & BBBD, $n=\nNSubjAtt{}$ and \nRepN{} & -- & \nSelP{} & exploratory$^{\ddagger}$ \\
 Attentive viewings called distracted, first and second & BBBD, $n=\nRepN{}$ & \nRepFirst{}\% and \nRepSecond{}\% & -- & estimate \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Two-ear ISC minus another method, same viewers}} \\
@@ -266,12 +266,13 @@ Which excerpt? In-ear (chance \nSaadChance{}) & Ear-SAAD, $n=\nSaadN{}$ & \nSaad
 
 \paragraph{Two electrodes separate the two viewing conditions in new viewers.} ISC was higher during the first, attentive viewing
 than during the second, distracted one in \nAttShareTwo{}\% of participants (difference \nAttDiffTwo{}, corrected $p = \nAttTwoHolm{}$). It classified
-new viewers with an accuracy of \nIscBaTwo{} (\nIscBaTwoLo{}--\nIscBaTwoHi{}; permutation $p = \nBaPermP{}$;
+new viewers with an accuracy of \nIscBaTwo{} (\nIscBaTwoLo{}--\nIscBaTwoHi{};
 Fig.~\ref{fig:attention}, Table~\ref{tab:attention}). The result was similar on videos left out of threshold fitting, with a reference
 from other viewers of the same video (\nNewVid{}), and somewhat lower without eye-movement correction (\nNoEogBa{}) and when the
 reference group mixed attentive and distracted viewers (\nUnlBa{}). One ear alone gave \nIscBaOne{}.
 When the signal was chosen inside the cross-validation, the two-ear signal was chosen for all \nNestTwo{} test participants, so accuracy stayed at
-\nNest{} (\nNestLo{}--\nNestHi{}). The choice thus did not depend on the person being tested, but all three candidates were compared in one dataset, and new data are needed to confirm it. On average, attentive viewing scored higher than
+\nNest{} (\nNestLo{}--\nNestHi{}). A permutation test that repeated this whole procedure, including the choice of signal, gave $p = \nNestPermP{}$. The same test with the two-ear signal
+fixed, which does not account for the choice, also gave $p = \nBaPermP{}$, the smallest value possible with \nNPerm{} permutations. The choice thus did not depend on the person being tested, but all three candidates were compared in one dataset, and new data are needed to confirm it. On average, attentive viewing scored higher than
 distracted viewing in \nTcShare{}\% of the 30-s windows of a video (Fig.~\ref{fig:timecourse}). The windows overlap, so this is a description and not a count of independent results. These figures compare a first viewing with a
 second one, so they describe attention and viewing order together.
 
@@ -299,7 +300,7 @@ training; open symbols are people who are also in the training data. ``Video lef
 fell by \nRepDrop{} (Fig.~\ref{fig:attention}a). In Experiments~2 and~3, distraction and repetition together lowered it by \nAttDiffTwo{}, \nRepRatio{} times
 as much. This ratio only describes a difference between experiments with other people and other videos, and the second viewing in Experiment~5 came with an incentive. The difference had
 $p = \nRepExcessHolm{}$ after Holm correction across the 11 main tests. A separate permutation test, corrected for choosing among three signals but not for the other main tests, gave
-$p = \nSelP{}$. Both tests treat participants of the two groups as exchangeable, but the groups come from different experiments and were not randomly
+an exploratory $p$ of \nSelP{}. Both tests treat participants of the two groups as exchangeable, but the groups come from different experiments and were not randomly
 assigned. These $p$ values are therefore exploratory and do not establish a causal effect of attention.
 
 The classifier also reacted to repetition alone: it called \nRepFirst{}\% of first and \nRepSecond{}\% of

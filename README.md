@@ -76,13 +76,14 @@ scripts in this order:
 | `exp59_tuned_isc.py` | `bbbd_tuned_isc.json` | Tuned ear-level ISC classifier, nested selection |
 | `exp61_revision.py` | `bbbd_revision.json` | Around-ear result by source study; paired differences from two-ear ISC |
 | `exp62_selection.py` | `bbbd_selection.json`, `bbbd_omnidirectional.json` | Ear signal chosen inside cross-validation; thirty minutes of around-ear EEG without beamforming references; run with `selection` and with `omnidirectional` |
+| `exp63_nested_permutation.py` | `bbbd_nested_permutation.json` | Permutation test of the accuracy that repeats the choice of the ear signal |
 | `exp60_bbbd_figure_data.py` | `bbbd_participant_isc.csv`, `bbbd_example_signal.csv` | Participant scores and one signal example for the figures |
 | `exp42_bbbd_paper.py` | `paper/bbbd/numbers.tex`, tables, figures | Everything the manuscript quotes; figures are drawn by `bbbd_figures.py` |
 
 `python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
 `python tests/ledger_bbbd.py` compares its main numbers with the result files and `python tests/test_bbbd_references.py`
 tests the references for leakage. `paper/bbbd/README.md` maps each part of the paper to its scripts.
-Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 37).
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 38).
 
 ## Data
 

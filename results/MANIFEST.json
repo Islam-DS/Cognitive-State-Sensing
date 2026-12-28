@@ -363,6 +363,13 @@
   "commit": "52f43f8+dirty",
   "written": "2026-11-28T20:25:59+00:00"
  },
+ "results/bbbd_nested_permutation.json": {
+  "sha256": "a8a39968e8b44276d05e1384b34007ec6623000c0afea3b72958bb2894e9197d",
+  "bytes": 1083,
+  "writer": "exp63_nested_permutation.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T20:03:52+00:00"
+ },
  "results/bbbd_omission.json": {
   "sha256": "1dde8c9d2a4e35beabf649129c00aa7c9bc28290bc9e757295e38d427859c300",
   "bytes": 3043,
@@ -893,7 +900,7 @@
   "bytes": 3166,
   "writer": "check_numbers.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-28T18:29:27+00:00"
+  "written": "2026-12-28T20:04:57+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",

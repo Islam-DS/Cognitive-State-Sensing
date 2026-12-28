@@ -1,0 +1,11 @@
+experiment 2 cached
+experiment 3 cached
+experiment 4 cached
+experiment 5 cached
+largest difference from exp47 0.0
+{'label': 'exp63 permutation test of the nested choice of signal', 'n': 57, 'n_perm': 10000, 'nested': {'ba': 0.7217352379048285, 'ci95': [0.6757276819928502, 0.7694341199330234], 'chosen': {'one ear, T7-TP7 and T8-TP8': 0, 'one ear, FT7-TP7 and FT8-TP8': 0, 'two ears, T7-T8': 57}}, 'fixed': {'one ear, T7-TP7 and T8-TP8': 0.6192949134469602, 'one ear, FT7-TP7 and FT8-TP8': 0.6648087306347541, 'two ears, T7-T8': 0.7217352379048285}}
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done  34 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=8)]: Done 184 tasks      | elapsed:  6.5min
+[Parallel(n_jobs=8)]: Done 400 out of 400 | elapsed: 16.5min finished
+{'label': 'exp63 permutation test of the nested choice of signal', 'n': 57, 'n_perm': 10000, 'nested': {'ba': 0.7217352379048285, 'ci95': [0.6757276819928502, 0.7694341199330234], 'chosen': {'one ear, T7-TP7 and T8-TP8': 0, 'one ear, FT7-TP7 and FT8-TP8': 0, 'two ears, T7-T8': 57}, 'p_permutation': 9.999000099990002e-05, 'null_mean': 0.4998014154945551, 'null_95': 0.562445037096747, 'null_max': 0.6388110769279405, 'null_share_chosen': {'one ear, T7-TP7 and T8-TP8': 0.39291929824561406, 'one ear, FT7-TP7 and FT8-TP8': 0.20452982456140353, 'two ears, T7-T8': 0.40255087719298244}}, 'fixed': {'one ear, T7-TP7 and T8-TP8': 0.6192949134469602, 'one ear, FT7-TP7 and FT8-TP8': 0.6648087306347541, 'two ears, T7-T8': 0.7217352379048285}, 'p_fixed': {'one ear, T7-TP7 and T8-TP8': 9.999000099990002e-05, 'one ear, FT7-TP7 and FT8-TP8': 9.999000099990002e-05, 'two ears, T7-T8': 9.999000099990002e-05}}

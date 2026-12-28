@@ -25,6 +25,9 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, choice of signal | Folds that chose two ears | 57 | 57 | 57 (`bbbd_selection.json: inner_accuracy/chosen/two ears, T7-T8`) | 57 |
 | BBBD, choice of signal | Accuracy, chosen by excess over repetition | not quoted | .72 | 0.721164 (`bbbd_selection.json: excess_over_repetition/ba`) | .72 |
 | BBBD, choice of signal | Distraction over repetition, selection-adjusted p | .020 | .020 | 0.019698 (`bbbd_selection.json: distraction_over_repetition/p_adjusted_for_selection`) | .020 |
+| BBBD, choice of signal | Accuracy, permutation p with the choice repeated | 1 \times 10^{-4} | 1 \times 10^{-4} | 9.999e-05 (`bbbd_nested_permutation.json: nested/p_permutation`) | 1 \times 10^{-4} |
+| BBBD, choice of signal | Permuted accuracy, 95th percentile | not quoted | .56 | 0.562445 (`bbbd_nested_permutation.json: nested/null_95`) | .56 |
+| BBBD, choice of signal | Permuted accuracy, largest | not quoted | .64 | 0.638811 (`bbbd_nested_permutation.json: nested/null_max`) | .64 |
 | BBBD, quiz | Two-ear rho | .23 | not quoted | 0.225093 (`bbbd_bipolar.json: memory/crosshead_T7T8/rho_subject`) | .23 |
 | BBBD, quiz | uncorrected p | not quoted | not quoted | 0.00630317 (`bbbd_bipolar.json: memory/crosshead_T7T8/p_subject`) | .006 |
 | BBBD, quiz | One-ear rho | .22 | not quoted | 0.223078 (`bbbd_bipolar.json: memory/unilateral_T7TP7_T8TP8/rho_subject`) | .22 |

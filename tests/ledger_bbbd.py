@@ -40,7 +40,10 @@ ROWS = [
         ("Accuracy, chosen by inner accuracy", "Nest", "bbbd_selection", "inner_accuracy/ba", 2),
         ("Folds that chose two ears", "NestTwo", "bbbd_selection", "inner_accuracy/chosen/two ears, T7-T8", 0),
         ("Accuracy, chosen by excess over repetition", "NestExcess", "bbbd_selection", "excess_over_repetition/ba", 2),
-        ("Distraction over repetition, selection-adjusted p", "SelP", "bbbd_selection", "distraction_over_repetition/p_adjusted_for_selection", "p")]),
+        ("Distraction over repetition, selection-adjusted p", "SelP", "bbbd_selection", "distraction_over_repetition/p_adjusted_for_selection", "p"),
+        ("Accuracy, permutation p with the choice repeated", "NestPermP", "bbbd_nested_permutation", "nested/p_permutation", "p"),
+        ("Permuted accuracy, 95th percentile", "NestNullHi", "bbbd_nested_permutation", "nested/null_95", 2),
+        ("Permuted accuracy, largest", "NestNullMax", "bbbd_nested_permutation", "nested/null_max", 2)]),
     ("BBBD, quiz", [
         ("Two-ear rho", "MemRhoTwo", "bbbd_bipolar", "memory/crosshead_T7T8/rho_subject", 2),
         ("uncorrected p", "MemPTwo", "bbbd_bipolar", "memory/crosshead_T7T8/p_subject", "p"),

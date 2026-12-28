@@ -6,7 +6,7 @@
 | Part of the paper | Scripts in `experiments/` | Results in `results/` |
 |---|---|---|
 | BBBD attention, viewing order, quiz | exp39, exp40, exp41, exp45 to exp48, exp51, exp57 | `bbbd_full`, `bbbd_bipolar`, `bbbd_practical`, `bbbd_reference`, `bbbd_reference_montages`, `bbbd_foldwise`, `bbbd_omission`, `bbbd_controls`, `bbbd_followup` |
-| Choice of the ear signal | exp62 | `bbbd_selection` |
+| Choice of the ear signal | exp62, exp63 | `bbbd_selection`, `bbbd_nested_permutation` |
 | CorrCA | exp43, exp48 | `bbbd_corrca`, `bbbd_omission` |
 | EEGNet, Riemannian decoder | exp44, exp53 | `bbbd_eegnet`, `bbbd_tuned_eegnet`, `bbbd_tuned_riemann` |
 | Eye tracking | exp54 | `bbbd_eyes` |

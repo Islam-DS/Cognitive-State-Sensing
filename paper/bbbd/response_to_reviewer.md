@@ -385,3 +385,19 @@ is a limitation of its own. We say that small reference groups may explain it an
 **6. Quiz.** Unchanged: the one-ear result is primary and the two-ear result is secondary.
 
 No analysis was added in this round and no reported number changed.
+
+# Response to Reviewer 2, tenth round
+
+**1. Permutation p-value and nested selection.** The reviewer is right: the reported p-value came from a test with T7-T8 fixed. We followed Option A. In each of 10000 permutations the two conditions were
+swapped within random participants, and the complete procedure was repeated: references, centring, threshold, choice of the signal from the training participants in an inner loop, and prediction of the
+held-out participant. The nested accuracy of .72 gave p = .0001, the smallest value possible with 10000 permutations. The 95th percentile of permuted accuracy was .56 and the largest value .64. The
+plan was written before the test was run (Section 9 of docs/bbbd_upgrade_plan.md), and the script, exp63_nested_permutation.py, first checks that it gives the same accuracies as exp47.
+
+The new p-value is given with the nested accuracy in the results, Table 2 and Supplement S2. The old value is kept and labelled as the test with the signal fixed, which does not account for the choice. We
+also say that the new test does not separate attention from viewing order.
+
+**2. Nested selection is not independent validation.** We agree. The results, limitations and Supplement S2 say that new data are needed.
+
+**3. The value of .020.** It is now called an exploratory p-value in the text and in Supplement S2.
+
+**4. Viewing order and around-ear references.** Unchanged, as the reviewer advised.

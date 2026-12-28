@@ -1,5 +1,12 @@
 # Change log of the manuscript
 
+## 2026-12-29, tenth review round
+
+- New: a permutation test of the accuracy that repeats the choice of the ear signal in every permutation (exp63), p = .0001. It is reported with the nested accuracy in the results,
+  Table 2 and Supplement S2. The earlier p-value, computed with the two-ear signal fixed, is labelled as such.
+- The value of .020 is called an exploratory result.
+- The results ledger now holds 109 values.
+
 ## 2026-12-28, ninth review round
 
 - The two p-values for distraction against repetition are kept apart: .019 is Holm-corrected across the 11 main tests, .020 is corrected for choosing among three
