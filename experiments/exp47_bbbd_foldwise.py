@@ -90,10 +90,11 @@ def isc(G, M, agg):
         return agg(num / np.sqrt(np.einsum("wcii->wci", G) * den), axis=1)
 
 
-def fold_hits(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rng=None):
+def fold_hits(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rng=None, drop=None, C=1.0):
     """Per recording: correct or not, leave-one-participant-out, with every reference
     rebuilt without the held-out participant. `within` restricts training to the held-out
-    participant's experiment, as the per-experiment CorrCA filters require."""
+    participant's experiment, as the per-experiment CorrCA filters require. `drop` names, per held-out participant,
+    others whose recordings are kept out of centring and threshold."""
     rng = rng or np.random.default_rng(SEED)
     fixed = {g: isc(d["G"], members(d["orig"], d["ses"], rule, k=k, rng=rng), agg)
              for g, d in groups.items() if not isinstance(d["G"], dict)}
@@ -114,17 +115,17 @@ def fold_hits(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rn
             y = np.broadcast_to((d["ses"] == "ses-02").astype(int), r.shape)
             sub = np.broadcast_to(d["sub"], r.shape)
             ok = ~np.isnan(r)
-            a, b = ok & ~held, ok & held
+            a, b = ok & ~held & ~np.isin(d["orig"], (drop or {}).get(t, [])), ok & held
             mu = r[a].mean()
             tr_x.append(r[a] - mu)
             tr_y.append(y[a])
             if b.any():
-                te.append((r[b] - mu, y[b], sub[b]))
+                te.append((r[b] - mu, y[b], sub[b], np.full(b.sum(), f"{g[0]}-{g[1]}")))
         if not te:
             continue
-        clf = LogisticRegression().fit(np.concatenate(tr_x)[:, None], np.concatenate(tr_y))
-        x, y, s = (np.concatenate(v) for v in zip(*te))
-        hits.append(pd.DataFrame({"sub": s, "y": y, "hit": clf.predict(x[:, None]) == y}))
+        clf = LogisticRegression(C=C).fit(np.concatenate(tr_x)[:, None], np.concatenate(tr_y))
+        x, y, s, v = (np.concatenate(c) for c in zip(*te))
+        hits.append(pd.DataFrame({"sub": s, "video": v, "y": y, "hit": clf.predict(x[:, None]) == y}))
     return pd.concat(hits)
 
 

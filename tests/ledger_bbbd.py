@@ -32,7 +32,16 @@ ROWS = [
         ("its p", "EogDiffP", "bbbd_preprocessing", "eeg_only/with_minus_without/p", "p"),
         ("Recordings classified", "RawN", "bbbd_preprocessing", "raw_error/n_recordings", 0),
         ("Mixed reference", "UnlBa", "bbbd_foldwise", "unlabelled_reference/isc_loso_ba", 2),
-        ("One ear", "IscBaOne", "bbbd_foldwise", "one_ear/isc_loso_ba", 2)]),
+        ("One ear", "IscBaOne", "bbbd_foldwise", "one_ear/isc_loso_ba", 2),
+        *[(f"Own experiment only, {n}", f"Own{m}", "bbbd_robustness", f"two_experiments/own_experiment_only/{q}", 2) for n, m, q in (("accuracy", "", "ba"), ("lower limit", "Lo", "ci95/0"), ("upper limit", "Hi", "ci95/1"))],
+        ("Own experiment only, no penalty", "FreeOwn", "bbbd_robustness", "two_experiments/without_penalty/own_experiment_only/ba", 2),
+        ("Matched participants removed", "Rem", "bbbd_robustness", "two_experiments/matched_participants_removed/ba", 2),
+        ("Amplitude alone", "AmpAlone", "bbbd_robustness", "muscle/measures/amplitude/accuracy_alone/ba", 2),
+        ("30 to 45 Hz power alone", "HighAlone", "bbbd_robustness", "muscle/measures/high/accuracy_alone/ba", 2),
+        ("Noisy recordings excluded, rule 1", "ExA", "bbbd_robustness", "muscle/excluded/three_robust_sd/accuracy/ba", 2),
+        ("Noisy recordings excluded, rule 2", "ExB", "bbbd_robustness", "muscle/excluded/highest_tenth/accuracy/ba", 2),
+        ("Fall of ISC, five signals, p", "SelFiveP", "bbbd_robustness", "selection/p_adjusted_five", "p"),
+        ("Fall of ISC, six signals, p", "SelSixP", "bbbd_robustness", "selection/p_adjusted_six", "p")]),
     ("BBBD, viewing order", [
         ("Order-matched accuracy", "OrdBa", "bbbd_followup", "order_matched/ba", 2),
         ("lower limit", "OrdBaLo", "bbbd_followup", "order_matched/ci95/0", 2),
@@ -117,7 +126,7 @@ ROWS = [
         *[(f"STEW {k}, {a}", f"Stew{k.title()}{b}", "stew_partition_gap_summary", f"framings/{k}/{c}/balanced_accuracy", 2)
           for k in ("lohi", "rating") for a, b, c in (("new people", "Loso", "loso"), ("known people", "Pooled", "pooled"))],
         ("STEW rating, ordinary accuracy, new people", "StewRaw", "stew_partition_gap_summary", "framings/rating/loso/accuracy", 2),
-        ("STEW rating, share of the largest class", "StewPrev", "stew_partition_gap_summary", "framings/rating/chance", 2)]),
+        ("STEW rating, share of the largest class", "StewPrev", "stew_partition_gap_summary", "framings/rating/majority_class_prevalence", 2)]),
 ]
 # corrected p-values, recomputed here with Holm's step-down rule from the uncorrected ones
 FAMILIES = {

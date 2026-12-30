@@ -135,8 +135,8 @@ def main():
          ("SvEarDiffHi", f3(ear["ear6_minus_full"]["ci95"][1])),
          ("StewLohiPooled", f2(stew["lohi"]["pooled"]["balanced_accuracy"])), ("StewLohiLoso", f2(stew["lohi"]["loso"]["balanced_accuracy"])),
          ("StewRatingPooled", f2(stew["rating"]["pooled"]["balanced_accuracy"])),
-         ("StewRatingLoso", f2(stew["rating"]["loso"]["balanced_accuracy"])), ("StewRatingChance", f2(1 / len(stew["rating"]["unit_label_distribution"]))),
-         ("StewPrev", f2(stew["rating"]["chance"])), ("StewRaw", f2(stew["rating"]["loso"]["accuracy"])),
+         ("StewRatingLoso", f2(stew["rating"]["loso"]["balanced_accuracy"])), ("StewRatingChance", f2(stew["rating"]["balanced_accuracy_chance"])),
+         ("StewPrev", f2(stew["rating"]["majority_class_prevalence"])), ("StewRaw", f2(stew["rating"]["loso"]["accuracy"])),
          ("StewRatingLo", f2(stew["rating"]["loso_balanced_accuracy_ci"][1])), ("StewRatingHi", f2(stew["rating"]["loso_balanced_accuracy_ci"][2])),
          ("NStew", str(stew["lohi"]["partition_effect"]["n_subjects"]))]
     n += [("SvEarFour", f2(red["ear_4"]["mean_balanced_accuracy"])), ("NSv", "21"),
@@ -286,6 +286,26 @@ def main():
     n += with_ci("ShExcess", sh["excess_equal_video_weight"]["mean"], sh["excess_equal_video_weight"]["ci95"], f3) + with_ci("ShOrd", sh["order_matched"]["ba"], sh["order_matched"]["ci95"])
     n += [("ShRatio", f"{sh['ratio']:.1f}"), ("ShP", pv(sh["p"])), ("ShOrdP", pv(sh["order_matched"]["p_permutation"])), ("ShNDis", str(sh["n"][0])), ("ShNAtt", str(sh["n"][1])),
           ("ShOrdNDis", str(sh["order_matched"]["n_distracted"])), ("ShOrdNAtt", str(sh["order_matched"]["n_attentive"]))]
+    # eighth round, section 12 of the plan (exp65): all ear signals, participants in two experiments, muscle, bands, influence
+    ro = js("bbbd_robustness.json")
+    sl, tw, mu, inf = ro["selection"], ro["two_experiments"], ro["muscle"], ro["influence"]
+    # the p corrected for the choice among five signals takes the place of the raw one in the main family
+    n += [("SelFiveP", pv(sl["p_adjusted_five"])), ("SelSixP", pv(sl["p_adjusted_six"])), ("SelJoint", pv(multipletests([sl["p_adjusted_five"] if i == 8 else p for i, p in enumerate(family)], method="holm")[1][8]))]
+    free = tw["without_penalty"]
+    for k, d in (("Own", tw["own_experiment_only"]), ("OwnA", tw["own_experiment_by_experiment"]["2"]), ("OwnB", tw["own_experiment_by_experiment"]["3"]), ("OwnNest", tw["nested_own_experiment"]),
+                 ("Rem", tw["matched_participants_removed"]), ("FreeAll", free["all"]), ("FreeOwn", free["own_experiment_only"]), ("FreeRem", free["matched_participants_removed"])):
+        n += with_ci(k, d["ba"], d["ci95"])
+    n += [("OwnNestTwo", str(tw["nested_own_experiment"]["chosen_two_ears"])), ("OvPairs", str(tw["pairs"])), ("OvSame", str(tw["strongest"][0]["identical"])), ("OvTotal", str(js("bbbd_overlap.json")["2-3"]["pairs"])),
+          ("OvMedian", f"{tw['matched_participants_removed']['median_removed']:.0f}"), ("OvMax", str(tw["matched_participants_removed"]["max_removed"]))]
+    amp, high = mu["measures"]["amplitude"], mu["measures"]["high"]
+    n += [("AmpLess", pct(1 - amp["ratio"])), ("AmpP", pv(amp["p"])), ("HighP", pv(high["p"])), ("AmpRho", f2(amp["rho_with_fall"])), ("HighRho", f2(high["rho_with_fall"])), ("HighRhoP", pv(high["rho_p"]))]
+    n += with_ci("AmpAlone", amp["accuracy_alone"]["ba"], amp["accuracy_alone"]["ci95"]) + with_ci("HighAlone", high["accuracy_alone"]["ba"], high["accuracy_alone"]["ci95"])
+    for k, d in (("ExA", mu["excluded"]["three_robust_sd"]), ("ExB", mu["excluded"]["highest_tenth"])):
+        n += with_ci(k, d["accuracy"]["ba"], d["accuracy"]["ci95"]) + [(f"{k}Rec", str(d["recordings_out"])), (f"{k}Att", str(d["attentive_out"])), (f"{k}Dis", str(d["distracted_out"])), (f"{k}N", str(d["accuracy"]["n"]))]
+    for k, d in zip(("Low", "Mid", "High"), ro["bands"].values(), strict=True):
+        n += with_ci(f"Band{k}", d["accuracy_without_penalty"]["ba"], d["accuracy_without_penalty"]["ci95"]) + with_ci(f"Band{k}Fall", d["fall"], d["fall_ci95"], f3) + [(f"Band{k}Pen", f2(d["accuracy"]["ba"]))]
+    n += [("InfPartLo", f2(inf["participant_left_out"][0])), ("InfPartHi", f2(inf["participant_left_out"][1])), ("InfVidLo", f2(inf["video_left_out"][0])), ("InfVidHi", f2(inf["video_left_out"][1])),
+          ("InfVideoMin", f2(min(inf["per_video"].values()))), ("InfVideoMax", f2(max(inf["per_video"].values()))), ("InfTop", f2(inf["without_best_five"])), ("InfAbove", pct(inf["share_above_half"])), ("InfBelow", pct(inf["share_below_half"]))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
     OUT.mkdir(exist_ok=True)
@@ -334,6 +354,14 @@ def main():
     table("shared_videos", ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule", " & \\multicolumn{2}{c}{Second viewing with counting task} & \\multicolumn{2}{c}{Second viewing attentive (Exp.~5)} \\\\",
                             "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}", "Video & participants & fall of ISC & participants & fall of ISC \\\\", "\\midrule"],
           [f"{titles[v]} (Exp.~{3 if v == 'task-stim03' else 2}) & {d['n'][0]} & {f3(d['distraction'])} & {d['n'][1]} & {f3(d['second_attentive'])} \\\\" for v, d in sh["per_video"].items()])
+
+    table("overlap", ["\\begin{tabular}{@{}llcccc@{}}", "\\toprule", "Experiment 2 & Experiment 3 & Age difference (years) & Same field of study & Identical answers (of 18) & Missing answers \\\\", "\\midrule"],
+          [f"{d['id_a'][3:]} & {d['id_b'][3:]} & {d['age_difference']} & {d['field']} & {d['identical']} & {d['missing']} \\\\" for d in tw["strongest"]])
+    labels = {"amplitude": "Amplitude T7$-$T8 ($\\mu$V)", "amplitude_t7": "Amplitude T7 ($\\mu$V)", "amplitude_t8": "Amplitude T8 ($\\mu$V)", "high": "Power 30--45 Hz, T7$-$T8 ($\\mu$V$^2$)"}
+    dist = lambda v: f"{v[1]:.1f} [{v[0]:.1f}, {v[2]:.1f}]"  # noqa: E731
+    table("muscle", ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule", "Measure & Attentive & Distracted & Ratio [95\\% CI] & $p$ & Accuracy alone [95\\% CI] & $\\rho$ with fall of ISC ($p$) \\\\", "\\midrule"],
+          [f"{labels[k]} & {dist(d['attentive_p5_p50_p95'])} & {dist(d['distracted_p5_p50_p95'])} & {full_ci(d['ratio'], d['ratio_ci95'])} & {pv(d['p'])} & {full_ci(d['accuracy_alone']['ba'], d['accuracy_alone']['ci95'])} & "
+           f"${f2(d['rho_with_fall']).replace('-0.', '-.')}$ ({f2(d['rho_p'])}) \\\\" for k, d in mu["measures"].items()])
 
     # participants and recordings actually analysed, counted from the ISC table itself
     isc = pd.read_csv(R / "bbbd_isc_bipolar.csv").query("montage == 'crosshead_T7T8'")

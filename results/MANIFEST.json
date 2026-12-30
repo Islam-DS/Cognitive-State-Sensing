@@ -454,6 +454,13 @@
   "commit": "5e43492+dirty",
   "written": "2026-12-28T16:44:23+00:00"
  },
+ "results/bbbd_robustness.json": {
+  "sha256": "d6bddb6e01664c915c21467916875d5de103de88ceef7e02bc74500f1e217575",
+  "bytes": 11820,
+  "writer": "exp65_robustness.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-30T15:27:45+00:00"
+ },
  "results/bbbd_selection.json": {
   "sha256": "bb686b45722868101060fbbbc9f50c8a8748361accb71dc32ad8a1443efd0e21",
   "bytes": 1603,
@@ -921,7 +928,7 @@
   "bytes": 3166,
   "writer": "check_numbers.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-29T00:12:33+00:00"
+  "written": "2026-12-30T15:33:04+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",
@@ -1064,11 +1071,11 @@
   "written": "2026-10-12T22:14:55+00:00"
  },
  "results/stew_partition_gap_summary.json": {
-  "sha256": "00842fefe76d5f47ec2d63f30ae9bdf38c715ffb0ab5b2d95509f76ec60c61de",
-  "bytes": 8103,
+  "sha256": "7a340efff1a258e221d5c6fe72cb15f553b45438788e32a704c2b85d8db95106",
+  "bytes": 8654,
   "writer": "exp05_stew_partition_gap.py",
-  "commit": "21bdd2d",
-  "written": "2026-10-12T22:14:54+00:00"
+  "commit": "5e43492+dirty",
+  "written": "2026-12-30T15:22:50+00:00"
  },
  "results/wearables_feasibility.json": {
   "sha256": "ba960c9956dafdc629ae0671ff514860a2070146ba8100c8aec324ddc7aaf2bb",

@@ -70,6 +70,18 @@ def unit_label_distribution(y, groups, conditions):
     return {int(k): int(v) for k, v in counts.items()}, len(units)
 
 
+def name_baselines(summary):
+    """The metrics call the share of the largest class "chance". For balanced accuracy chance is one over the number of classes, so both are stored under their own names."""
+    def rename(v):
+        if isinstance(v, dict):
+            return {"majority_class_prevalence" if k == "chance" else k: rename(w) for k, w in v.items()}
+        return [rename(w) for w in v] if isinstance(v, list) else v
+    out = rename(summary)
+    for f in out["framings"].values():
+        f["balanced_accuracy_chance"] = 1 / len(f["unit_label_distribution"])
+    return out
+
+
 def main():
     all_results = {}
     core_units = {}  # framing -> (loso_units, pooled_units), reused for the per-subject CSV
@@ -167,7 +179,7 @@ def main():
         "framing_effect_pooled_core": framing_effect,
     }
     json_path = RESULTS_DIR / "stew_partition_gap_summary.json"
-    rio.write_json(json_path, summary)
+    rio.write_json(json_path, name_baselines(summary))
     print(f"\nwrote {json_path}")
 
     # per-subject CSV, core LOSO vs pooled, both framings

@@ -36,7 +36,7 @@ all four experiments, \nNSubjMem{} participants, viewings followed by the quiz. 
 
 The release numbers participants separately in each experiment and does not say whether anyone took part in more than one. We treated them as different people. This is an assumption. We compared age, sex, field of
 study and questionnaire answers between experiments. No pair matched in all of them, but this cannot rule out overlap. No reference mixes experiments. The threshold is fitted on Experiments~2 and~3 together, so an overlap between
-these two would matter most.
+these two would matter most; Section~S2 repeats the analysis so that it cannot matter. The numbers of participants in this paper count participant numbers of the release, not verified individuals.
 
 \begin{table}[ht]
 \centering
@@ -128,8 +128,8 @@ plan was fixed on Experiment~2 before Experiments~3 to~5 were loaded, with the l
 was a secondary signal in that plan. It became the main signal for attention after the results were seen: with the local pairs, the fall of ISC under distraction could not be told apart from its
 fall in the second attentive viewing of Experiment~5 ($p = \nRepOneP{}$, with the reference used at that stage), and with two ears it could. The quiz relation, the primary test, is reported for both. Later reviews changed the reference and added the two comparisons with trained decoders to the main family, which grew from nine to eleven tests. The three planned tests on external data and eye tracking
 (in-ear matching, around-ear speaker with ten minutes, gain over eye tracking) were fixed before their results were computed. The five follow-up tests (order matching,
-thirty minutes of around-ear EEG, comparison with the Riemannian decoder against a margin, headband delays, tuned ear-level classifier) were planned after seeing the first external results. All other $p$ values, including
-Tables~\ref{tab:paired} and~\ref{tab:study}, are exploratory and uncorrected.
+thirty minutes of around-ear EEG, comparison with the Riemannian decoder against a margin, headband delays, tuned classifier near the ears) were planned after seeing the first external results. All other $p$ values, including
+Tables~\ref{tab:paired}, \ref{tab:study} and~\ref{tab:muscle}, are exploratory and uncorrected.
 
 \begin{table}[ht]
 \centering
@@ -148,6 +148,7 @@ Step & Analyses & Known & Status \\
 6 & Order matching, thirty minutes, margins, headband delays, tuned ear classifier & steps 1--5 & follow-up \\
 7 & Source studies, paired differences, signal chosen in the folds and its permutation test and bootstrap, no beamforming & steps 1--6 & exploratory, in review \\
 8 & Notch filters, EEG only, five candidate signals, shared videos, ordinary accuracy & steps 1--7 & exploratory, in review \\
+9 & All ear signals for the fall of ISC, participants in two experiments, muscle activity, frequency bands, influence & steps 1--8 & exploratory, in review \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -234,10 +235,11 @@ the tuned classifier of Section~S3.
 
 ISC fell by \nOneDropDis{} with the counting task and by \nOneDropRep{} in the second attentive viewing of Experiment~5 with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
 \nAttDiffTwo{} and \nRepDrop{} with two ears. We tested the largest of the three standardised differences against its distribution when participants were randomly assigned to the two groups (10000
-permutations). This corrects for choosing among the three signals and gave an exploratory $p$ of \nSelP{}. It is not corrected for the other main tests; the Holm-corrected
-value in the main text ($p = \nRepExcessHolm{}$) covers those tests but not the choice of signal. The permutation assumes that participants are exchangeable between the two groups. The
-groups correspond to different experiments, with different sets of videos and with known quiz questions and payment in the second viewing of Experiment~5, and were not randomly assigned. The $p$ value
-therefore does not establish a causal effect of attention.
+permutations). This corrects for choosing among the three signals that were compared when the choice was made, and gave $p = \nSelP{}$. The two other ear signals had been computed for the quiz relation and the accuracy, not for this comparison, but their results were known. With them
+the correction covers every ear signal we ever computed and gives $p = \nSelFiveP{}$; with the 64-channel average as a sixth, \nSelSixP{}. The Holm-corrected value in Table~\ref{tab:tests} ($p = \nRepExcessHolm{}$) covers the other main tests but not the choice of signal. To cover both,
+we put the value for five signals in the place of the raw one in the main family and applied Holm's correction again, which gives $p = \nSelJoint{}$, the value in the main text. It is the largest $p$ in the family, so Holm's correction leaves it unchanged. All of these are exploratory. The permutation assumes that participants are exchangeable between the two groups. The
+groups correspond to different experiments, with different sets of videos and with known quiz questions and payment in the second viewing of Experiment~5, and were not randomly assigned. No $p$ value of this comparison
+therefore establishes a causal effect of attention.
 
 \paragraph{Paired comparisons.} Table~\ref{tab:paired} gives the difference between two-ear ISC and every other method in the same participants.
 We compare these differences, not whether separate intervals overlap.
@@ -291,6 +293,46 @@ same, equally loud presentation. Accuracy from thirty minutes was \nOmniAny{} (\
 (\nOmniOtherLo{}--\nOmniOtherHi{}, $p = \nOmniOtherP{}$) with references from the other study and \nOmniSame{} (\nOmniSameLo{}--\nOmniSameHi{}, $p = \nOmniSameP{}$) with references from the own study only. The last analysis has
 the fewest references, but we did not establish that this is why it is lower. These $p$ values are uncorrected, and the analysis is exploratory.
 
+\paragraph{Participants in two experiments.} Experiments~2 and~3 give \nOvTotal{} pairs of participants across experiments, of which \nOvPairs{} have the same sex and an age within one year. Table~\ref{tab:overlap} lists the ten pairs with the most identical answers in the 18 questions of the
+attention questionnaire (ASRS). The highest number was \nOvSame{}, and no answer was missing in these pairs. A person can answer differently on another day, so this makes an overlap unlikely in no more than a rough sense. We therefore made the result independent of it. When the threshold and the
+centring used only the test participant's own experiment, as the references always do, accuracy was \nOwn{} (\nOwnLo{}--\nOwnHi{}; Experiment~2 \nOwnA{}, Experiment~3 \nOwnB{}). With the signal also chosen inside the own experiment, it was \nOwnNest{} (\nOwnNestLo{}--\nOwnNestHi{}), and two ears were chosen for \nOwnNestTwo{} of
+\nNSubjAtt{} participants. When only the plausible matches of the test participant were removed from the training data (median \nOvMedian{}, at most \nOvMax{} participants), accuracy was \nRem{} (\nRemLo{}--\nRemHi{}).
+
+The first of these values is lower than the main result. After seeing it, we checked the threshold. It is a logistic regression with the default penalty of scikit-learn on scores that are small numbers, so the penalty moves the threshold more when there is less training data. Without a penalty, accuracy was
+\nFreeOwn{} (\nFreeOwnLo{}--\nFreeOwnHi{}) with the own experiment, \nFreeRem{} with the matches removed and \nFreeAll{} (\nFreeAllLo{}--\nFreeAllHi{}) with both experiments. The paper keeps the default setting. Within the viewing conditions, an overlap of participants thus does not explain the result. The comparisons between
+experiments and the quiz relation over all four experiments still assume different people.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The ten most similar pairs of participants of Experiments~2 and~3, among pairs of the same sex with an age within one year. Numbers are those of the release.}
+\label{tab:overlap}
+\resizebox{\linewidth}{!}{\input{tables/overlap}}
+\end{table}
+
+\paragraph{Muscle activity and movement.} T7 and T8 lie over the temporal muscles, and the dataset has no separate measure of muscle activity. Table~\ref{tab:muscle} compares the two viewings. Amplitude is the robust standard deviation between 1 and 45~Hz. Power from 30 to 45~Hz stands for muscle activity, which is strong at
+these frequencies. This power did not differ ($p = \nHighP{}$) and did not classify the viewings when it replaced ISC (accuracy \nHighAlone{}). The amplitude of T7$-$T8 was \nAmpLess{}\% lower in the second viewing ($p = \nAmpP{}$) and by itself gave \nAmpAlone{} (\nAmpAloneLo{}--\nAmpAloneHi{}), a little above chance and well below ISC. Neither
+change was related to the fall of ISC across participants. ISC is a correlation, so the size of the signal does not enter it directly.
+
+We also excluded noisy recordings by two rules that do not use the condition. Rule~1 removes recordings with either measure more than three robust standard deviations above the median of the experiment (\nExARec{} recordings, \nExAAtt{} attentive and \nExADis{} distracted). Accuracy was then \nExA{} (\nExALo{}--\nExAHi{}, $n = \nExAN{}$). Rule~2 removes the
+highest tenth of either measure (\nExBRec{} recordings, \nExBAtt{} and \nExBDis{}). Accuracy was \nExB{} (\nExBLo{}--\nExBHi{}, $n = \nExBN{}$). The main analysis keeps all recordings. These checks do not exclude muscle activity below 16~Hz or shared movements, for example nodding or a change of posture at the same moment of a video.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Size of the ear signal in the first and second viewing (Experiments~2 and~3, $n = \nNSubjAtt{}$). Attentive and distracted: median [5th, 95th percentile] of the recordings. Ratio: second to first viewing, geometric mean over participants, with two-sided Wilcoxon tests. Accuracy
+alone: the measure replaces ISC in the classifier. $\rho$: Spearman correlation of the change with the fall of ISC across participants. All $p$ values are uncorrected.}
+\label{tab:muscle}
+\resizebox{\linewidth}{!}{\input{tables/muscle}}
+\end{table}
+
+\paragraph{Frequency bands.} Filtered to 1--4~Hz, the two-ear signal gave an accuracy of \nBandLow{} (\nBandLowLo{}--\nBandLowHi{}) and a fall of ISC of \nBandLowFall{} (\nBandLowFallLo{}--\nBandLowFallHi{}). At 4--8~Hz these were \nBandMid{} (\nBandMidLo{}--\nBandMidHi{}) and \nBandMidFall{} ($\nBandMidFallLo{}$ to \nBandMidFallHi{}), at
+8--13~Hz \nBandHigh{} (\nBandHighLo{}--\nBandHighHi{}) and \nBandHighFall{} ($\nBandHighFallLo{}$ to \nBandHighFallHi{}). These accuracies are without the penalty described above. With it, they were \nBandLowPen{}, \nBandMidPen{} and \nBandHighPen{}. The result thus rests on the slowest part of the signal, where
+responses to a video are strong but where slow movements would also appear.
+
+\paragraph{Influence of single participants and videos.} Leaving out any one participant from the average moved the accuracy only between \nInfPartLo{} and \nInfPartHi{}, leaving out any one video between \nInfVidLo{} and \nInfVidHi{}. Without the five participants with the highest accuracy it was \nInfTop{}. Accuracy was above one half
+for \nInfAbove{}\% of participants and below it for \nInfBelow{}\%. It differed between videos, from \nInfVideoMin{} to \nInfVideoMax{}.
+
 \section{Additional and negative results}
 
 \paragraph{Ear-SAAD by kind of electrode.} Table~\ref{tab:saad} separates the three kinds of electrodes, which were recorded at the same time in the same people.
@@ -329,7 +371,7 @@ after estimating each viewer's transmission delay on other videos ($p = \nEduLag
 $\nEduRho{}$ ($p = \nEduRhoP{}$) before and $\nEduLagRho{}$ ($p = \nEduLagRhoP{}$) after this step. Without a detectable shared signal, we do not interpret it.
 Uncertain timing of the wireless samples is a possible reason. The method is thus not validated for consumer headbands.
 
-\paragraph{Tuned ear-level classifier (BBBD, $n = \nNSubjAtt{}$).} We searched \nTiConfigs{} configurations inside the training participants
+\paragraph{Tuned classifier near the ears (BBBD, $n = \nNSubjAtt{}$).} We searched \nTiConfigs{} configurations inside the training participants
 (ISC by frequency band, five derivations near the ears, statistics of 30-s windows; logistic regression or support vector machine).
 Accuracy was \nTiBa{} (\nTiBaLo{}--\nTiBaHi{}) against \nTiSingle{} for the single two-ear score on the same draws. The gain,
 \nTiDiff{} ($\nTiDiffLo{}$ to $\nTiDiffHi{}$), was not significant ($p = \nTiRawP{}$, corrected \nTiHolm{}), so we do not treat the tuning as an improvement.

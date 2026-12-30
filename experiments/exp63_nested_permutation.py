@@ -227,7 +227,7 @@ class Sorted(First):
 def check(groups, ids, part, y, Gs):
     """The fast accuracies equal those of exp47, with and without an absent participant, in true and swapped labels.
     scikit-learn's default tolerance stops short of the optimum when the labels are swapped, so it is tightened here."""
-    exp47.LogisticRegression = lambda: LogisticRegression(tol=1e-10, max_iter=10000)
+    exp47.LogisticRegression = lambda C: LogisticRegression(C=C, tol=1e-10, max_iter=10000)
     worst = 0.0
     for seed in (None, 1, 2):
         swap = np.zeros(len(ids), bool) if seed is None else np.random.default_rng(seed).random(len(ids)) < 0.5

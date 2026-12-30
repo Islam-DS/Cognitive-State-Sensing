@@ -214,3 +214,27 @@ the main pipeline whatever the others give.
 Changed on the same day, before any permutation result of this section had been seen: the permutation tests of items 1 and 3 use 2000 instead of 10000 permutations, because of
 computing time. The smallest possible p is then 1/2001. For item 4 the interval of the difference with equal weight per video resamples participants with all their videos.
 Added: accuracy with EEG only is also tested with the nested choice of signal.
+
+## 12. Eighth round, written 2026-12-30 after all results of Sections 1 to 11 were known
+
+Prompted by review (exp65). All exploratory. Settings are fixed here before any of these results was computed, and every result is reported.
+
+1. **Fall of ISC, complete choice of signals.** The test of the larger fall under the counting task was corrected for three derivations. It is repeated with the largest standardised Mann-Whitney
+   statistic over the five ear signals ever computed (the three pairs, T7 and T8 averaged, six channels averaged) and over six (with the 64-channel average), all against the
+   attentive reference, 10000 permutations of the group. The adjusted p over five then replaces the raw p of this test in the main family of 11, and Holm is applied again, so that one value covers both the choice of signal and the
+   family. None of this makes the groups comparable.
+2. **Participants in two experiments.** (a) The pairs of Experiments 2 and 3 with the same sex and an age within one year are ranked by the number of identical answers in the questionnaire; the strongest ten are listed, with missing
+   answers. (b) The accuracy is repeated with everything taken from the test participant's own experiment (threshold and centring; references already are). Someone in both experiments could then not reach the training data.
+   The nested choice of signal is repeated in the same way. (c) The accuracy is repeated with all training participants of the other experiment removed who have the test participant's sex and an age within one year.
+3. **Muscle and movement.** From the raw two-ear signal: robust standard deviation (1.4826 times the median absolute deviation, 1 to 45 Hz) and power from 30 to 45 Hz, which is a proxy for muscle activity. (a) Both are compared between viewings
+   (log ratio by participant, Wilcoxon). (b) Each is used alone as the score of the classifier, centred per video, leave-one-participant-out. (c) Spearman correlation across participants between the
+   change of each measure and the change of ISC. (d) Recordings are excluded without looking at the condition, and references are rebuilt: rule 1, either measure more than 3 robust standard deviations above the median of its experiment, on the
+   log scale; rule 2, the highest tenth of either measure in its experiment.
+4. **Frequency bands.** Accuracy with the two-ear signal filtered to 1 to 4, 4 to 8 and 8 to 13 Hz.
+5. **Influence.** Range of the accuracy when one participant or one video is left out of the average; accuracy after removing the five participants with the highest values; share of participants above one half.
+
+The robust standard deviation is also described for T7 and T8 alone. Accuracies average 100 draws of the omitted reference viewer, as in the paper. A participant who loses all recordings of one condition under 3(d) is left out of that accuracy.
+
+Added after the results of items 1 to 5 had been seen: training on the own experiment only gave .69 instead of .72, and the bands above 4 Hz gave exactly .50. The threshold is a logistic regression with
+scikit-learn's default L2 penalty on scores that are not standardised, so the penalty weighs more with fewer recordings and with smaller values of ISC. The accuracies of items 2 and 4 and the main accuracy are therefore repeated without
+a penalty (C = 10^6). The main pipeline keeps the default setting whatever this shows.

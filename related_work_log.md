@@ -2817,3 +2817,9 @@ readme read.
 **Leng, Z., Eyal, E., Shi, Y., Liu, Y., & He, J. (2026). EduGage Dataset.** figshare. DOI: 10.6084/m9.figshare.32145994.v9. Verification: figshare record and the README of the release.
 
 **Barachant, A., Bonnet, S., Congedo, M., & Jutten, C. (2012). Multiclass Brain–Computer Interface Classification by Riemannian Geometry.** *IEEE Transactions on Biomedical Engineering*, 59(4), 920–928. DOI: 10.1109/TBME.2011.2172210. Verification: DOI metadata.
+
+**Tserendondog, T., Gotov, B.-E., Luvsansambuu, U., Pae, D.-S., & Park, H. (2026). Neural synchrony and attention dynamics during naturalistic video viewing: a gender comparison using EEG and deep learning approaches.** *Biomedical Signal Processing and Control*, 119, 109763. DOI: 10.1016/j.bspc.2026.109763. 74 adults, one silent video of 117 s, 14 channels; compares ISC between men and women. No test of attention to teaching material and no classification of new people. Verification: Crossref record and abstract (OpenAlex), 2026-12-30; full text not read.
+
+**Wilroth, J., Keding, O., Skoglund, M. A., Sandsten, M., Enqvist, M., & Alickovic, E. (2026). Neural tracking of sustained attention, attention switching, and natural conversation in audiovisual environments using wearable EEG.** *European Journal of Neuroscience*, 63(9), e70538. DOI: 10.1111/ejn.70538. 24 listeners, 44 scalp and 20 cEEGrid electrodes; scalp classification 55 to 70%, weaker results around the ear. Verification: Crossref record with abstract and arXiv 2601.15097, 2026-12-30.
+
+Rathnayake et al. (2026), entry above: abstract read again on 2026-12-30 (OpenAlex). 30 participants of BBBD Experiment 2, video stim01 only, 4-s windows with 2-s overlap, 15 band-power features from frontal, parietal and occipital regions, leave-one-subject-out; SVM accuracy .6027 on windows.

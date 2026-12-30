@@ -15,7 +15,7 @@ Written by `python experiments/exp42_bbbd_paper.py` from the result files. The p
 | ISC difference, two ears | ISC equal in both viewings | Wilcoxon signed-rank, participants | -- | 6.517e-10 | 6.517e-09 | signal chosen after results |
 | ISC difference, 64-channel average | ISC equal in both viewings | Wilcoxon signed-rank, participants | -- | 9.253e-10 | 8.328e-09 | secondary in plan |
 | ISC difference, CorrCA | ISC equal in both viewings | Wilcoxon signed-rank, participants | -- | 3.733e-10 | 4.106e-09 | benchmark, added |
-| Fall of ISC, counting task against second attentive viewing | same fall in both groups | Mann-Whitney, participants | -- | 0.008986 | 0.01891 | signal chosen after results |
+| Fall of ISC, counting task against second attentive viewing | same fall in both groups | Mann-Whitney, participants | -- | 0.008986 | 0.01891 | exploratory; signal chosen after results |
 | Two-ear ISC against boosted trees | equal accuracy | Wilcoxon signed-rank, participants | -- | 4.372e-05 | 0.0002623 | added in review |
 | Two-ear ISC against EEGNet | equal accuracy | Wilcoxon signed-rank, participants | -- | 3.809e-07 | 2.666e-06 | added in review |
 
@@ -35,7 +35,7 @@ Written by `python experiments/exp42_bbbd_paper.py` from the result files. The p
 | Attended speaker, 30 min | accuracy at chance | attended side permuted across listeners | 5000 | 0.0007998 | 0.003999 | same listeners as 10 min |
 | Margin, Riemannian decoder | loss at least the margin | one-sided Wilcoxon | -- | 0.001706 | 0.006824 | margin set post hoc |
 | Headband signal after delay estimation | ISC equal to time-shifted ISC | Wilcoxon signed-rank, participants | -- | 0.8209 | 0.8209 | after first external results |
-| Tuned ear-level classifier | no gain | Wilcoxon signed-rank, participants | -- | 0.2137 | 0.4274 | after first external results |
+| Tuned classifier near the ears | no gain | Wilcoxon signed-rank, participants | -- | 0.2137 | 0.4274 | after first external results |
 
 ## Exploratory, no correction across tests
 
@@ -47,6 +47,10 @@ Written by `python experiments/exp42_bbbd_paper.py` from the result files. The p
 | Same, no notch filter | conditions exchangeable | as above | 2000 | 0.0004998 | -- | in review |
 | Same, EEG only, all recordings | conditions exchangeable | as above | 2000 | 0.0004998 | -- | in review |
 | Fall of ISC, counting task against second attentive viewing, corrected for three signals | groups exchangeable | largest Mann-Whitney statistic, group permuted | 10000 | 0.0197 | -- | groups not randomised |
+| Same, corrected for five signals | groups exchangeable | as above | 10000 | 0.0248 | -- | groups not randomised |
+| Same, corrected for six signals | groups exchangeable | as above | 10000 | 0.0303 | -- | groups not randomised |
+| Amplitude T7-T8, second against first viewing | equal in both viewings | Wilcoxon signed-rank, participants | -- | 0.001918 | -- | in review |
+| Power 30 to 45 Hz, second against first viewing | equal in both viewings | Wilcoxon signed-rank, participants | -- | 0.502 | -- | in review |
 | Same fall, three shared videos | same fall in both groups | Mann-Whitney, participants | -- | 0.4352 | -- | in review |
 | Order-matched accuracy, three shared videos | accuracy at chance | group permuted across participants | 1000 | 0.7443 | -- | in review |
 | Second against first viewing called distracted, Experiment 5 | equal shares | Wilcoxon signed-rank, participants | -- | 0.000563 | -- | planned control |

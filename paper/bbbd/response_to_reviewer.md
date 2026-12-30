@@ -452,3 +452,45 @@ weakens the paper: on the three videos that both groups had watched, distracted 
 the shared videos and in the opposite direction for the third. Averaged over participants it was not significant; with equal weight per video its interval excluded zero. We report both.
 
 **Not rerun.** Following Part 8 of the report, CorrCA, EEGNet, the Riemannian decoder, gaze and the external datasets were not recomputed. docs/bbbd_reproducibility.md lists what was and was not rerun.
+
+# Response to Reviewer 2, thirteenth round
+
+We thank the reviewer for the careful reading. All comments are addressed. The new analyses are in exp65 and follow a plan written before the run (Section 12 of docs/bbbd_upgrade_plan.md). One check was added after a result had been seen and is marked as such.
+
+**1. The p values .019 and .020.** We agree that neither covered both sources of selection.
+- *Why three signals.* These were the bipolar signals compared when the choice was made. The other two ear signals (T7 and T8 averaged, six channels averaged) had been computed for the quiz relation and for accuracy, not for this comparison, but their results were known. We therefore now correct for all five. This gives p = .025, and .030 with the 64-channel average as a sixth signal.
+- *Joint correction.* With the value for five signals in the place of the raw one, Holm's correction over the main family gives p = .025. This is the only value left in the main text. The values .019 and .020 are in the supplement, each with what it covers and what it does not.
+- *Status.* The comparison is now called exploratory in the methods, in Table 2 and in Table S3. The results section presents .061 against .032 as a description of a difference between experiments, "not as evidence of an effect of attention", and says that no correction can repair the design. The test stays in the family of 11, because removing it now would make the correction of the other tests milder.
+
+**2. Participants in two experiments.** Table S8 lists the ten most similar pairs, with missing answers (none). The highest number of identical answers is 11 of 18. We then made the result independent of the question.
+- With threshold and centring from the test participant's own experiment only, accuracy is .69 (.65 to .74), against .72. With the signal also chosen there, it is .69, and two ears are chosen for 56 of 57 participants.
+- With all plausible matches of the test participant removed from the training data (up to 12 people), it is .72.
+- The lower value made us look at the threshold (added after the result). The default penalty of the logistic regression weighs more with less data. Without it, accuracy is .73 with the own experiment and .73 with both.
+
+The text now says that the test assumes separate cohorts, that the numbers count participant numbers and not verified individuals, and that the comparisons between experiments and the quiz relation still rest on this assumption.
+
+**3. Muscle and movement.** All four suggested checks were made (Table S9 and Supplement S2).
+- *Amplitude.* T7 and T8 alone did not differ between viewings. The amplitude of T7-T8 was 6% lower in the second viewing (p = .002) and gives an accuracy of .55 by itself. Power from 30 to 45 Hz did not differ and gives .49.
+- *Noisy recordings.* Two rules that ignore the condition removed 14 and 82 recordings. Accuracy was .76 both times. The main analysis keeps all recordings.
+- *Bands.* 1 to 4 Hz gives .69. 4 to 8 Hz (.52) and 8 to 13 Hz (.47) are not above chance.
+- *Influence.* Leaving out one participant or one video moves the average between .71 and .74. Accuracy differs between videos, from .47 to .86.
+
+A new limitation says that muscle activity and head movement were not recorded separately and cannot be excluded. The result rests on frequencies below 4 Hz, where slow movements would also appear; the paper says so.
+
+**4. Loudness in ds004015.** The methods now separate the blocks of the test listeners (equal levels) from the reference recordings, some of which were heard with beamforming, and announce the analysis without them.
+
+**5. Literature.** A new paragraph compares our work with Rathnayake et al. (2026): same dataset, 30 participants and one video, trained band-power features, windows of 4 s. It says that the accuracies must not be compared directly and that both studies share the confounded design. We call our work an extension from trained spectral decoding to a reference-based signal next to the ears. Tserendondog et al. (2026) and
+Wilroth et al. (2026) are discussed as related but different questions. For Rathnayake et al. and Tserendondog et al. we had access to the abstracts only.
+
+**6. Editorial points.**
+
+| Point | Change |
+|---|---|
+| Caption of Figure 2 | "The shaded band shows the 95% confidence interval of the proposed method" |
+| Error of 29% | Now "Even with whole videos, 29% of the 596 recordings are classified wrongly" |
+| "Ear-level", "ear-EEG" | Subtitle "Ear-adjacent neural synchrony during educational video viewing"; keywords "ear-adjacent EEG" and "around-ear EEG" |
+| STEW result file | `majority_class_prevalence` (.467) and `balanced_accuracy_chance` (.333) |
+| Tags | README and reproducibility report both name `bbbd-submission-v7`; the report lists all earlier tags with commit and date. `bbbd-submission-v1` is the version of 5 December |
+| AI statement | It names the system that was used for the analyses, the code, the literature search, the figures and the text. The author checks it for completeness before submission |
+
+**7. Reproducibility.** Source, PDFs, result files, manifest and change log are in one tagged commit. The report states what was rerun for this round.

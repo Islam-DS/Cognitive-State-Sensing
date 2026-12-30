@@ -1,5 +1,16 @@
 # Change log of the manuscript
 
+## 2026-12-30, thirteenth review round (tag bbbd-submission-v7)
+
+- The larger fall of ISC under the counting task is reported as an exploratory description. Its p value covers the choice among all five ear signals and the main family together (.025); the values .019 and .020 are only in the supplement.
+- New analyses (exp65, plan Section 12): participants who might be in two experiments, muscle activity and noisy recordings, frequency bands, influence of single participants and videos. New Tables S8 and S9; the Ear-SAAD table is now Table S10.
+- Training on the own experiment only gives .69; the loss comes from the penalty of the threshold (.73 without it). Both are reported.
+- Related work: detailed comparison with Rathnayake et al. 2026; Tserendondog et al. 2026 and Wilroth et al. 2026 added.
+- Methods separate the test blocks of ds004015 from the reference recordings heard with beamforming.
+- Subtitle and keywords say "ear-adjacent". Caption of Figure 2 completed. The error rate of 29% is stated to refer to whole videos.
+- The results ledger now holds 144 values.
+- STEW result file: `chance` renamed `majority_class_prevalence`, `balanced_accuracy_chance` added.
+
 ## 2026-12-29, twelfth review round (full audit)
 
 Corrected errors

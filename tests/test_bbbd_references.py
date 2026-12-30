@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
-from exp47_bbbd_foldwise import members  # noqa: E402
+from exp47_bbbd_foldwise import fold_hits, members  # noqa: E402
 from exp61_revision import assign  # noqa: E402
 from exp63_nested_permutation import nested  # noqa: E402
 
@@ -56,4 +56,15 @@ for _ in range(5):
             z[v][:, part[v] == t] = 5 * rng.standard_normal((z[v].shape[0], 2, 200))
     swapped = tuple(np.where(p == t, 1 - k, k) for p, k in zip(part, y))
     assert nested([tuple(map(gram, z)) for z in Z], part, swapped, np.ones(n))[1][t] == before[t], "the test participant changed the choice of signal"
+# with training limited to the own experiment, or with a participant dropped, the other recordings must not matter
+def experiment(e, seed):
+    z = np.random.default_rng(seed).standard_normal((1, 16, 300)) + np.tile([1.0, 0.3], 8)[None, :, None] * np.sin(np.arange(300) / 7)
+    return {"exp": e, "orig": np.repeat([f"e{e}-{i}" for i in range(8)], 2), "sub": np.repeat([f"e{e}-{i}" for i in range(8)], 2), "ses": np.tile(["ses-01", "ses-02"], 8), "G": gram(z)[None]}
+
+
+np.seterr(invalid="ignore")  # a video whose viewers are all dropped has no mean
+a, b = ({(2, "v"): experiment(2, 1), (3, "w"): experiment(3, s)} for s in (2, 3))
+for kw in ({"within": True}, {"drop": {f"e2-{i}": [f"e3-{j}" for j in range(8)] for i in range(8)}}):
+    x, z = (h[h["sub"].str.startswith("e2")].reset_index(drop=True) for h in (fold_hits(q, **kw) for q in (a, b)))
+    assert x.equals(z), "another experiment entered the training data"
 print("references exclude the held-out participant, own recordings and, where stated, the own study; the choice of signal ignores the test participant")

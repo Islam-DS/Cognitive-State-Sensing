@@ -19,6 +19,17 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, viewing conditions | Recordings classified | 596 | 596 | 596 (`bbbd_preprocessing.json: raw_error/n_recordings`) | 596 |
 | BBBD, viewing conditions | Mixed reference | .68 | not quoted | 0.684795 (`bbbd_foldwise.json: unlabelled_reference/isc_loso_ba`) | .68 |
 | BBBD, viewing conditions | One ear | .62 | .62 | 0.616228 (`bbbd_foldwise.json: one_ear/isc_loso_ba`) | .62 |
+| BBBD, viewing conditions | Own experiment only, accuracy | .69 | .69 | 0.691899 (`bbbd_robustness.json: two_experiments/own_experiment_only/ba`) | .69 |
+| BBBD, viewing conditions | Own experiment only, lower limit | .65 | .65 | 0.645527 (`bbbd_robustness.json: two_experiments/own_experiment_only/ci95/0`) | .65 |
+| BBBD, viewing conditions | Own experiment only, upper limit | .74 | .74 | 0.7412 (`bbbd_robustness.json: two_experiments/own_experiment_only/ci95/1`) | .74 |
+| BBBD, viewing conditions | Own experiment only, no penalty | .73 | .73 | 0.725222 (`bbbd_robustness.json: two_experiments/without_penalty/own_experiment_only/ba`) | .73 |
+| BBBD, viewing conditions | Matched participants removed | not quoted | .72 | 0.723292 (`bbbd_robustness.json: two_experiments/matched_participants_removed/ba`) | .72 |
+| BBBD, viewing conditions | Amplitude alone | .55 | .55 | 0.55117 (`bbbd_robustness.json: muscle/measures/amplitude/accuracy_alone/ba`) | .55 |
+| BBBD, viewing conditions | 30 to 45 Hz power alone | .49 | .49 | 0.488158 (`bbbd_robustness.json: muscle/measures/high/accuracy_alone/ba`) | .49 |
+| BBBD, viewing conditions | Noisy recordings excluded, rule 1 | .76 | .76 | 0.755272 (`bbbd_robustness.json: muscle/excluded/three_robust_sd/accuracy/ba`) | .76 |
+| BBBD, viewing conditions | Noisy recordings excluded, rule 2 | .76 | .76 | 0.758819 (`bbbd_robustness.json: muscle/excluded/highest_tenth/accuracy/ba`) | .76 |
+| BBBD, viewing conditions | Fall of ISC, five signals, p | not quoted | .025 | 0.0247975 (`bbbd_robustness.json: selection/p_adjusted_five`) | .025 |
+| BBBD, viewing conditions | Fall of ISC, six signals, p | not quoted | .030 | 0.030297 (`bbbd_robustness.json: selection/p_adjusted_six`) | .030 |
 | BBBD, viewing order | Order-matched accuracy | .58 | not quoted | 0.578758 (`bbbd_followup.json: order_matched/ba`) | .58 |
 | BBBD, viewing order | lower limit | .51 | not quoted | 0.508056 (`bbbd_followup.json: order_matched/ci95/0`) | .51 |
 | BBBD, viewing order | upper limit | .65 | not quoted | 0.649715 (`bbbd_followup.json: order_matched/ci95/1`) | .65 |
@@ -38,7 +49,7 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, choice of signal | Accuracy, chosen by inner accuracy | .72 | .72 | 0.721164 (`bbbd_selection.json: inner_accuracy/ba`) | .72 |
 | BBBD, choice of signal | Folds that chose two ears | 57 | 57 | 57 (`bbbd_selection.json: inner_accuracy/chosen/two ears, T7-T8`) | 57 |
 | BBBD, choice of signal | Accuracy, chosen by excess over repetition | not quoted | .72 | 0.721164 (`bbbd_selection.json: excess_over_repetition/ba`) | .72 |
-| BBBD, choice of signal | Distraction over repetition, selection-adjusted p | .020 | .020 | 0.019698 (`bbbd_selection.json: distraction_over_repetition/p_adjusted_for_selection`) | .020 |
+| BBBD, choice of signal | Distraction over repetition, selection-adjusted p | not quoted | .020 | 0.019698 (`bbbd_selection.json: distraction_over_repetition/p_adjusted_for_selection`) | .020 |
 | BBBD, choice of signal | Accuracy, permutation p with the choice repeated | 1 \times 10^{-4} | 1 \times 10^{-4} | 9.999e-05 (`bbbd_nested_permutation.json: nested/p_permutation`) | 1 \times 10^{-4} |
 | BBBD, choice of signal | Nested accuracy, cluster interval, low | .64 | .64 | 0.644877 (`bbbd_nested_permutation.json: cluster_bootstrap/nested_ci95/0`) | .64 |
 | BBBD, choice of signal | Nested accuracy, cluster interval, high | .78 | .78 | 0.777238 (`bbbd_nested_permutation.json: cluster_bootstrap/nested_ci95/1`) | .78 |
@@ -122,7 +133,7 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | SEED-VIG and STEW | STEW rating, new people | .55 | not quoted | 0.551401 (`stew_partition_gap_summary.json: framings/rating/loso/balanced_accuracy`) | .55 |
 | SEED-VIG and STEW | STEW rating, known people | 1.00 | 1.00 | 1 (`stew_partition_gap_summary.json: framings/rating/pooled/balanced_accuracy`) | 1.00 |
 | SEED-VIG and STEW | STEW rating, ordinary accuracy, new people | .61 | not quoted | 0.611111 (`stew_partition_gap_summary.json: framings/rating/loso/accuracy`) | .61 |
-| SEED-VIG and STEW | STEW rating, share of the largest class | .47 | not quoted | 0.466667 (`stew_partition_gap_summary.json: framings/rating/chance`) | .47 |
+| SEED-VIG and STEW | STEW rating, share of the largest class | .47 | not quoted | 0.466667 (`stew_partition_gap_summary.json: framings/rating/majority_class_prevalence`) | .47 |
 | Holm, planned family of 3 | in-ear/p_permutation | .052 | .052 | 0.0515948 (`from ear_saad.json`) | .052 |
 | Holm, planned family of 3 | p_permutation | .052 | not quoted | 0.0515948 (`from ceegrid.json`) | .052 |
 | Holm, planned family of 3 | both_minus_eyes/p | .918 | not quoted | 0.917632 (`from bbbd_eyes.json`) | .918 |
@@ -134,6 +145,6 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Holm, main family of 11 | memory/unilateral_T7TP7_T8TP8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | memory/crosshead_T7T8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | eog/diff_wilcoxon_p | 7 \times 10^{-9} | not quoted | 6.51661e-09 (`from bbbd_reference.json`) | 7 \times 10^{-9} |
-| Holm, main family of 11 | two_ear_repeat_mannwhitney_p | .019 | .019 | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
+| Holm, main family of 11 | two_ear_repeat_mannwhitney_p | not quoted | .019 | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
 | Holm, main family of 11 | paired/trees/p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.000262321 (`from bbbd_revision.json`) | 3 \times 10^{-4} |
 | Holm, main family of 11 | paired/eegnet/p | 3 \times 10^{-6} | 3 \times 10^{-6} | 2.66622e-06 (`from bbbd_revision.json`) | 3 \times 10^{-6} |

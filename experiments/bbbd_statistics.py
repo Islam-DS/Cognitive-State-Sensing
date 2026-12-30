@@ -12,14 +12,14 @@ WILCOXON, SWAP = "Wilcoxon signed-rank, participants", "conditions swapped withi
 def tests(js, family):
     """Name, null hypothesis, procedure, resamples, p, status; one list per family (None: uncorrected)."""
     fw, sel, nest, fu, rv, ref = (js(f"bbbd_{k}.json") for k in ("foldwise", "selection", "nested_permutation", "followup", "revision", "reference"))
-    ey, co, ti, pre, pn, om = (js(f"bbbd_{k}.json") for k in ("eyes", "controls", "tuned_isc", "preprocessing", "preprocessing_nested", "omnidirectional"))
+    ey, co, ti, pre, pn, om, ro = (js(f"bbbd_{k}.json") for k in ("eyes", "controls", "tuned_isc", "preprocessing", "preprocessing_nested", "omnidirectional", "robustness"))
     sa, ce, dl, ed, ll = (js(f"{k}.json") for k in ("ear_saad", "ceegrid", "edugage_delay", "edugage", "live_lectures"))
     quiz, isc = "no relation between ISC and quiz score", "ISC equal in both viewings"
     main = [("Quiz relation, local pairs", quiz, "Spearman", "--", "primary in plan"), ("Quiz relation, two ears", quiz, "Spearman", "--", "secondary in plan"),
             ("Quiz relation, 64-channel average", quiz, "Spearman", "--", "secondary in plan"), ("Quiz relation, CorrCA", quiz, "Spearman", "--", "benchmark, added"),
             ("ISC difference, local pairs", isc, WILCOXON, "--", "secondary in plan"), ("ISC difference, two ears", isc, WILCOXON, "--", "signal chosen after results"),
             ("ISC difference, 64-channel average", isc, WILCOXON, "--", "secondary in plan"), ("ISC difference, CorrCA", isc, WILCOXON, "--", "benchmark, added"),
-            ("Fall of ISC, counting task against second attentive viewing", "same fall in both groups", "Mann-Whitney, participants", "--", "signal chosen after results"),
+            ("Fall of ISC, counting task against second attentive viewing", "same fall in both groups", "Mann-Whitney, participants", "--", "exploratory; signal chosen after results"),
             ("Two-ear ISC against boosted trees", "equal accuracy", WILCOXON, "--", "added in review"), ("Two-ear ISC against EEGNet", "equal accuracy", WILCOXON, "--", "added in review")]
     o3, cb = fu["order_matched"], fu["ceegrid_three_blocks"]
     planned = [("In-ear excerpt matching", "excerpt not identifiable (1/6)", "excerpts permuted within listeners", "10000", sa["in-ear"]["p_permutation"], "planned"),
@@ -29,7 +29,7 @@ def tests(js, family):
               ("Attended speaker, 30 min", "accuracy at chance", "attended side permuted across listeners", "5000", cb["p_permutation"], "same listeners as 10 min"),
               ("Margin, Riemannian decoder", "loss at least the margin", "one-sided Wilcoxon", "--", fu["non_inferiority"]["riemann"]["p_one_sided"], "margin set post hoc"),
               ("Headband signal after delay estimation", "ISC equal to time-shifted ISC", WILCOXON, "--", dl["isc_minus_shifted"]["p"], "after first external results"),
-              ("Tuned ear-level classifier", "no gain", WILCOXON, "--", ti["tuned_minus_single"]["p"], "after first external results")]
+              ("Tuned classifier near the ears", "no gain", WILCOXON, "--", ti["tuned_minus_single"]["p"], "after first external results")]
     lone = [("Accuracy, two-ear signal fixed", "conditions exchangeable", f"{SWAP}; references, centring, threshold repeated", str(fw["dependence"]["n_perm"]), fw["dependence"]["ba_p_permutation"], "ignores choice of signal"),
             ("Accuracy, signal chosen in the folds", "conditions exchangeable", "as above, choice of signal repeated", str(nest["n_perm"]), nest["nested"]["p_permutation"], "in review"),
             ("Same, five candidate signals", "conditions exchangeable", "as above", str(pn["n_perm"]), pn["five candidates"]["p_permutation"], "in review"),
@@ -37,6 +37,8 @@ def tests(js, family):
             ("Same, EEG only, all recordings", "conditions exchangeable", "as above", str(pn["n_perm"]), pn["EEG only, all recordings"]["p_permutation"], "in review"),
             ("Fall of ISC, counting task against second attentive viewing, corrected for three signals", "groups exchangeable", "largest Mann-Whitney statistic, group permuted", "10000",
              sel["distraction_over_repetition"]["p_adjusted_for_selection"], "groups not randomised"),
+            *[(f"Same, corrected for {w} signals", "groups exchangeable", "as above", str(ro["selection"]["n_perm"]), ro["selection"][f"p_adjusted_{w}"], "groups not randomised") for w in ("five", "six")],
+            *[(f"{n}, second against first viewing", "equal in both viewings", WILCOXON, "--", ro["muscle"]["measures"][k]["p"], "in review") for k, n in (("amplitude", "Amplitude T7-T8"), ("high", "Power 30 to 45 Hz"))],
             ("Same fall, three shared videos", "same fall in both groups", "Mann-Whitney, participants", "--", pre["shared_videos"]["p"], "in review"),
             ("Order-matched accuracy, three shared videos", "accuracy at chance", "group permuted across participants", "1000", pre["shared_videos"]["order_matched"]["p_permutation"], "in review"),
             ("Second against first viewing called distracted, Experiment 5", "equal shares", WILCOXON, "--", co["repetition"]["p"], "planned control"),

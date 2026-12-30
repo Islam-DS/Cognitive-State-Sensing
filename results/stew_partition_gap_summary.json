@@ -15,10 +15,10 @@
         "2": 25
       },
       "n_units": 90,
-      "chance": 0.4666666666666667,
+      "majority_class_prevalence": 0.4666666666666667,
       "loso": {
         "n_units": 90,
-        "chance": 0.4666666666666667,
+        "majority_class_prevalence": 0.4666666666666667,
         "accuracy": 0.6111111111111112,
         "balanced_accuracy": 0.5514009661835749,
         "roc_auc": 0.7762630868062406
@@ -30,7 +30,7 @@
       ],
       "pooled": {
         "n_units": 90,
-        "chance": 0.4666666666666667,
+        "majority_class_prevalence": 0.4666666666666667,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
@@ -54,7 +54,7 @@
       },
       "pooled_overlap": {
         "n_units": 90,
-        "chance": 0.4666666666666667,
+        "majority_class_prevalence": 0.4666666666666667,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
@@ -78,7 +78,7 @@
       },
       "loso_overlap": {
         "n_units": 90,
-        "chance": 0.4666666666666667,
+        "majority_class_prevalence": 0.4666666666666667,
         "accuracy": 0.6222222222222222,
         "balanced_accuracy": 0.5647342995169082,
         "roc_auc": 0.7635316758433243
@@ -104,35 +104,35 @@
         "per_repeat": [
           {
             "n_units": 90,
-            "chance": 0.4666666666666667,
+            "majority_class_prevalence": 0.4666666666666667,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.4666666666666667,
+            "majority_class_prevalence": 0.4666666666666667,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.4666666666666667,
+            "majority_class_prevalence": 0.4666666666666667,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.4666666666666667,
+            "majority_class_prevalence": 0.4666666666666667,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.4666666666666667,
+            "majority_class_prevalence": 0.4666666666666667,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
@@ -142,7 +142,7 @@
           "accuracy": 1.0,
           "balanced_accuracy": 1.0,
           "roc_auc": 1.0,
-          "chance": 0.4666666666666667
+          "majority_class_prevalence": 0.4666666666666667
         },
         "spread_sd": {
           "accuracy": 0.0,
@@ -151,11 +151,12 @@
       },
       "faithfulness_5fold_cv": {
         "n_units": 90,
-        "chance": 0.4666666666666667,
+        "majority_class_prevalence": 0.4666666666666667,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
-      }
+      },
+      "balanced_accuracy_chance": 0.3333333333333333
     },
     "lohi": {
       "unit_label_distribution": {
@@ -163,10 +164,10 @@
         "1": 45
       },
       "n_units": 90,
-      "chance": 0.5,
+      "majority_class_prevalence": 0.5,
       "loso": {
         "n_units": 90,
-        "chance": 0.5,
+        "majority_class_prevalence": 0.5,
         "accuracy": 0.9,
         "balanced_accuracy": 0.9,
         "roc_auc": 0.9417283950617283
@@ -178,7 +179,7 @@
       ],
       "pooled": {
         "n_units": 90,
-        "chance": 0.5,
+        "majority_class_prevalence": 0.5,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
@@ -202,7 +203,7 @@
       },
       "pooled_overlap": {
         "n_units": 90,
-        "chance": 0.5,
+        "majority_class_prevalence": 0.5,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
@@ -226,7 +227,7 @@
       },
       "loso_overlap": {
         "n_units": 90,
-        "chance": 0.5,
+        "majority_class_prevalence": 0.5,
         "accuracy": 0.8777777777777778,
         "balanced_accuracy": 0.8777777777777778,
         "roc_auc": 0.9382716049382716
@@ -252,35 +253,35 @@
         "per_repeat": [
           {
             "n_units": 90,
-            "chance": 0.5,
+            "majority_class_prevalence": 0.5,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.5,
+            "majority_class_prevalence": 0.5,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.5,
+            "majority_class_prevalence": 0.5,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.5,
+            "majority_class_prevalence": 0.5,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
           },
           {
             "n_units": 90,
-            "chance": 0.5,
+            "majority_class_prevalence": 0.5,
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
             "roc_auc": 1.0
@@ -290,7 +291,7 @@
           "accuracy": 1.0,
           "balanced_accuracy": 1.0,
           "roc_auc": 1.0,
-          "chance": 0.5
+          "majority_class_prevalence": 0.5
         },
         "spread_sd": {
           "accuracy": 0.0,
@@ -299,11 +300,12 @@
       },
       "faithfulness_5fold_cv": {
         "n_units": 90,
-        "chance": 0.5,
+        "majority_class_prevalence": 0.5,
         "accuracy": 1.0,
         "balanced_accuracy": 1.0,
         "roc_auc": 1.0
-      }
+      },
+      "balanced_accuracy_chance": 0.5
     }
   },
   "framing_effect_pooled_core": {

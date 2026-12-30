@@ -813,3 +813,9 @@ The main pipeline did not change. Accuracy with four choices of notch filter: .7
 against .032 (p = .44), difference with equal weight per video .024 (.006 to .042).
 Errors corrected in the paper: chance for the three-class STEW result (.33, not .47); the statement that the videos of Experiment 5 differed; Experiment 5 described as repetition only, although quiz questions were shown and payment
 promised before the second viewing; 1131 recordings counted although one is flat (1130). The accuracy without eye-movement correction is now averaged over 100 draws of the omitted reference viewer.
+
+### 41. All ear signals, participants in two experiments, muscle activity (2026-12-30)
+
+exp65 follows Section 12 of docs/bbbd_upgrade_plan.md, written before it was run. The main pipeline did not change. The larger fall of ISC under the counting task is now called exploratory in the paper and corrected for all five ear signals and the main family together (p = .025).
+Training on the own experiment only gave .69 (.65 to .74) instead of .72. Added after this result: the same analyses without the L2 penalty of the threshold, .73 and .73. The default penalty stays in the main analysis.
+The field `chance` of stew_partition_gap_summary.json was renamed `majority_class_prevalence`; no value changed.

@@ -773,3 +773,11 @@ Notch filters (both everywhere, none, 32 Hz only, both in Experiments 4 and 5 on
 EEG only: .69 on the 596 recordings with an EOG file (.027 below the main analysis, p = .008), .69 on all 623 recordings of 59 participants. Ordinary accuracy .71 (attentive .77, distracted .66).
 Three videos shared by Experiment 5 and Experiments 2 and 3: fall of ISC .043 with the counting task, .032 in the second attentive viewing (p = .44); by video .105 against .017, .057 against .036, .011 against .048; difference with equal
 weight per video .024 [.006, .042]; order-matched accuracy .49 [.40, .57].
+
+## BBBD paper: robustness (exp65)
+
+Fall of ISC with the counting task against the second attentive viewing, p corrected for the choice of signal: three signals .020, all five ear signals .025, with the 64-channel average .030. Only T7-T8 showed a clear difference by itself.
+Participants in two experiments: 113 of 899 pairs of Experiments 2 and 3 match in sex and age within a year, at most 11 of 18 identical answers. Training on the own experiment only: .69 [.65, .74] (Experiment 2 .77, Experiment 3 .62); without the L2 penalty .73, as with both experiments (.73).
+Matched participants removed: .72.
+Muscle: power from 30 to 45 Hz did not differ between viewings (alone .49); amplitude of T7-T8 was 6% lower in the second viewing (p = .002; alone .55 [.51, .59]). Noisy recordings removed without looking at the condition: .76 and .76. Bands, without penalty: 1 to 4 Hz .69, 4 to 8 Hz .52, 8 to 13 Hz .47.
+Accuracy per video from .47 to .86; one participant left out of the average .72 to .73; without the best five .69.
