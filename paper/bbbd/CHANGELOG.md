@@ -1,5 +1,12 @@
 # Change log of the manuscript
 
+## 2026-12-30, sixteenth review round (tag bbbd-submission-v10)
+
+- Abstract: the accuracy of .72 used eye electrodes; with EEG only it is .69.
+- Results, Table 2 and Table S3 say that the corrected p of the ISC difference covers the 11 main tests, not the choice of signal.
+- The four order-matched p values corrected over eight tests are in Table S10 and, one by one, in the results ledger (162 values).
+- No result changed.
+
 ## 2026-12-30, fifteenth review round (tag bbbd-submission-v9)
 
 - Corrected: the lowest of the four order-matched p values had been given as .069 after correction, without accounting for the choice among four thresholds. Holm over all eight tests gives .138 to .164. The three variants are called exploratory; the original test and its corrected value (.126) did not change.

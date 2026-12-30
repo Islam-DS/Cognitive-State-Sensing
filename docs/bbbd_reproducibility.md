@@ -1,7 +1,7 @@
 # Reproducibility report, paper/bbbd
 
-2026-12-30. The public repository is https://github.com/Islam-DS/Cognitive-State-Sensing, and the change log is `paper/bbbd/CHANGELOG.md`. The current manuscript is tagged `bbbd-submission-v9`. Source, PDFs, result files, manifest and change log
-of a version are in the same tagged commit; `git checkout bbbd-submission-v9` followed by the checks below verifies them.
+2026-12-30. The public repository is https://github.com/Islam-DS/Cognitive-State-Sensing, and the change log is `paper/bbbd/CHANGELOG.md`. The current manuscript is tagged `bbbd-submission-v10`. Source, PDFs, result files, manifest and change log
+of a version are in the same tagged commit; `git checkout bbbd-submission-v10` followed by the checks below verifies them.
 
 | Tag | Commit | Date | Version |
 |---|---|---|---|
@@ -13,9 +13,10 @@ of a version are in the same tagged commit; `git checkout bbbd-submission-v9` fo
 | `bbbd-submission-v6` | e2b426fe41d08922484a69f27bf4d6cde8dd2744 | 2026-12-30 | full audit |
 | `bbbd-submission-v7` | 7fab39444acc5160ad37bde500cdf1289d319422 | 2026-12-30 | participant overlap, muscle checks, joint correction |
 | `bbbd-submission-v8` | 564d03d83f7016061ba3750229274ccf55ccd30d | 2026-12-30 | weights, scale and penalty of the threshold |
-| `bbbd-submission-v9` | see below | 2026-12-30 | current |
+| `bbbd-submission-v9` | 14578f3c0bce1995f2826b28e29d6d45f3003600 | 2026-12-30 | correction over four thresholds, chosen penalties, paired comparison |
+| `bbbd-submission-v10` | see below | 2026-12-30 | current |
 
-A file cannot contain the hash of its own commit. The hash of the current version is in the message of the annotated tag (`git show bbbd-submission-v9`) and is printed by `git rev-parse "bbbd-submission-v9^{commit}"`.
+A file cannot contain the hash of its own commit. The hash of the current version is in the message of the annotated tag (`git show bbbd-submission-v10`) and is printed by `git rev-parse "bbbd-submission-v10^{commit}"`.
 
 ## Environment
 

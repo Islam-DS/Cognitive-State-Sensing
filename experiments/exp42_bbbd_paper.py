@@ -328,7 +328,7 @@ def main():
     # Holm over the four order-matched tests, one per variant, and the other four tests of the follow-up family
     four = [om2["p_permutation"], *(om_["all_videos"][v]["p_permutation"] for v in list(kinds)[1:])]
     low, joint_four = min(four), multipletests(four + raw[1:], method="holm")[1][:4]
-    n += [("ThOrdLo", f2(min(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdHi", f2(max(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdP", pv(low)), ("ThOrdHolm", pv(min(joint_four))), ("ThOrdHolmHi", pv(max(joint_four))),
+    n += [("ThOrdLo", f2(min(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdHi", f2(max(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdP", pv(low)), ("ThOrdHolm", pv(min(joint_four))), ("ThOrdHolmHi", pv(max(joint_four))), *((f"ThOrdHolm{k}", pv(p)) for k, p in zip(kinds.values(), joint_four, strict=True)),
           ("ThShLo", f2(min(d["ba"] for d in om_["shared_videos"].values()))), ("ThShHi", f2(max(d["ba"] for d in om_["shared_videos"].values())))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
@@ -389,10 +389,11 @@ def main():
 
     titled = {"default": "As in the paper", "weighted": "Equal weight of participants and conditions", "scaled": "Scaled scores", "weighted and scaled": "Equal weight and scaled scores"}
     of = lambda d: full_ci(d["ba"], d["ci95"])  # noqa: E731
-    table("threshold", ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule", " & Both & Own & Signal chosen & Predictions & \\multicolumn{2}{c}{Order matched ($p$)} \\\\", "\\cmidrule(l){6-7}",
-                        "Threshold & experiments & experiment & in the folds & changed (\\%) & all videos & shared videos \\\\", "\\midrule"],
+    order = lambda v, q: f"{f2(om_[q][v]['ba'])} ({f3(om_[q][v]['p_permutation'])})"  # noqa: E731
+    table("threshold", ["\\begin{tabular}{@{}lccccccc@{}}", "\\toprule", " & Both & Own & Signal chosen & Predictions & \\multicolumn{3}{c}{Order matched} \\\\", "\\cmidrule(l){6-8}",
+                        "Threshold & experiments & experiment & in the folds & changed (\\%) & all videos ($p$) & $p$, eight tests & shared videos ($p$) \\\\", "\\midrule"],
           [f"{t} & {of(both_[v])} & {of(own_[v])} & {of(th['nested']['three'][v])} & {'--' if v == 'default' else pct(both_[v]['recordings_changed'])} & "
-           + " & ".join(f"{f2(om_[q][v]['ba'])} ({f3(om_[q][v]['p_permutation'])})" for q in ("all_videos", "shared_videos")) + " \\\\" for v, t in titled.items()])
+           + " & ".join([order(v, "all_videos"), f3(p), order(v, "shared_videos")]) + " \\\\" for (v, t), p in zip(titled.items(), joint_four, strict=True)])
     table("penalty", ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule", " & \\multicolumn{2}{c}{Scores not scaled} & \\multicolumn{2}{c}{Scaled scores} \\\\", "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
                       "$C$ & both experiments & own experiment & both experiments & own experiment \\\\", "\\midrule"],
           [f"{t} & " + " & ".join(of(d[f"{s} C{c}"]) for s in ("raw", "scaled") for d in (both_, own_)) + " \\\\"

@@ -30,7 +30,7 @@ brain responses become similar. We compare a new viewer's signal, taken between 
 average signal of other attentive viewers of the same video. The new viewer needs no calibration, but the video needs
 earlier viewers. In \nNSubjAtt{} viewers left out of training, it separated a first viewing with the instruction to attend from a
 second viewing with a counting task as distraction, with a balanced accuracy of \nIscBaTwo{} (95\% CI \nIscBaTwoLo{}--\nIscBaTwoHi{}; chance is one
-half). This is for a fixed two-ear signal that was chosen after seeing results. A separate analysis that chose the signal inside the cross-validation gave the same accuracy (\nNest{}). The distracted
+half). This used eye electrodes to remove eye movements; with EEG only, which also let us include recordings without eye electrodes, accuracy was \nEegOnlyBa{}. The figure of \nIscBaTwo{} is for a fixed two-ear signal that was chosen after seeing results. A separate analysis that chose the signal inside the cross-validation gave the same accuracy (\nNest{}). The distracted
 viewing always came second, so the figure reflects both distraction and viewing order. When
 only second viewings were compared, between different groups of viewers, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}),
 not significant after correction ($p = \nOrdHolm{}$), and \nShOrd{} (\nShOrdLo{}--\nShOrdHi{}) on the three videos that both groups had watched. On the same viewers, two decoders trained on the
@@ -238,7 +238,7 @@ Table~\ref{tab:glance} gives the main findings. The text below explains them.
 \small
 \caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals over participants, references taken as given. $p^{*}$ is
 Holm-corrected within its family of tests; ``--'' marks an estimate without a corrected test. ``Main'' tests
-belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. The double dagger marks permutation $p$ values that account for the choice of signal: among three signals and without Holm correction for the accuracy; among five signals and with Holm correction across the main family for the fall of ISC. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
+belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. Their $p^{*}$ is corrected for the family of tests, not for the choice of signal. The double dagger marks permutation $p$ values that account for the choice of signal: among three signals and without Holm correction for the accuracy; among five signals and with Holm correction across the main family for the fall of ISC. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
 tests after the first external results. The interval for the quiz relation comes from the cluster bootstrap.}
 \label{tab:glance}
 \resizebox{\linewidth}{!}{%
@@ -284,7 +284,7 @@ Which excerpt? In-ear (chance \nSaadChance{}) & Ear-SAAD, $n=\nSaadN{}$ & \nSaad
 \end{table}
 
 \paragraph{Two electrodes separate the two viewing conditions in new viewers.} ISC was higher during the first, attentive viewing
-than during the second, distracted one in \nAttShareTwo{}\% of participants (difference \nAttDiffTwo{}, corrected $p = \nAttTwoHolm{}$). It classified
+than during the second, distracted one in \nAttShareTwo{}\% of participants (difference \nAttDiffTwo{}, corrected $p = \nAttTwoHolm{}$; the correction covers the \nHolmN{} main tests but not the choice of the signal, so this is not confirmatory evidence). It classified
 new viewers with an accuracy of \nIscBaTwo{} (\nIscBaTwoLo{}--\nIscBaTwoHi{};
 Fig.~\ref{fig:attention}, Table~\ref{tab:attention}). The result was similar on videos left out of threshold fitting, with a reference
 from other viewers of the same video (\nNewVid{}), and lower when the

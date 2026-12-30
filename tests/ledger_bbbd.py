@@ -143,7 +143,7 @@ FAMILIES = {
     "follow-up": [("OrdHolm", "bbbd_followup", "order_matched/p_permutation"), ("CeThreeHolm", "bbbd_followup", "ceegrid_three_blocks/p_permutation"),
                   ("NiRieHolm", "bbbd_followup", "non_inferiority/riemann/p_one_sided"), ("EduLagHolm", "edugage_delay", "isc_minus_shifted/p"),
                   ("TiHolm", "bbbd_tuned_isc", "tuned_minus_single/p")],
-    "follow-up with four thresholds": [("ThOrdHolmHi", "bbbd_followup", "order_matched/p_permutation"), *[(m, "bbbd_threshold", f"order_matched/all_videos/{v}/p_permutation") for v, m in (("weighted", "ThOrdHolm"), ("scaled", None), ("weighted and scaled", None))],
+    "follow-up with four thresholds": [("ThOrdHolmDef", "bbbd_followup", "order_matched/p_permutation"), *[(m, "bbbd_threshold", f"order_matched/all_videos/{v}/p_permutation") for v, m in (("weighted", "ThOrdHolmWei"), ("scaled", "ThOrdHolmSca"), ("weighted and scaled", "ThOrdHolmWs"))],
                                        (None, "bbbd_followup", "ceegrid_three_blocks/p_permutation"), (None, "bbbd_followup", "non_inferiority/riemann/p_one_sided"),
                                        (None, "edugage_delay", "isc_minus_shifted/p"), (None, "bbbd_tuned_isc", "tuned_minus_single/p")],
     "main": [("MemOneHolm", "bbbd_bipolar", "memory/unilateral_T7TP7_T8TP8/p_subject"), ("MemTwoHolm", "bbbd_bipolar", "memory/crosshead_T7T8/p_subject"),
@@ -197,6 +197,9 @@ for fam, items in FAMILIES.items():
         if macro:
             add(f"Holm, {fam} family of {len(items)}", path, macro, p, f"from {file}.json", "p")
 
+four = [macros[f"ThOrdHolm{k}"] for k in ("Def", "Wei", "Sca", "Ws")]
+if [min(four), max(four)] != [macros["ThOrdHolm"], macros["ThOrdHolmHi"]]:
+    bad.append("ThOrdHolm, ThOrdHolmHi: not the range of the four corrected values")
 joint = holm([value("bbbd_robustness", "selection/p_adjusted_five") if m == "RepExcessHolm" else value(f, q) for m, f, q in FAMILIES["main"]])
 add("Final value", "Fall of ISC, corrected for five signals and the main family", "SelJoint", joint[8], "from bbbd_robustness.json: selection/p_adjusted_five, in the main family", "p")
 

@@ -555,3 +555,19 @@ The training participants were sorted by experiment and number and dealt in turn
 Both intervals include zero.
 
 The main text and the supplement now give both. They say that the mean accuracies are similar with scaled scores, that this does not establish equivalence, and that the difference with the original threshold is not evidence that the two-ear signal is better in itself. The earlier wording "as accurate as two ears" was removed.
+
+# Response to Reviewer 2, sixteenth round
+
+We thank the reviewer. No new analysis was made in this round.
+
+**1. Eye electrodes in the abstract.** The abstract now says that the accuracy of .72 used eye electrodes to remove eye movements, and that accuracy was .69 with EEG only, a figure that includes the recordings without eye electrodes (59 participants, 623 recordings).
+
+**2. Correction for the family and for the choice of signal.** The value 7 x 10^-9 for the ISC difference is corrected for the 11 main tests, but not for the choice of the two-ear signal. The results, the caption of Table 2 and the caption of Table S3 now say this, and the results add that it is not confirmatory evidence. We note one detail of the report: the value .019 belongs to the comparison between the counting task and the second attentive viewing, for which the value corrected for the choice of signal is .025. The ISC difference between the two viewings has the value 7 x 10^-9.
+
+**3. Interpretation.** Unchanged.
+
+**4. Four corrected p values.** They now have their own column in Table S10 and their own rows in the results ledger: original threshold .164, equal weights .138, scaled scores .164, both .138. The ledger recomputes them with separate code. The corrected value of the original test within its own family of five remains .126.
+
+**5. Access to the repository.** The author sets the access to the repository before submission.
+
+**6. AI statement.** The author checks it against all tools used and the policy of the journal before submission.

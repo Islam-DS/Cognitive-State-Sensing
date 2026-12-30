@@ -155,8 +155,10 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Holm, follow-up family of 5 | non_inferiority/riemann/p_one_sided | not quoted | .007 | 0.00682389 (`from bbbd_followup.json`) | .007 |
 | Holm, follow-up family of 5 | isc_minus_shifted/p | not quoted | not quoted | 0.820892 (`from edugage_delay.json`) | .821 |
 | Holm, follow-up family of 5 | tuned_minus_single/p | not quoted | .427 | 0.427387 (`from bbbd_tuned_isc.json`) | .427 |
-| Holm, follow-up with four thresholds family of 8 | order_matched/p_permutation | not quoted | .164 | 0.163836 (`from bbbd_followup.json`) | .164 |
-| Holm, follow-up with four thresholds family of 8 | order_matched/all_videos/weighted/p_permutation | not quoted | .138 | 0.137862 (`from bbbd_threshold.json`) | .138 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/p_permutation | not quoted | not quoted | 0.163836 (`from bbbd_followup.json`) | .164 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/all_videos/weighted/p_permutation | not quoted | not quoted | 0.137862 (`from bbbd_threshold.json`) | .138 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/all_videos/scaled/p_permutation | not quoted | not quoted | 0.163836 (`from bbbd_threshold.json`) | .164 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/all_videos/weighted and scaled/p_permutation | not quoted | not quoted | 0.137862 (`from bbbd_threshold.json`) | .138 |
 | Holm, main family of 11 | memory/unilateral_T7TP7_T8TP8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | memory/crosshead_T7T8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | eog/diff_wilcoxon_p | 7 \times 10^{-9} | not quoted | 6.51661e-09 (`from bbbd_reference.json`) | 7 \times 10^{-9} |
