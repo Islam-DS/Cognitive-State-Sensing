@@ -10,7 +10,13 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, viewing conditions | ISC difference | .061 | .061 | 0.0607334 (`bbbd_reference.json: eog/attention_diff`) | .061 |
 | BBBD, viewing conditions | Accuracy, permutation p | 1 \times 10^{-4} | not quoted | 9.999e-05 (`bbbd_foldwise.json: dependence/ba_p_permutation`) | 1 \times 10^{-4} |
 | BBBD, viewing conditions | Video left out of threshold | .72 | not quoted | 0.71981 (`bbbd_controls.json: new_participant_and_video/ba`) | .72 |
-| BBBD, viewing conditions | No eye-movement correction | .69 | not quoted | 0.691228 (`bbbd_foldwise.json: no_eog/isc_loso_ba`) | .69 |
+| BBBD, viewing conditions | No eye-movement correction, same recordings | .69 | .69 | 0.694037 (`bbbd_preprocessing.json: eeg_only/same_recordings/ba`) | .69 |
+| BBBD, viewing conditions | EEG only, all recordings | .69 | .69 | 0.6929 (`bbbd_preprocessing.json: eeg_only/all_recordings/ba`) | .69 |
+| BBBD, viewing conditions | EEG only, participants | 59 | 59 | 59 (`bbbd_preprocessing.json: eeg_only/all_recordings/n`) | 59 |
+| BBBD, viewing conditions | EEG only, recordings | 623 | 623 | 623 (`bbbd_preprocessing.json: eeg_only/all_recordings/recordings`) | 623 |
+| BBBD, viewing conditions | Gain from eye-movement correction | .027 | .027 | 0.0271272 (`bbbd_preprocessing.json: eeg_only/with_minus_without/mean`) | .027 |
+| BBBD, viewing conditions | its p | .008 | .008 | 0.00774477 (`bbbd_preprocessing.json: eeg_only/with_minus_without/p`) | .008 |
+| BBBD, viewing conditions | Recordings classified | 596 | 596 | 596 (`bbbd_preprocessing.json: raw_error/n_recordings`) | 596 |
 | BBBD, viewing conditions | Mixed reference | .68 | not quoted | 0.684795 (`bbbd_foldwise.json: unlabelled_reference/isc_loso_ba`) | .68 |
 | BBBD, viewing conditions | One ear | .62 | .62 | 0.616228 (`bbbd_foldwise.json: one_ear/isc_loso_ba`) | .62 |
 | BBBD, viewing order | Order-matched accuracy | .58 | not quoted | 0.578758 (`bbbd_followup.json: order_matched/ba`) | .58 |
@@ -20,6 +26,14 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, viewing order | ISC drop, repetition | .032 | .032 | 0.032346 (`bbbd_reference.json: eog/repeat_drop`) | .032 |
 | BBBD, viewing order | First viewings called distracted, % | 31 | not quoted | 0.314539 (`bbbd_controls.json: repetition/called_distracted_first`) | 31 |
 | BBBD, viewing order | Second viewings called distracted, % | 52 | not quoted | 0.519078 (`bbbd_controls.json: repetition/called_distracted_second`) | 52 |
+| BBBD, viewing order | Shared videos, fall with counting task | .043 | .043 | 0.0430709 (`bbbd_preprocessing.json: shared_videos/drop_distraction`) | .043 |
+| BBBD, viewing order | Shared videos, fall in second attentive viewing | .032 | .032 | 0.032346 (`bbbd_preprocessing.json: shared_videos/drop_repeat`) | .032 |
+| BBBD, viewing order | Shared videos, p | .435 | .435 | 0.435151 (`bbbd_preprocessing.json: shared_videos/p`) | .435 |
+| BBBD, viewing order | Shared videos, difference, equal video weight | .024 | .024 | 0.0238134 (`bbbd_preprocessing.json: shared_videos/excess_equal_video_weight/mean`) | .024 |
+| BBBD, viewing order | Shared videos, order-matched accuracy | .49 | .49 | 0.486308 (`bbbd_preprocessing.json: shared_videos/order_matched/ba`) | .49 |
+| BBBD, viewing order | Shared videos, order-matched, lower limit | .40 | .40 | 0.404551 (`bbbd_preprocessing.json: shared_videos/order_matched/ci95/0`) | .40 |
+| BBBD, viewing order | Shared videos, order-matched, upper limit | .57 | .57 | 0.565906 (`bbbd_preprocessing.json: shared_videos/order_matched/ci95/1`) | .57 |
+| BBBD, viewing order | Shared videos, order-matched, p | not quoted | .744 | 0.744256 (`bbbd_preprocessing.json: shared_videos/order_matched/p_permutation`) | .744 |
 | BBBD, viewing order | Distraction against repetition, one ear, p | not quoted | .378 | 0.377914 (`bbbd_practical.json: primary_T7TP7_T8TP8/repeat_viewing/excess_p_mannwhitney`) | .378 |
 | BBBD, choice of signal | Accuracy, chosen by inner accuracy | .72 | .72 | 0.721164 (`bbbd_selection.json: inner_accuracy/ba`) | .72 |
 | BBBD, choice of signal | Folds that chose two ears | 57 | 57 | 57 (`bbbd_selection.json: inner_accuracy/chosen/two ears, T7-T8`) | 57 |
@@ -30,6 +44,10 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, choice of signal | Nested accuracy, cluster interval, high | .78 | .78 | 0.777238 (`bbbd_nested_permutation.json: cluster_bootstrap/nested_ci95/1`) | .78 |
 | BBBD, choice of signal | Two ears chosen across resamples, % | not quoted | 97 | 0.972509 (`bbbd_nested_permutation.json: cluster_bootstrap/two_ears_chosen_share`) | 97 |
 | BBBD, choice of signal | Resamples that chose two ears for all, % | not quoted | 87 | 0.868 (`bbbd_nested_permutation.json: cluster_bootstrap/two_ears_chosen_for_all`) | 87 |
+| BBBD, choice of signal | Accuracy, five candidates | .72 | .72 | 0.721735 (`bbbd_preprocessing_nested.json: five candidates/ba`) | .72 |
+| BBBD, choice of signal | Folds that chose two ears, five candidates | 57 | 57 | 57 (`bbbd_preprocessing_nested.json: five candidates/chosen/two ears, T7-T8`) | 57 |
+| BBBD, choice of signal | Five candidates, permutation p | 5 \times 10^{-4} | 5 \times 10^{-4} | 0.00049975 (`bbbd_preprocessing_nested.json: five candidates/p_permutation`) | 5 \times 10^{-4} |
+| BBBD, choice of signal | EEG only, all recordings, nested accuracy | not quoted | .69 | 0.691184 (`bbbd_preprocessing_nested.json: EEG only, all recordings/ba`) | .69 |
 | BBBD, choice of signal | Permuted accuracy, 95th percentile | not quoted | .56 | 0.562445 (`bbbd_nested_permutation.json: nested/null_95`) | .56 |
 | BBBD, choice of signal | Permuted accuracy, largest | not quoted | .64 | 0.638811 (`bbbd_nested_permutation.json: nested/null_max`) | .64 |
 | BBBD, quiz | Two-ear rho | .23 | not quoted | 0.225093 (`bbbd_bipolar.json: memory/crosshead_T7T8/rho_subject`) | .23 |
@@ -103,6 +121,8 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | SEED-VIG and STEW | STEW lohi, known people | 1.00 | not quoted | 1 (`stew_partition_gap_summary.json: framings/lohi/pooled/balanced_accuracy`) | 1.00 |
 | SEED-VIG and STEW | STEW rating, new people | .55 | not quoted | 0.551401 (`stew_partition_gap_summary.json: framings/rating/loso/balanced_accuracy`) | .55 |
 | SEED-VIG and STEW | STEW rating, known people | 1.00 | 1.00 | 1 (`stew_partition_gap_summary.json: framings/rating/pooled/balanced_accuracy`) | 1.00 |
+| SEED-VIG and STEW | STEW rating, ordinary accuracy, new people | .61 | not quoted | 0.611111 (`stew_partition_gap_summary.json: framings/rating/loso/accuracy`) | .61 |
+| SEED-VIG and STEW | STEW rating, share of the largest class | .47 | not quoted | 0.466667 (`stew_partition_gap_summary.json: framings/rating/chance`) | .47 |
 | Holm, planned family of 3 | in-ear/p_permutation | .052 | .052 | 0.0515948 (`from ear_saad.json`) | .052 |
 | Holm, planned family of 3 | p_permutation | .052 | not quoted | 0.0515948 (`from ceegrid.json`) | .052 |
 | Holm, planned family of 3 | both_minus_eyes/p | .918 | not quoted | 0.917632 (`from bbbd_eyes.json`) | .918 |

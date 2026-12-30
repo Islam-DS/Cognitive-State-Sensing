@@ -1,0 +1,63 @@
+\begin{longtable}{@{}>{\raggedright}p{38mm}>{\raggedright}p{24mm}>{\raggedright}p{31mm}rll>{\raggedright\arraybackslash}p{20mm}@{}}
+\caption{Every statistical test in the paper and the supplement, except the tests by source study, which are in Table~\ref{tab:study}. The participant is the unit in all of them. $p^{*}$: Holm-corrected within the family.}\label{tab:tests}\\
+\toprule
+Test & Null hypothesis & Procedure & Resamples & $p$ & $p^{*}$ & Status \\
+\midrule
+\endfirsthead
+\toprule
+Test & Null hypothesis & Procedure & Resamples & $p$ & $p^{*}$ & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{7}{@{}l}{\emph{Main family (Holm, 11 tests)}} \\
+Quiz relation, local pairs & no relation between ISC and quiz score & Spearman & -- & $.007$ & $.019$ & primary in plan \\
+Quiz relation, two ears & no relation between ISC and quiz score & Spearman & -- & $.006$ & $.019$ & secondary in plan \\
+Quiz relation, 64-channel average & no relation between ISC and quiz score & Spearman & -- & $.001$ & $.005$ & secondary in plan \\
+Quiz relation, CorrCA & no relation between ISC and quiz score & Spearman & -- & $2 \times 10^{-4}$ & $.001$ & benchmark, added \\
+ISC difference, local pairs & ISC equal in both viewings & Wilcoxon signed-rank, participants & -- & $4 \times 10^{-8}$ & $3 \times 10^{-7}$ & secondary in plan \\
+ISC difference, two ears & ISC equal in both viewings & Wilcoxon signed-rank, participants & -- & $7 \times 10^{-10}$ & $7 \times 10^{-9}$ & signal chosen after results \\
+ISC difference, 64-channel average & ISC equal in both viewings & Wilcoxon signed-rank, participants & -- & $9 \times 10^{-10}$ & $8 \times 10^{-9}$ & secondary in plan \\
+ISC difference, CorrCA & ISC equal in both viewings & Wilcoxon signed-rank, participants & -- & $4 \times 10^{-10}$ & $4 \times 10^{-9}$ & benchmark, added \\
+Fall of ISC, counting task against second attentive viewing & same fall in both groups & Mann-Whitney, participants & -- & $.009$ & $.019$ & signal chosen after results \\
+Two-ear ISC against boosted trees & equal accuracy & Wilcoxon signed-rank, participants & -- & $4 \times 10^{-5}$ & $3 \times 10^{-4}$ & added in review \\
+Two-ear ISC against EEGNet & equal accuracy & Wilcoxon signed-rank, participants & -- & $4 \times 10^{-7}$ & $3 \times 10^{-6}$ & added in review \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Planned external family (Holm, 3 tests)}} \\
+In-ear excerpt matching & excerpt not identifiable (one in six) & excerpts permuted within listeners & 10000 & $.017$ & $.052$ & planned \\
+Attended speaker, 10 min & accuracy at chance & attended side permuted across listeners & 5000 & $.023$ & $.052$ & planned \\
+Gain of ear over gaze & equal accuracy & Wilcoxon signed-rank, participants & -- & $.918$ & $.918$ & planned \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Follow-up family (Holm, 5 tests)}} \\
+Order-matched accuracy & accuracy at chance & group permuted across participants & 1000 & $.042$ & $.126$ & after first external results \\
+Attended speaker, 30 min & accuracy at chance & attended side permuted across listeners & 5000 & $8 \times 10^{-4}$ & $.004$ & same listeners as 10 min \\
+Margin, Riemannian decoder & loss at least the margin & one-sided Wilcoxon & -- & $.002$ & $.007$ & margin set post hoc \\
+Headband signal after delay estimation & ISC equal to time-shifted ISC & Wilcoxon signed-rank, participants & -- & $.821$ & $.821$ & after first external results \\
+Tuned ear-level classifier & no gain & Wilcoxon signed-rank, participants & -- & $.214$ & $.427$ & after first external results \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Exploratory, no correction across tests}} \\
+Accuracy, two-ear signal fixed & conditions exchangeable & conditions swapped within participants; references, centring, threshold repeated & 10000 & $1 \times 10^{-4}$ & -- & ignores choice of signal \\
+Accuracy, signal chosen in the folds & conditions exchangeable & as above, choice of signal repeated & 10000 & $1 \times 10^{-4}$ & -- & in review \\
+Same, five candidate signals & conditions exchangeable & as above & 2000 & $5 \times 10^{-4}$ & -- & in review \\
+Same, no notch filter & conditions exchangeable & as above & 2000 & $5 \times 10^{-4}$ & -- & in review \\
+Same, EEG only, all recordings & conditions exchangeable & as above & 2000 & $5 \times 10^{-4}$ & -- & in review \\
+Fall of ISC, counting task against second attentive viewing, corrected for three signals & groups exchangeable & largest Mann-Whitney statistic, group permuted & 10000 & $.020$ & -- & groups not randomised \\
+Same fall, three shared videos & same fall in both groups & Mann-Whitney, participants & -- & $.435$ & -- & in review \\
+Order-matched accuracy, three shared videos & accuracy at chance & group permuted across participants & 1000 & $.744$ & -- & in review \\
+Second against first viewing called distracted, Experiment 5 & equal shares & Wilcoxon signed-rank, participants & -- & $6 \times 10^{-4}$ & -- & planned control \\
+With against without eye-movement correction & equal accuracy & Wilcoxon signed-rank, participants & -- & $.008$ & -- & in review \\
+Quiz relation, two ears, permutation & no relation between ISC and quiz score & scores permuted within experiments & 10000 & $.008$ & -- & check of the main test \\
+Two-ear ISC against tuned EEGNet & equal accuracy & Wilcoxon signed-rank, participants & -- & $3 \times 10^{-8}$ & -- & in review \\
+Two-ear ISC against Riemannian decoder & equal accuracy & Wilcoxon signed-rank, participants & -- & $.877$ & -- & in review \\
+Two-ear ISC against CorrCA & equal accuracy & Wilcoxon signed-rank, participants & -- & $.037$ & -- & in review \\
+Two-ear ISC against gaze & equal accuracy & Wilcoxon signed-rank, participants & -- & $8 \times 10^{-5}$ & -- & in review \\
+Two-ear ISC against gaze with ear & equal accuracy & Wilcoxon signed-rank, participants & -- & $6 \times 10^{-5}$ & -- & in review \\
+Margin, CorrCA & loss at least the margin & one-sided Wilcoxon & -- & $.001$ & -- & margin set post hoc \\
+Attended speaker, 30 min, no beamforming, all references & accuracy at chance & attended side permuted within study & 5000 & $.001$ & -- & in review \\
+Attended speaker, 30 min, no beamforming, other-study references & accuracy at chance & attended side permuted within study & 5000 & $.001$ & -- & in review \\
+Attended speaker, 30 min, no beamforming, own-study references & accuracy at chance & attended side permuted within study & 5000 & $.101$ & -- & in review \\
+Scalp excerpt matching & excerpt not identifiable (one in six) & excerpts permuted within listeners & 10000 & $3 \times 10^{-4}$ & -- & secondary in plan \\
+Around-ear excerpt matching & excerpt not identifiable (one in six) & excerpts permuted within listeners & 10000 & $.054$ & -- & secondary in plan \\
+Mind wandering in lectures & ISC equal before both answers & Wilcoxon signed-rank, participants & -- & $.277$ & -- & in plan, exploratory \\
+Shared signal, headband & ISC equal to time-shifted ISC & Wilcoxon signed-rank, participants & -- & $.175$ & -- & in plan, exploratory \\
+\end{longtable}

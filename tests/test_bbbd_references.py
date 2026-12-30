@@ -3,7 +3,8 @@
     python tests/test_bbbd_references.py
 
 Checks the reference builder shared by exp47, exp48, exp51, exp54 and exp57 on random designs, and that the
-around-ear assignment of exp61 respects its source-study rule.
+around-ear assignment of exp61 respects its source-study rule. Also checks that the nested choice of signal (exp63)
+does not change for a participant whose own EEG and labels are replaced.
 """
 
 import sys
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
 from exp47_bbbd_foldwise import members  # noqa: E402
 from exp61_revision import assign  # noqa: E402
+from exp63_nested_permutation import nested  # noqa: E402
 
 rng = np.random.default_rng(0)
 for _ in range(200):
@@ -35,4 +37,23 @@ Y = X.copy()
 Y[1:10] = rng.standard_normal((9, 400))
 hits = [assign([z @ z.T], np.zeros((20, 1), int), side, study, "other", 0) for z in (X, Y)]
 assert hits[0][0] == hits[1][0], "a listener's own study entered the references"
-print("references exclude the held-out participant, own recordings and, where stated, the own study")
+# the signal chosen for a test participant must not depend on that participant's EEG or labels
+n, t = 14, 5
+part, y = (np.repeat(np.arange(n), 2),) * 2, (np.tile([0, 1], n),) * 2
+
+
+def gram(z):
+    z = z - z.mean(-1, keepdims=True)
+    return np.einsum("cnt,cmt->cnm", z, z)
+
+
+for _ in range(5):
+    shared = rng.standard_normal((2, 200))
+    Z = [[0.5 * shared[v] * (1 - y[v])[:, None] + rng.standard_normal((c, 2 * n, 200)) for v in range(2)] for c in (2, 2, 1)]
+    before = nested([tuple(map(gram, z)) for z in Z], part, y, np.ones(n))[1]
+    for z in Z:
+        for v in range(2):
+            z[v][:, part[v] == t] = 5 * rng.standard_normal((z[v].shape[0], 2, 200))
+    swapped = tuple(np.where(p == t, 1 - k, k) for p, k in zip(part, y))
+    assert nested([tuple(map(gram, z)) for z in Z], part, swapped, np.ones(n))[1][t] == before[t], "the test participant changed the choice of signal"
+print("references exclude the held-out participant, own recordings and, where stated, the own study; the choice of signal ignores the test participant")

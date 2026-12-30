@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 R, OUT = ROOT / "results", ROOT / "paper" / "bbbd"
 sys.path.insert(0, str(ROOT / "experiments"))
 from bbbd_figures import draw  # noqa: E402
+from bbbd_statistics import write as write_tests  # noqa: E402
 from exp39_bbbd_full import TESTED, boot, quiz  # noqa: E402
 
 
@@ -73,14 +74,17 @@ def main():
     # participant (exp48); the other configurations use the single draw of exp47
     fw = {**fw, "two_ear": om["two_ear_averaged"], "corrca": om["corrca_averaged"]}
     a2, dep, part = {**ref["eog"], **fw["two_ear"]}, fw["dependence"], ref["participants"]
-    ne = {**ref["no_eog"], **fw["no_eog"]}
+    pre, pren = js("bbbd_preprocessing.json"), js("bbbd_preprocessing_nested.json")
+    # without EOG regression, averaged over the same 100 draws as the accuracy it is compared with (exp64)
+    eo = pre["eeg_only"]
+    ne = {**ref["no_eog"], "isc_loso_ba": eo["same_recordings"]["ba"], "ba_ci95": eo["same_recordings"]["ci95"]}
     mon = {**mon, "one_ear": {**mon["one_ear"], **fw["one_ear"]},
            "full64_average": {**mon["full64_average"], **fw["full64_average"]},
            "corrca": {**mon["corrca"], **fw["corrca"]}}
     ref = {**ref, "unlabelled_reference": fw["unlabelled_reference"], "reference_size": fw["reference_size"],
            "window": fw["window"], "condition_reference_ba": fw["condition_reference"]["isc_loso_ba"]}
     n = [("NSubjMem", str(m1["n_subjects"])), ("NSubjAtt", str(a2["n_attention"])),
-         ("NFiles", str(264 + 332 + 256 + 279)),
+         ("NFiles", str(sum(d["with_eog"] - len(pre["spectra"][e]["flat_recordings"]) for e, d in pre["flow"].items()))),
          ("MemRhoOne", f2(m1["rho_subject"])), ("MemPOne", pv(m1["p_subject"])),
          ("MemRhoTwo", f2(m2["rho_subject"])), ("MemPTwo", pv(m2["p_subject"])),
          ("MemRhoFull", f2(mon["full64_average"]["quiz_rho"])), ("MemPFull", pv(mon["full64_average"]["quiz_p"])),
@@ -106,7 +110,7 @@ def main():
          ("OmSeedMax", f2(om["random_seeds"]["max"])), ("OmAll", f2(om["all_omissions"]["mean_ba"])),
          ("OmWorst", f2(om["all_omissions"]["mean_of_worst"])), ("OmBest", f2(om["all_omissions"]["mean_of_best"])),
          ("OmUnchanged", pct(om["all_omissions"]["share_participants_unchanged"])), ("OmNone", f2(om["no_omission"]["mean_ba"])),
-         ("SvCutoff", f"{js('seed_vig_channel_reduction_summary.json')['perclos_cutoff']:.1f}"), ("NSubjAll", str(sum(part[f"exp{e}"]["eeg"] for e in (2, 3, 4, 5)))), ("ErrTwo", pct(1 - a2["isc_loso_ba"])),
+         ("SvCutoff", f"{js('seed_vig_channel_reduction_summary.json')['perclos_cutoff']:.1f}"), ("NSubjAll", str(sum(part[f"exp{e}"]["eeg"] for e in (2, 3, 4, 5)))),
          ("ShareStudent", pct(part["share_student"])), ("AgeMin", str(part["age_min"])), ("AgeMax", str(part["age_max"])),
          ("DecBaTwo", f2(two["decoder_attention"]["loso"]["mean_ba"])), ("DecBaTwoLo", f2(two["decoder_attention"]["loso"]["ci95"][0])),
          ("DecBaTwoHi", f2(two["decoder_attention"]["loso"]["ci95"][1])),
@@ -131,7 +135,9 @@ def main():
          ("SvEarDiffHi", f3(ear["ear6_minus_full"]["ci95"][1])),
          ("StewLohiPooled", f2(stew["lohi"]["pooled"]["balanced_accuracy"])), ("StewLohiLoso", f2(stew["lohi"]["loso"]["balanced_accuracy"])),
          ("StewRatingPooled", f2(stew["rating"]["pooled"]["balanced_accuracy"])),
-         ("StewRatingLoso", f2(stew["rating"]["loso"]["balanced_accuracy"])), ("StewRatingChance", f2(stew["rating"]["chance"])),
+         ("StewRatingLoso", f2(stew["rating"]["loso"]["balanced_accuracy"])), ("StewRatingChance", f2(1 / len(stew["rating"]["unit_label_distribution"]))),
+         ("StewPrev", f2(stew["rating"]["chance"])), ("StewRaw", f2(stew["rating"]["loso"]["accuracy"])),
+         ("StewRatingLo", f2(stew["rating"]["loso_balanced_accuracy_ci"][1])), ("StewRatingHi", f2(stew["rating"]["loso_balanced_accuracy_ci"][2])),
          ("NStew", str(stew["lohi"]["partition_effect"]["n_subjects"]))]
     n += [("SvEarFour", f2(red["ear_4"]["mean_balanced_accuracy"])), ("NSv", "21"),
           ("SingleShare", pct(mon["one_ear"]["share_positive"])),
@@ -263,6 +269,23 @@ def main():
         n += [(f"{k}DropDis", f3(se["distraction_over_repetition"]["drop_distraction"][s_])), (f"{k}DropRep", f3(se["distraction_over_repetition"]["drop_repetition"][s_]))]
     for src, k in (("all", "Any"), ("other", "Other"), ("same", "Same")):
         n += with_ci(f"Omni{k}", om3[src]["ba"], om3[src]["ci95"]) + [(f"Omni{k}P", pv(om3[src]["p_permutation"]))]
+    # seventh round, section 11 of the plan (exp64): preprocessing, EEG only, wider choice, shared videos
+    err, sh, wide = pre["raw_error"], pre["shared_videos"], pren["five candidates"]
+    n += [("RawN", str(err["n_recordings"])), ("RawErr", pct(1 - err["accuracy"])), ("RawErrAtt", pct(1 - err["attentive_correct"])), ("RawErrDis", pct(1 - err["distracted_correct"]))]
+    n += [("FlowNoEog", str(sum(d["recordings"] - d["with_eog"] for d in pre["flow"].values()))), ("EegOnlyN", str(eo["all_recordings"]["n"])), ("EegOnlyRec", str(eo["all_recordings"]["recordings"]))]
+    n += with_ci("EegOnlyBa", eo["all_recordings"]["ba"], eo["all_recordings"]["ci95"]) + with_ci("EogDiff", eo["with_minus_without"]["mean"], eo["with_minus_without"]["ci95"], f3)
+    n += [("NPermSens", str(pren["n_perm"])), ("EogDiffP", pv(eo["with_minus_without"]["p"])), ("WideTwo", str(wide["chosen"]["two ears, T7-T8"])), ("WideBa", f2(wide["ba"])), ("WideP", pv(wide["p_permutation"]))]
+    n += [("WideBaLo", f2(wide["ci95"][0])), ("WideBaHi", f2(wide["ci95"][1])), ("EegOnlyTwo", str(pren["EEG only, all recordings"]["chosen"]["two ears, T7-T8"])),
+          ("EegOnlyNest", f2(pren["EEG only, all recordings"]["ba"])), ("EegOnlyNestP", pv(pren["EEG only, all recordings"]["p_permutation"])),
+          *[(f"EegOnlySub{k}", f2(v)) for k, v in zip("AB", eo["participants_without_any_eog"].values(), strict=True)]]
+    acc = [d["accuracy"]["ba"] for d in pre["pipelines"].values()]
+    n += [("PipeBaMin", f3(min(acc))), ("PipeBaMax", f3(max(acc)))]
+    for k, d in (("Two", "two_ear_16"), ("Worst", "worst_channel_16")):
+        n.append((f"Line{k}", f"{100 * max(pre['spectra'][e][d]['share_above_3db'] for e in '45'):.0f}"))
+    n += with_ci("ShDropDis", sh["drop_distraction"], sh["drop_distraction_ci95"], f3) + with_ci("ShDropRep", sh["drop_repeat"], sh["drop_repeat_ci95"], f3)
+    n += with_ci("ShExcess", sh["excess_equal_video_weight"]["mean"], sh["excess_equal_video_weight"]["ci95"], f3) + with_ci("ShOrd", sh["order_matched"]["ba"], sh["order_matched"]["ci95"])
+    n += [("ShRatio", f"{sh['ratio']:.1f}"), ("ShP", pv(sh["p"])), ("ShOrdP", pv(sh["order_matched"]["p_permutation"])), ("ShNDis", str(sh["n"][0])), ("ShNAtt", str(sh["n"][1])),
+          ("ShOrdNDis", str(sh["order_matched"]["n_distracted"])), ("ShOrdNAtt", str(sh["order_matched"]["n_attentive"]))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
     OUT.mkdir(exist_ok=True)
@@ -276,15 +299,51 @@ def main():
     (OUT / "tables" / "around_ear_by_study.tex").write_text(
         "\n".join(head + by_study + ["\\bottomrule", "\\end{tabular}"]) + "\n", encoding="utf-8")
 
+    write_tests(js, family, pv, OUT / "tables" / "tests.tex", ROOT / "docs" / "bbbd_statistical_audit.md")
+
+    def table(name, head, lines):
+        (OUT / "tables" / f"{name}.tex").write_text("\n".join(head + lines + ["\\bottomrule", "\\end{tabular}"]) + "\n", encoding="utf-8")
+
+    def full_ci(v, c, f=f2):
+        return f"{f(v)} [{f(c[0])}, {f(c[1])}]"
+
+    # flow of recordings from the release to the analysis
+    listed = {"2": 31, "3": 29, "4": 43, "5": 48}  # rows of participants.tsv in the release
+    lines = []
+    for e, d in pre["flow"].items():
+        flat = len(pre["spectra"][e]["flat_recordings"])
+        lines.append([e, listed[e], d["participants"], d["recordings"], d["recordings"] - d["with_eog"], flat, d["with_eog"] - flat, d["participants_kept"], part[f"exp{e}"]["quiz"]])
+    lines.append(["All", *np.sum([r[1:] for r in lines], axis=0)])
+    table("flow", ["\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\toprule", " & \\multicolumn{3}{c}{In the release} & \\multicolumn{2}{c}{Recordings left out} & \\multicolumn{3}{c}{Analysed} \\\\",
+                   "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(l){7-9}", "Exp. & participants & with EEG & EEG recordings & no EOG file & flat signal & recordings & participants & with quiz \\\\", "\\midrule"],
+          [("\\midrule\n" if r[0] == "All" else "") + " & ".join(map(str, r)) + " \\\\" for r in lines])
+
+    # one column per notch-filter pipeline
+    P, N = pre["pipelines"], {"A": se["inner_accuracy"], "B": pren["B and D"], "C": pren["C"], "D": pren["B and D"]}
+    nested_p = {"A": ne["p_permutation"], **{k: N[k]["p_permutation"] for k in "BCD"}}
+    rows = [("ISC, attentive / distracted", lambda k, d: f"{f3(d['isc_attentive'])} / {f3(d['isc_distracted'])}"), ("ISC difference", lambda k, d: full_ci(d["difference"], d["difference_ci95"], f3)),
+            ("ISC fall, second attentive viewing (Exp.~5)", lambda k, d: f3(d["repeat_drop"])), ("Accuracy, two ears", lambda k, d: full_ci(d["accuracy"]["ba"], d["accuracy"]["ci95"])),
+            ("Accuracy, signal chosen in the folds", lambda k, d: full_ci(N[k]["ba"], N[k]["ci95"])), ("\\quad folds that chose two ears", lambda k, d: f"{N[k]['chosen']['two ears, T7-T8']} of {a2['n_attention']}"),
+            ("\\quad permutation $p$", lambda k, d: f"${pv(nested_p[k])}$"), ("Accuracy without eye-movement correction", lambda k, d: full_ci(d["accuracy_no_eog"]["ba"], d["accuracy_no_eog"]["ci95"])),
+            ("Boosted trees, two ears", lambda k, d: full_ci(d["trees"]["ba"], d["trees"]["ci95"])), ("Two-ear ISC minus boosted trees", lambda k, d: full_ci(d["accuracy_minus_trees"]["mean"], d["accuracy_minus_trees"]["ci95"])),
+            ("Quiz $\\rho$, local pairs ($p$)", lambda k, d: f"{f2(d['quiz_one_ear']['rho'])} ({f3(d['quiz_one_ear']['p'])})"), ("Quiz $\\rho$, two ears ($p$)", lambda k, d: f"{f2(d['quiz_two_ears']['rho'])} ({f3(d['quiz_two_ears']['p'])})")]
+    table("notch", ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule", " & A: 16 and 32 Hz & B: none & C: 32 Hz & D: 16 and 32 Hz \\\\", "Notch filters & in all experiments & & in all experiments & in Exp. 4 and 5 only \\\\", "\\midrule"],
+          [f"{name} & " + " & ".join(f(k, P[k]) for k in "ABCD") + " \\\\" for name, f in rows])
+
+    titles = {"task-stim01": "Why are Stars Star-Shaped", "task-stim02": "The Immune System Explained", "task-stim03": "Are We All Related"}
+    table("shared_videos", ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule", " & \\multicolumn{2}{c}{Second viewing with counting task} & \\multicolumn{2}{c}{Second viewing attentive (Exp.~5)} \\\\",
+                            "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}", "Video & participants & fall of ISC & participants & fall of ISC \\\\", "\\midrule"],
+          [f"{titles[v]} (Exp.~{3 if v == 'task-stim03' else 2}) & {d['n'][0]} & {f3(d['distraction'])} & {d['n'][1]} & {f3(d['second_attentive'])} \\\\" for v, d in sh["per_video"].items()])
+
     # participants and recordings actually analysed, counted from the ISC table itself
     isc = pd.read_csv(R / "bbbd_isc_bipolar.csv").query("montage == 'crosshead_T7T8'")
     design = {2: ("attentive", "distracted (counting)", "after attentive viewing"),
               3: ("attentive", "distracted (counting)", "after each attentive video"),
               4: ("attentive, videos 4--6", "attentive, videos 1--3", "after session 2"),
-              5: ("attentive", "repeat, attentive, incentive", "after session 2")}
+              5: ("attentive", "same videos, attentive, questions shown and paid", "after session 2")}
     lines = []
     for e, (s1, s2, q) in design.items():
-        d = isc[isc.experiment == e]
+        d = isc[isc.experiment == e].dropna()
         lines.append(f"{e} & {d.subject.nunique()} & {d.video.nunique()} & {len(d)} & {s1} & {s2} & {q} \\\\")
     head = ["\\begin{tabular}{cccclll}", "\\toprule",
             "Exp. & Participants & Videos & Recordings & Session 1 & Session 2 & Quiz \\\\", "\\midrule"]
@@ -303,7 +362,7 @@ def main():
               "$p$, uncorrected & & " + " & ".join(f"${pv(m['p_subject'])}$" for m in mems) + " \\\\"]
     head = ["\\begin{tabular}{lccccc}", "\\toprule",
             " & & & & \\multicolumn{2}{c}{64 channels} \\\\", "\\cmidrule(lr){5-6}",
-            " & Participants & One ear & Two ears & average & CorrCA \\\\", "\\midrule"]
+            " & Participants & Local pairs & Two ears & average & CorrCA \\\\", "\\midrule"]
     (OUT / "tables" / "quiz_per_experiment.tex").write_text(
         "\n".join(head + lines + ["\\bottomrule", "\\end{tabular}"]) + "\n", encoding="utf-8")
 
@@ -311,7 +370,7 @@ def main():
         return f"{f2(v['mean_ba'])} [{f2(v['ci95'][0])}, {f2(v['ci95'][1])}]"
 
     rows_att = [("Two ears, T7$-$T8", a2, two["decoder_attention"], eeg),
-                ("One ear, T7$-$TP7, T8$-$TP8", mon["one_ear"], one["decoder_attention"], None),
+                ("Local pairs, T7$-$TP7, T8$-$TP8", mon["one_ear"], one["decoder_attention"], None),
                 ("64 channels, average", mon["full64_average"], full["attention_decoding"]["full64"], None),
                 ("64 channels, CorrCA", ccd, None, None)]
     lines = []

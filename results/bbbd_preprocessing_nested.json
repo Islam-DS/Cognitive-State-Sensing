@@ -1,0 +1,79 @@
+{
+  "label": "exp64 nested choice of signal under other preprocessing",
+  "n_perm": 2000,
+  "A": {
+    "ba": 0.7217352379048285,
+    "ci95": [
+      0.6757276819928502,
+      0.7694341199330234
+    ],
+    "n": 57,
+    "chosen": {
+      "one ear, T7-TP7 and T8-TP8": 0,
+      "one ear, FT7-TP7 and FT8-TP8": 0,
+      "two ears, T7-T8": 57
+    }
+  },
+  "B and D": {
+    "ba": 0.7210180930721867,
+    "ci95": [
+      0.6751751063467073,
+      0.7687216983728314
+    ],
+    "n": 57,
+    "chosen": {
+      "one ear, T7-TP7 and T8-TP8": 0,
+      "one ear, FT7-TP7 and FT8-TP8": 0,
+      "two ears, T7-T8": 57
+    },
+    "p_permutation": 0.0004997501249375312,
+    "null_95": 0.5636207615132323
+  },
+  "C": {
+    "ba": 0.7209056324334102,
+    "ci95": [
+      0.6734738693391836,
+      0.7693347655701456
+    ],
+    "n": 57,
+    "chosen": {
+      "one ear, T7-TP7 and T8-TP8": 0,
+      "one ear, FT7-TP7 and FT8-TP8": 0,
+      "two ears, T7-T8": 57
+    },
+    "p_permutation": 0.0004997501249375312,
+    "null_95": 0.5636511561701334
+  },
+  "EEG only, all recordings": {
+    "ba": 0.6911839406345541,
+    "ci95": [
+      0.6454108202258466,
+      0.7383100797331876
+    ],
+    "n": 59,
+    "chosen": {
+      "one ear, T7-TP7 and T8-TP8": 0,
+      "one ear, FT7-TP7 and FT8-TP8": 1,
+      "two ears, T7-T8": 58
+    },
+    "p_permutation": 0.0004997501249375312,
+    "null_95": 0.5638201758538307
+  },
+  "five candidates": {
+    "ba": 0.7217352379048285,
+    "ci95": [
+      0.6743586861413982,
+      0.7688331805594232
+    ],
+    "n": 57,
+    "chosen": {
+      "one ear, T7-TP7 and T8-TP8": 0,
+      "one ear, FT7-TP7 and FT8-TP8": 0,
+      "two ears, T7-T8": 57,
+      "T7 and T8, release reference": 0,
+      "six channels, release reference": 0
+    },
+    "p_permutation": 0.0004997501249375312,
+    "null_95": 0.5640969097183739
+  }
+}

@@ -90,8 +90,8 @@ def isc(G, M, agg):
         return agg(num / np.sqrt(np.einsum("wcii->wci", G) * den), axis=1)
 
 
-def fold_ba(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rng=None):
-    """Per-participant balanced accuracy, leave-one-participant-out, with every reference
+def fold_hits(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rng=None):
+    """Per recording: correct or not, leave-one-participant-out, with every reference
     rebuilt without the held-out participant. `within` restricts training to the held-out
     participant's experiment, as the per-experiment CorrCA filters require."""
     rng = rng or np.random.default_rng(SEED)
@@ -125,8 +125,12 @@ def fold_ba(groups, rule="attentive", k=None, agg=np.nanmean, within=False, rng=
         clf = LogisticRegression().fit(np.concatenate(tr_x)[:, None], np.concatenate(tr_y))
         x, y, s = (np.concatenate(v) for v in zip(*te))
         hits.append(pd.DataFrame({"sub": s, "y": y, "hit": clf.predict(x[:, None]) == y}))
-    h = pd.concat(hits)
-    return h.groupby(["sub", "y"]).hit.mean().groupby("sub").mean()
+    return pd.concat(hits)
+
+
+def fold_ba(groups, *args, **kwargs):
+    """Per-participant balanced accuracy of fold_hits."""
+    return fold_hits(groups, *args, **kwargs).groupby(["sub", "y"]).hit.mean().groupby("sub").mean()
 
 
 def table(groups, rule):

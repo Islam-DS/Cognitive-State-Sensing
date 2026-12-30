@@ -1,0 +1,46 @@
+{
+  "label": "exp64 possible overlap of participants between experiments",
+  "identical_answers_of": 18,
+  "2-3": {
+    "pairs": 899,
+    "same_sex_and_age": 113,
+    "also_same_field": 13,
+    "most_identical_answers_same_sex_and_age": 11,
+    "all_match": 0
+  },
+  "2-4": {
+    "pairs": 1333,
+    "same_sex_and_age": 167,
+    "also_same_field": 3,
+    "most_identical_answers_same_sex_and_age": 14,
+    "all_match": 0
+  },
+  "2-5": {
+    "pairs": 1488,
+    "same_sex_and_age": 145,
+    "also_same_field": 0,
+    "most_identical_answers_same_sex_and_age": 13,
+    "all_match": 0
+  },
+  "3-4": {
+    "pairs": 1247,
+    "same_sex_and_age": 128,
+    "also_same_field": 6,
+    "most_identical_answers_same_sex_and_age": 12,
+    "all_match": 0
+  },
+  "3-5": {
+    "pairs": 1392,
+    "same_sex_and_age": 112,
+    "also_same_field": 6,
+    "most_identical_answers_same_sex_and_age": 12,
+    "all_match": 0
+  },
+  "4-5": {
+    "pairs": 2064,
+    "same_sex_and_age": 194,
+    "also_same_field": 6,
+    "most_identical_answers_same_sex_and_age": 13,
+    "all_match": 0
+  }
+}

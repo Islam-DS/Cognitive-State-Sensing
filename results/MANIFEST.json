@@ -384,6 +384,13 @@
   "commit": "5e43492+dirty",
   "written": "2026-12-28T17:35:16+00:00"
  },
+ "results/bbbd_overlap.json": {
+  "sha256": "a7ae9905d763ce1d3fd5b413fbcbde022d3b2e33aaa127b54a523921af66747c",
+  "bytes": 1110,
+  "writer": "exp64_preprocessing.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-28T23:47:18+00:00"
+ },
  "results/bbbd_participant_isc.csv": {
   "sha256": "ef716e51eecf4cf150a3ea68ceda2ddf4fd7b88df4c31f667ae78b019c8be855",
   "bytes": 5527,
@@ -411,6 +418,20 @@
   "writer": "exp41_bbbd_practical.py",
   "commit": "5e43492+dirty",
   "written": "2026-12-05T15:16:19+00:00"
+ },
+ "results/bbbd_preprocessing.json": {
+  "sha256": "b60e5952bfee1a6e5fcecb7e2ddd1e9a937deb726d7c129c0c4659de1f3fdd4e",
+  "bytes": 11787,
+  "writer": "exp64_preprocessing.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-29T00:00:29+00:00"
+ },
+ "results/bbbd_preprocessing_nested.json": {
+  "sha256": "314c3dab22cf8c7fad8b13601dec9b5456deaa574e651e3450e236608465d28f",
+  "bytes": 1907,
+  "writer": "exp64_preprocessing.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-29T00:10:24+00:00"
  },
  "results/bbbd_reference.json": {
   "sha256": "9c54ca5637861250f0fc01cf24d809c046463f9acc41a3424b6ffac09e50c05b",
@@ -900,7 +921,7 @@
   "bytes": 3166,
   "writer": "check_numbers.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-28T21:49:03+00:00"
+  "written": "2026-12-29T00:12:33+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",

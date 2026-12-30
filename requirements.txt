@@ -11,6 +11,8 @@ statsmodels==0.14.6
 pyriemann==0.12
 torch==2.13.0
 braindecode==1.8.1
+joblib==1.5.3
+numba==0.65.1
 
 # torch was installed with CUDA 12.6 support (cu126 build) on the original machine; on a
 # CPU-only or different-CUDA machine, install torch per https://pytorch.org/get-started/locally/

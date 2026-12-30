@@ -1,5 +1,28 @@
 # Change log of the manuscript
 
+## 2026-12-29, twelfth review round (full audit)
+
+Corrected errors
+- STEW: chance for balanced accuracy of three classes is .33, not .47. The result is above chance.
+- The videos of Experiment 5 had also been shown in Experiments 2 and 3; the text had said that the videos differed.
+- The second viewing of Experiment 5 followed known quiz questions and a promise of payment; it is no longer called repetition only.
+- One flat recording of Experiment 4 is no longer counted (1130 recordings instead of 1131). It had never entered a result.
+- "28% of recordings" was a balanced error rate. The ordinary error is 29%.
+- The interference line at 16 and 32 Hz is absent from the two-ear signal; the supplement had not said so.
+
+New analyses (exp64, plan Section 11)
+- Four choices of notch filter; EEG only with the 27 recordings without an EOG file; five candidate signals; shared videos; ordinary accuracy; flow of recordings; possible overlap of participants.
+- On the three shared videos the order-matched accuracy is .49. The falls of ISC do not differ significantly over participants; with equal weight per video the interval of the difference excludes zero.
+- Accuracy without eye-movement correction is now averaged over 100 draws, like the accuracy it is compared with. It is still .69.
+
+Documents
+- Supplement: flow table, chronology, table of all tests, notch table, spectra, shared videos. New: docs/bbbd_statistical_audit.md, docs/bbbd_reproducibility.md.
+- References: Jaeger et al. 2020 and the EduGage article. Permanent links for all datasets. AI statement extended.
+- "One ear" became "local pairs at each ear" in text, tables and Figure 2.
+- Code: `fold_hits` was split off `fold_ba` in exp47 without any change of results. New leakage test for the choice of signal.
+- The results ledger now holds 133 values.
+- The table of the around-ear result by source study is now Table S7 (it was Table S2).
+
 ## 2026-12-29, eleventh review round
 
 - New: a cluster bootstrap of the nested accuracy that repeats the choice of signal and rebuilds every reference (exp63), interval .64 to .78. The interval of .67 to .77 is kept and

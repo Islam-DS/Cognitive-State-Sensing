@@ -192,3 +192,25 @@ Prompted by review: the interval of the nested accuracy resamples the 57 accurac
    as in exp47. Percentile interval, reported next to the participant-level interval whatever it shows.
 2. Copies are handled as weights. Before the run the weighted code must again equal `fold_ba` of exp47 on resampled data.
 3. The permutation test of Section 9 is rerun with the final script and must give the same values.
+
+## 11. Seventh round, written 2026-12-29 after all results of Sections 1 to 10 were known
+
+Prompted by a full audit of the paper. All exploratory. Settings are fixed here, every result is reported, and the main pipeline (A) stays
+the main pipeline whatever the others give.
+
+1. **Notch filters.** The line at 16 and 32 Hz was seen in Experiments 4 and 5, but the notches were applied to all four. Four pipelines: A, both notches in every
+   experiment (as in the paper); B, no notch anywhere; C, 32 Hz only; D, both notches in Experiments 4 and 5 only. Reported for each: ISC in both viewings and its fall, accuracy with
+   two ears fixed (100 draws), nested accuracy with the choices made and its permutation p (10000), accuracy without EOG regression, quiz relation, boosted trees, fall of ISC in
+   Experiment 5. Power spectra of the raw two-ear signal show in which experiments the line exists: power at 16 and 32 Hz against the neighbouring 1 to 2 Hz on either side.
+2. **EEG only.** The accuracy without EOG regression used only recordings that have an EOG file. Three configurations: with EOG regression; without it on the same recordings (paired
+   difference by participant, Wilcoxon); without it on every EEG recording of Experiments 2 and 3, including the 27 without an EOG file. No recording is excluded for quality; amplitude and length of the 27
+   are reported next to those of the others.
+3. **Wider set of candidate signals.** The pilot and the first full analysis (exp38, exp39) also computed ISC averaged over T7 and T8 and over six channels near the ears, against the reference of the
+   release. The nested choice and its permutation test are repeated with these two added to the three candidates.
+4. **Same videos.** All three videos of Experiment 5 were also shown in Experiment 2 or 3. The fall of ISC and the order-matched accuracy are repeated on these three videos only, with the
+   method of Section 6 (1000 permutations).
+5. **Raw error.** Ordinary accuracy and the confusion matrix of the two-ear classifier, averaged over the 100 draws.
+
+Changed on the same day, before any permutation result of this section had been seen: the permutation tests of items 1 and 3 use 2000 instead of 10000 permutations, because of
+computing time. The smallest possible p is then 1/2001. For item 4 the interval of the difference with equal weight per video resamples participants with all their videos.
+Added: accuracy with EEG only is also tested with the nested choice of signal.

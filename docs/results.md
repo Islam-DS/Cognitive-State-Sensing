@@ -325,9 +325,10 @@ longer the whole argument, per the headline finding above.
 STEW's rating-based framing is the harder, more meaningful problem (a genuine attempt at
 graded workload rather than a coarse rest/task split) and it is also the framing whose
 honest signal is weakest. LOSO balanced accuracy of 0.551 carries a 95% CI of
-**[0.457, 0.646]**, close enough to chance (0.467) at the lower bound that "STEW's
-rating-based workload signal is subject-independently detectable at all" is supported but
-not secure by this result alone. This is stated here, in the results proper, at the same
+**[0.457, 0.646]**. An earlier version of this paragraph compared that interval with 0.467 and called
+the signal barely secure. That was a mistake: 0.467 (42 of 90 units) is the share of the largest class, the baseline
+for ordinary accuracy (which was 0.611). Chance for the balanced accuracy of three classes is 1/3, and the
+whole interval lies above it. The signal is therefore detectable in new subjects, but modest. This is stated here, in the results proper, at the same
 weight as the ceiling numbers above it, not held back for a limitations paragraph at the
 end, where a reader who stopped reading at the headline table would miss it.
 
@@ -765,3 +766,10 @@ references: .78 [.65, .90], other study .77, own study .62.
 Nested accuracy .72, p = 1/10001. Permuted accuracy: mean .50, 95th percentile .56, largest .64. In permuted data the choice was spread over the three signals (.39, .20, .40).
 
 Cluster bootstrap of the nested accuracy (5000 resamples, choice of signal repeated): .64 to .78; with two ears fixed, on the same resamples, .65 to .78.
+
+## BBBD paper: full audit (exp64)
+
+Notch filters (both everywhere, none, 32 Hz only, both in Experiments 4 and 5 only): two-ear accuracy .721, .720, .720, .720. The 16 Hz line is absent from the raw T7-T8 signal in all experiments.
+EEG only: .69 on the 596 recordings with an EOG file (.027 below the main analysis, p = .008), .69 on all 623 recordings of 59 participants. Ordinary accuracy .71 (attentive .77, distracted .66).
+Three videos shared by Experiment 5 and Experiments 2 and 3: fall of ISC .043 with the counting task, .032 in the second attentive viewing (p = .44); by video .105 against .017, .057 against .036, .011 against .048; difference with equal
+weight per video .024 [.006, .042]; order-matched accuracy .49 [.40, .57].

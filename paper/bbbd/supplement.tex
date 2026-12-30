@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{longtable}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
@@ -17,22 +18,39 @@
 \author{Md. Mahbubul Islam}
 \date{}
 \renewcommand{\thesection}{S\arabic{section}}
-
-\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 
 \begin{document}
+\emergencystretch=2em
 \maketitle
 
 \section{Detailed methods}
 
+\paragraph{Recordings and participants (BBBD).} Table~\ref{tab:flow} follows the recordings from the release to the analysis. The \nFlowNoEog{} recordings without a file for the eye electrodes (EOG) are all in
+Experiment~2. Two participants of that experiment have no such file for any recording and are therefore missing from the main analysis. One recording of Experiment~4 is flat in all channels. One participant in Experiment~2
+and one in Experiment~5 have no EEG. One participant of Experiment~2 with EEG has no quiz record in the release, which gives no reason.
+
+The analyses use these recordings as follows. Viewing conditions: Experiments~2 and~3, \nNSubjAtt{} participants, \nRawN{} recordings. EEG only: the same experiments, \nEegOnlyN{} participants, \nEegOnlyRec{} recordings. Quiz:
+all four experiments, \nNSubjMem{} participants, viewings followed by the quiz. Second viewings: \nNSubjAtt{} participants of Experiments~2 and~3 and \nRepN{} of Experiment~5. Gaze: \nGazeN{} participants, \nGazeRec{} recordings.
+
+The release numbers participants separately in each experiment and does not say whether anyone took part in more than one. We treated them as different people. This is an assumption. We compared age, sex, field of
+study and questionnaire answers between experiments. No pair matched in all of them, but this cannot rule out overlap. No reference mixes experiments. The threshold is fitted on Experiments~2 and~3 together, so an overlap between
+these two would matter most.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Recordings of BBBD from the release to the analysis.}
+\label{tab:flow}
+\resizebox{\linewidth}{!}{\input{tables/flow}}
+\end{table}
+
 \paragraph{Preprocessing (BBBD).} EEG and six EOG channels were released at 128~Hz. We applied a zero-phase FIR
-band-pass filter (1--45~Hz) and notch filters at 16 and 32~Hz (MNE-Python defaults), which remove an interference line
-present in Experiments~4 and~5. The six EOG channels, filtered in the same way, and an intercept were regressed out of every EEG
-channel by least squares. Signals were then resampled to 32~Hz. Recordings without an EOG file were
-excluded (27, all in Experiment~2). The 64-channel analyses used an average reference. One participant of
-Experiment~2 has no quiz record. The release does not link participants across experiments, so they were
-treated as different people.
+band-pass filter (1--45~Hz) and notch filters at 16 and 32~Hz (MNE-Python defaults). The notches were chosen because an interference line had been seen at these frequencies in Experiments~4 and~5, and they were applied to all experiments.
+Section~S2 shows that this line is absent from the two-ear signal and that the results do not depend on the notches. The six EOG channels, filtered with the same band-pass filter, and an intercept were regressed out of every EEG
+channel by least squares. The band-power features of the boosted trees, and the input of the first EEGNet, were taken from this signal at 128~Hz. For ISC, and for the tuned EEGNet and the Riemannian decoder, the signal was then resampled to 32~Hz, which limits it to frequencies below
+16~Hz. The order was the same for training and test participants. The 64-channel analyses used an average reference.
 
 \paragraph{References in each fold.} With participant $A$ left out, the reference of a training recording was the
 attentive viewing of the other training participants. The reference of $A$'s recordings was the attentive viewing
@@ -51,7 +69,7 @@ advance.
 (1--4, 4--8, 8--13, 13--30 and 30--45~Hz). Epoch probabilities were averaged per recording. Pooled cross-validation
 used five folds and kept recordings, but not participants, apart.
 
-\paragraph{EEGNet.} The default braindecode architecture on raw 4-s epochs at 128~Hz: Adam, learning rate $10^{-3}$, batch
+\paragraph{EEGNet.} The default braindecode architecture on 4-s epochs of the preprocessed signal at 128~Hz: Adam, learning rate $10^{-3}$, batch
 size 64, cross-entropy loss, at most 150 epochs, early stopping with a patience of 20 on four further training participants, who were not used for fitting. Signals were standardised with the mean and standard deviation of the
 training data.
 The tuned version used 30-s windows at 32~Hz and a first kernel of 16 samples. It had four configurations: learning rate $10^{-3}$ or
@@ -96,22 +114,48 @@ the other listeners is highest for the excerpt that was heard. Significance was 
 all references. The permutation test for attention (\nNPerm{} permutations) swapped the two conditions within random
 participants and reran the whole pipeline, including references, centring and threshold, with the two-ear signal fixed. Section~S2 gives the test that also repeats the choice of signal. Quiz scores were permuted within experiments (\nNPermQuiz{} permutations).
 All other confidence intervals use \nNBoot{} bootstrap resamples of the scores of the participants and are conditional on the references used. Intervals and tests treat the participant as the unit. The \nHolmN{} main tests are the quiz relation and the ISC
-difference, each for the single-ear pairs, the two-ear signal, the 64-channel average and CorrCA; distraction against repetition; and ISC against each
+difference, each for the local pairs, the two-ear signal, the 64-channel average and CorrCA; the fall of ISC with the counting task against the second attentive viewing; and ISC against each
 of the two default decoders. Their largest corrected $p$ is \nHolmMax{}.
 
 \paragraph{SEED-VIG and STEW.} Both used log band power and the same boosted trees. SEED-VIG: 17 channels, 8-s epochs, drowsy when
 PERCLOS (share of time the eyes are closed) was at least \nSvCutoff{}, first 300~s not scored. STEW: 14 channels, 4-s
-epochs, one recording at rest and one during multitasking per person, and self-ratings grouped as 1--3, 4--6 and 7--9. In STEW each
+epochs, one recording at rest and one during multitasking per person, and self-ratings grouped as 1--3, 4--6 and 7--9. Chance for balanced accuracy is one half for two classes and \nStewRatingChance{} for three. In STEW each
 class is one continuous recording, so a pooled split puts parts of the same recording on both sides; this is why its pooled
 accuracy reaches \nStewRatingPooled{}.
 
-\paragraph{Planning and families of tests.} No plan was deposited in a public registry; the order of events is documented in the code repository. The BBBD analysis
-plan was fixed on Experiment~2 before Experiments~3 to~5 were loaded, with the single-ear pairs as the primary test of the quiz relation. The two-ear signal
-was a secondary signal in that plan. It became the main signal for attention after the results were seen: with the single-ear pairs, the fall of ISC under distraction could not be told apart from its
-fall under repetition ($p = \nRepOneP{}$, with the reference used at that stage), and with two ears it could. The quiz relation, the primary test, is reported for both. Later reviews changed the reference and added the two comparisons with trained decoders to the main family, which grew from nine to eleven tests. The three planned tests on external data and eye tracking
+\paragraph{Planning and families of tests.} No plan was deposited in a public registry, and nothing in this paper is preregistered. The order of events is documented in the code repository and summarised in Table~\ref{tab:chronology}. Table~\ref{tab:tests} lists every test. The BBBD analysis
+plan was fixed on Experiment~2 before Experiments~3 to~5 were loaded, with the local pairs at each ear as the primary test of the quiz relation. The two-ear signal
+was a secondary signal in that plan. It became the main signal for attention after the results were seen: with the local pairs, the fall of ISC under distraction could not be told apart from its
+fall in the second attentive viewing of Experiment~5 ($p = \nRepOneP{}$, with the reference used at that stage), and with two ears it could. The quiz relation, the primary test, is reported for both. Later reviews changed the reference and added the two comparisons with trained decoders to the main family, which grew from nine to eleven tests. The three planned tests on external data and eye tracking
 (in-ear matching, around-ear speaker with ten minutes, gain over eye tracking) were fixed before their results were computed. The five follow-up tests (order matching,
 thirty minutes of around-ear EEG, comparison with the Riemannian decoder against a margin, headband delays, tuned ear-level classifier) were planned after seeing the first external results. All other $p$ values, including
 Tables~\ref{tab:paired} and~\ref{tab:study}, are exploratory and uncorrected.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Order in which the analyses were fixed. ``Known'' lists the results that had been seen at that point.}
+\label{tab:chronology}
+\begin{tabular}{@{}>{\raggedright}p{8mm}>{\raggedright}p{58mm}>{\raggedright}p{40mm}>{\raggedright\arraybackslash}p{36mm}@{}}
+\toprule
+Step & Analyses & Known & Status \\
+\midrule
+1 & Pilot: ISC and band-power decoders on Experiment~2, with T7 and T8, six channels near the ears and 64 channels & nothing & pilot \\
+2 & Plan for Experiments~2 to~5: quiz relation with local pairs as primary test, ISC difference, decoders & pilot & planned, except for data from Experiment~2 \\
+3 & Two-ear signal made the main one for the viewing conditions; CorrCA and EEGNet added & results of step 2 & chosen after results \\
+4 & Attentive reference instead of a reference from the same condition; references rebuilt in every fold; tests against decoders & steps 1--3 & added in review \\
+5 & Ear-electrode datasets, gaze, lectures, headband, tuned decoders, new videos & steps 1--4; published results of these datasets & planned before their results \\
+6 & Order matching, thirty minutes, margins, headband delays, tuned ear classifier & steps 1--5 & follow-up \\
+7 & Source studies, paired differences, signal chosen in the folds and its permutation test and bootstrap, no beamforming & steps 1--6 & exploratory, in review \\
+8 & Notch filters, EEG only, five candidate signals, shared videos, ordinary accuracy & steps 1--7 & exploratory, in review \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tests}
+}
 
 \paragraph{Software.} MNE-Python \nVerMne{}, scikit-learn \nVerSklearn{}, SciPy \nVerScipy{}, NumPy \nVerNumpy{}, pandas
 \nVerPandas{}.
@@ -122,17 +166,57 @@ Over the 100 draws of the omitted reference viewer, mean accuracy had a standard
 \nOmSeedMin{}--\nOmSeedMax{}). Without any omission it was \nOmNone{}. When every possible omission was tried, the least and
 most favourable choices gave \nOmWorst{} and \nOmBest{}. With the two-ear signal fixed, the cluster bootstrap gave
 \nBaClusterLo{}--\nBaClusterHi{} for accuracy, \nDiffClusterLo{}--\nDiffClusterHi{} for the ISC difference,
-\nRatioClusterLo{}--\nRatioClusterHi{} for the ratio of distraction to repetition and \nRhoClusterLo{}--\nRhoClusterHi{} for
+\nRatioClusterLo{}--\nRatioClusterHi{} for the ratio of the two falls of ISC and \nRhoClusterLo{}--\nRhoClusterHi{} for
 the quiz relation. In relabelled data, the 95th percentile of accuracy was \nBaNullHi{}. The permutation $p$ of the quiz relation was
 \nRhoPermP{}; it did not differ significantly between experiments (Cochran's $Q = \nHetQ{}$, $p = \nHetP{}$), although this test has
 little power. A reference from the viewer's own condition, as in earlier work, gave \nCondBa{}, but it uses the label
 being predicted.
 
+\paragraph{Notch filters.} Figure~\ref{fig:spectra} shows the spectrum of the unfiltered two-ear signal. The power at 16~Hz exceeded that of its neighbours by more than 3~dB in \nLineTwo{}\% of the recordings of Experiments~4 and~5. The line does exist in
+these experiments, but in single channels: the most affected of the 64 channels passed the same limit in up to \nLineWorst{}\% of the recordings. The notches were thus not needed for the two-ear signal. Table~\ref{tab:notch} repeats the main analyses with four choices of filter. We
+did not select a filter by its results, and the paper keeps pipeline~A. The resampling to 32~Hz removes everything from 16~Hz upwards, so for ISC the notches can only act at the edge of the band. The quiz relation, the choice of the signal and the
+permutation test were as stable as the accuracy. The boosted trees, which use the band up to 45~Hz, also changed little.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figS1_spectra.pdf}
+\caption{Power spectrum of the two-ear signal before any filtering of ours: median (line) and 10th to 90th percentile (band) of the recordings in each experiment. Dotted lines mark 16 and 32~Hz}
+\label{fig:spectra}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The main analyses with four choices of notch filter. Pipeline~A is the one of the paper. B and D are identical in Experiments~2 and~3 and differ only in results that use Experiments~4 and~5. Brackets show 95\% intervals over
+participants. The permutation tests repeat the choice of the signal; they use \nNPerm{} permutations for A and \nNPermSens{} for the others, so the smallest possible $p$ differs.}
+\label{tab:notch}
+\resizebox{\linewidth}{!}{\input{tables/notch}}
+\end{table}
+
+\paragraph{EEG without eye electrodes.} The regression on eye electrodes is part of the main analysis, and an ear device would not have them. We compared three configurations with the same draws. (1) With regression: \nIscBaTwo{}. (2) Without it, on the same \nRawN{} recordings of
+\nNSubjAtt{} participants: \nNoEogBa{} (\nNoEogBaLo{}--\nNoEogBaHi{}). The paired difference was \nEogDiff{} (\nEogDiffLo{}--\nEogDiffHi{}, $p = \nEogDiffP{}$). (3) Without it, on all \nEegOnlyRec{} recordings of \nEegOnlyN{} participants, including the \nFlowNoEog{} recordings without an EOG file:
+\nEegOnlyBa{} (\nEegOnlyBaLo{}--\nEegOnlyBaHi{}). The two participants who were missing before had accuracies of \nEegOnlySubA{} and \nEegOnlySubB{}. No recording was excluded for quality: the added recordings had the same length as the others and a similar amplitude. When the signal was chosen inside the
+cross-validation in configuration~3, two ears were chosen for \nEegOnlyTwo{} of \nEegOnlyN{} participants (accuracy \nEegOnlyNest{}, permutation $p = \nEegOnlyNestP{}$).
+
+\paragraph{Shared videos.} All three videos of Experiment~5 were also shown in Experiment~2 or~3 (same title, address and length). The documentation of the release says that before the second viewing of Experiment~5 participants were shown the questions and promised money for correct answers, and that they watched with focus. A general
+paragraph in the same file, repeated for every experiment, mentions counting backwards; we followed the description that is specific to Experiment~5. Table~\ref{tab:shared} compares the fall of ISC between the first and the second viewing on these videos. The average over participants gives \nShDropDis{} (\nShDropDisLo{}--\nShDropDisHi{},
+$n = \nShNDis{}$) with the counting task and \nShDropRep{} (\nShDropRepLo{}--\nShDropRepHi{}, $n = \nShNAtt{}$) in the second attentive viewing (Mann-Whitney $p = \nShP{}$). With equal weight for each video the difference is \nShExcess{} (\nShExcessLo{}--\nShExcessHi{}, participants resampled with all their videos), which excludes zero.
+The order-matched accuracy on these videos was \nShOrd{} (\nShOrdLo{}--\nShOrdHi{}, $p = \nShOrdP{}$, \nShOrdNDis{} and \nShOrdNAtt{} participants). Each participant of Experiment~3 contributes only one of the videos, so these estimates are less precise than those of the main text. They show that
+the excess of the fall under the counting task over the fall in Experiment~5 depends on the videos and on how they are averaged, and that the ratio in the main text is not a stable estimate.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Fall of two-ear ISC from the first to the second viewing, on the three videos that both groups watched.}
+\label{tab:shared}
+\resizebox{\linewidth}{!}{\input{tables/shared_videos}}
+\end{table}
+
 \paragraph{Choice of the ear signal.} The two-ear signal was chosen after results had been seen, so we repeated the choice for each test participant from the other participants only.
-The candidates were the three signals that had been compared when the choice was made: T7$-$TP7 with T8$-$TP8 (accuracy \nIscBaOne{}), FT7$-$TP7 with FT8$-$TP8 (\nOneFrontBa{}) and T7$-$T8
+The candidates were the three bipolar signals that had been compared when the choice was made: T7$-$TP7 with T8$-$TP8 (accuracy \nIscBaOne{}), FT7$-$TP7 with FT8$-$TP8 (\nOneFrontBa{}) and T7$-$T8
 (\nIscBaTwo{}). Rule~(a) took the signal with the highest accuracy in an inner leave-one-participant-out loop. It chose the two-ear signal for \nNestTwo{} of \nNSubjAtt{}
 participants, with an accuracy of \nNest{} (\nNestLo{}--\nNestHi{}). Rule~(b) imitated the choice that was made in fact and took the signal whose ISC fell most under distraction compared with
-repetition. It chose the two-ear signal for \nNestExcessTwo{} participants (accuracy \nNestExcess{}). The choice is therefore stable, and in this analysis it did not use the test participant. We tested the accuracy of rule~(a) by
+the second attentive viewing. It chose the two-ear signal for \nNestExcessTwo{} participants (accuracy \nNestExcess{}). The choice is therefore stable, and in this analysis it did not use the test participant. We tested the accuracy of rule~(a) by
 permutation. The two conditions were swapped within random participants, and the whole procedure was repeated \nNPerm{} times: references, centring, threshold, choice of signal in the inner loop and
 prediction of the test participant. For the reference of a test participant, accuracy was averaged over every possible omitted viewer, in the true and the permuted data. The 95th percentile of permuted
 accuracy was \nNestNullHi{} and the largest value \nNestNullMax{}, against \nNest{} in the true data ($p = \nNestPermP{}$, the smallest value possible). The test accounts for choosing among the three signals. It does not
@@ -144,11 +228,15 @@ or crossed a fold. The interval was \nNestClusterLo{}--\nNestClusterHi{}, a litt
 them in \nNestBootAll{}\% of the resamples. The analysis does not replace new data, because all
 candidates come from one dataset.
 
-ISC fell by \nOneDropDis{} under distraction and by \nOneDropRep{} under repetition with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
+The three candidates are not everything we had looked at. The pilot and the first full analysis had also computed ISC averaged over T7 and T8 and over the six channels near the ears, measured against the reference of the release. (The 64-channel average was computed too, but is no signal
+of an ear device.) With these two added, rule~(a) chose the two-ear signal for \nWideTwo{} of \nNSubjAtt{} participants. The accuracy was \nWideBa{} (\nWideBaLo{}--\nWideBaHi{}) and the permutation test, with all five candidates, gave $p = \nWideP{}$. Frequency bands and further derivations were only searched later, inside the training participants, for
+the tuned classifier of Section~S3.
+
+ISC fell by \nOneDropDis{} with the counting task and by \nOneDropRep{} in the second attentive viewing of Experiment~5 with the first pair, by \nOneFrontDropDis{} and \nOneFrontDropRep{} with the second, and by
 \nAttDiffTwo{} and \nRepDrop{} with two ears. We tested the largest of the three standardised differences against its distribution when participants were randomly assigned to the two groups (10000
 permutations). This corrects for choosing among the three signals and gave an exploratory $p$ of \nSelP{}. It is not corrected for the other main tests; the Holm-corrected
 value in the main text ($p = \nRepExcessHolm{}$) covers those tests but not the choice of signal. The permutation assumes that participants are exchangeable between the two groups. The
-groups correspond to different experiments, with different videos and an incentive in the second viewing of Experiment~5, and were not randomly assigned. The $p$ value
+groups correspond to different experiments, with different sets of videos and with known quiz questions and payment in the second viewing of Experiment~5, and were not randomly assigned. The $p$ value
 therefore does not establish a causal effect of attention.
 
 \paragraph{Paired comparisons.} Table~\ref{tab:paired} gives the difference between two-ear ISC and every other method in the same participants.
@@ -191,7 +279,7 @@ shared response therefore carries over between two groups of listeners recorded 
 \centering
 \small
 \caption{Attended speaker from around-ear electrodes (ds004015): balanced accuracy with 95\% intervals, by source study of the listener (columns) and of the
-references (rows). Study~A: Jaeger et al.\ 2020, $n = \nStAN{}$. Study~B: Holtze et al.\ 2021, $n = \nStBN{}$ (as named in the dataset; \citealp{holtze2022eareeg}). $p$: one-sided, attended side permuted within study, uncorrected.
+references (rows). Study~A: \citealp{jaeger2020}, $n = \nStAN{}$. Study~B: Holtze et al.\ 2021, $n = \nStBN{}$ (as named in the dataset; \citealp{holtze2022eareeg}). $p$: one-sided, attended side permuted within study, uncorrected.
 The first and fourth rows repeat the analyses of the main text. Their intervals and $p$ values differ slightly
 because the reference listeners were drawn again and the permutation was restricted to listeners of the same study.}
 \label{tab:study}

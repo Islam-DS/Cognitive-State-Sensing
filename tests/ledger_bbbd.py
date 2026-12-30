@@ -24,7 +24,13 @@ ROWS = [
         ("ISC difference", "AttDiffTwo", "bbbd_reference", "eog/attention_diff", 3),
         ("Accuracy, permutation p", "BaPermP", "bbbd_foldwise", "dependence/ba_p_permutation", "p"),
         ("Video left out of threshold", "NewVid", "bbbd_controls", "new_participant_and_video/ba", 2),
-        ("No eye-movement correction", "NoEogBa", "bbbd_foldwise", "no_eog/isc_loso_ba", 2),
+        ("No eye-movement correction, same recordings", "NoEogBa", "bbbd_preprocessing", "eeg_only/same_recordings/ba", 2),
+        ("EEG only, all recordings", "EegOnlyBa", "bbbd_preprocessing", "eeg_only/all_recordings/ba", 2),
+        ("EEG only, participants", "EegOnlyN", "bbbd_preprocessing", "eeg_only/all_recordings/n", 0),
+        ("EEG only, recordings", "EegOnlyRec", "bbbd_preprocessing", "eeg_only/all_recordings/recordings", 0),
+        ("Gain from eye-movement correction", "EogDiff", "bbbd_preprocessing", "eeg_only/with_minus_without/mean", 3),
+        ("its p", "EogDiffP", "bbbd_preprocessing", "eeg_only/with_minus_without/p", "p"),
+        ("Recordings classified", "RawN", "bbbd_preprocessing", "raw_error/n_recordings", 0),
         ("Mixed reference", "UnlBa", "bbbd_foldwise", "unlabelled_reference/isc_loso_ba", 2),
         ("One ear", "IscBaOne", "bbbd_foldwise", "one_ear/isc_loso_ba", 2)]),
     ("BBBD, viewing order", [
@@ -35,6 +41,10 @@ ROWS = [
         ("ISC drop, repetition", "RepDrop", "bbbd_reference", "eog/repeat_drop", 3),
         ("First viewings called distracted, %", "RepFirst", "bbbd_controls", "repetition/called_distracted_first", "%"),
         ("Second viewings called distracted, %", "RepSecond", "bbbd_controls", "repetition/called_distracted_second", "%"),
+        *[(f"Shared videos, {n}", m, "bbbd_preprocessing", f"shared_videos/{q}", f) for n, m, q, f in
+          (("fall with counting task", "ShDropDis", "drop_distraction", 3), ("fall in second attentive viewing", "ShDropRep", "drop_repeat", 3), ("p", "ShP", "p", "p"),
+           ("difference, equal video weight", "ShExcess", "excess_equal_video_weight/mean", 3), ("order-matched accuracy", "ShOrd", "order_matched/ba", 2),
+           ("order-matched, lower limit", "ShOrdLo", "order_matched/ci95/0", 2), ("order-matched, upper limit", "ShOrdHi", "order_matched/ci95/1", 2), ("order-matched, p", "ShOrdP", "order_matched/p_permutation", "p"))],
         ("Distraction against repetition, one ear, p", "RepOneP", "bbbd_practical", "primary_T7TP7_T8TP8/repeat_viewing/excess_p_mannwhitney", "p")]),
     ("BBBD, choice of signal", [
         ("Accuracy, chosen by inner accuracy", "Nest", "bbbd_selection", "inner_accuracy/ba", 2),
@@ -46,6 +56,10 @@ ROWS = [
         ("Nested accuracy, cluster interval, high", "NestClusterHi", "bbbd_nested_permutation", "cluster_bootstrap/nested_ci95/1", 2),
         ("Two ears chosen across resamples, %", "NestBootShare", "bbbd_nested_permutation", "cluster_bootstrap/two_ears_chosen_share", "%"),
         ("Resamples that chose two ears for all, %", "NestBootAll", "bbbd_nested_permutation", "cluster_bootstrap/two_ears_chosen_for_all", "%"),
+        ("Accuracy, five candidates", "WideBa", "bbbd_preprocessing_nested", "five candidates/ba", 2),
+        ("Folds that chose two ears, five candidates", "WideTwo", "bbbd_preprocessing_nested", "five candidates/chosen/two ears, T7-T8", 0),
+        ("Five candidates, permutation p", "WideP", "bbbd_preprocessing_nested", "five candidates/p_permutation", "p"),
+        ("EEG only, all recordings, nested accuracy", "EegOnlyNest", "bbbd_preprocessing_nested", "EEG only, all recordings/ba", 2),
         ("Permuted accuracy, 95th percentile", "NestNullHi", "bbbd_nested_permutation", "nested/null_95", 2),
         ("Permuted accuracy, largest", "NestNullMax", "bbbd_nested_permutation", "nested/null_max", 2)]),
     ("BBBD, quiz", [
@@ -101,7 +115,9 @@ ROWS = [
         ("SEED-VIG, known people", "SvPooled", "ladder_seed_vig_summary", "overlap_with_legacy/pooled_vs_auto/new_mean", 2),
         ("SEED-VIG, six ear channels", "SvEarSix", "seed_vig_ear_ladder", "ear_6/mean_balanced_accuracy", 2),
         *[(f"STEW {k}, {a}", f"Stew{k.title()}{b}", "stew_partition_gap_summary", f"framings/{k}/{c}/balanced_accuracy", 2)
-          for k in ("lohi", "rating") for a, b, c in (("new people", "Loso", "loso"), ("known people", "Pooled", "pooled"))]]),
+          for k in ("lohi", "rating") for a, b, c in (("new people", "Loso", "loso"), ("known people", "Pooled", "pooled"))],
+        ("STEW rating, ordinary accuracy, new people", "StewRaw", "stew_partition_gap_summary", "framings/rating/loso/accuracy", 2),
+        ("STEW rating, share of the largest class", "StewPrev", "stew_partition_gap_summary", "framings/rating/chance", 2)]),
 ]
 # corrected p-values, recomputed here with Holm's step-down rule from the uncorrected ones
 FAMILIES = {

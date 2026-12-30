@@ -416,3 +416,39 @@ accuracies as exp47, now also on resampled data. The script, its output and its 
 **3. Abstract.** It now separates the fixed two-ear analysis from the analysis with nested selection.
 
 **4. Qualifications.** The statements on viewing order, on the exploratory p of .020 and on causal claims are unchanged.
+
+# Response to Reviewer 2, twelfth round (full audit)
+
+Table and section numbers in the earlier rounds refer to the versions of those rounds. The table of the around-ear result by source study, formerly Table S2, is now Table S7.
+
+We checked the whole paper against the code, the result files and the documentation of the datasets. This found one wrong baseline, one wrong statement about the videos, one missing fact about
+Experiment 5 and one unusable recording that had been counted. All are corrected. New analyses are in exp64, with a plan written before the run (Section 11 of docs/bbbd_upgrade_plan.md). The most important new result
+weakens the paper: on the three videos that both groups had watched, distracted and attentive second viewings could not be told apart. It is in the abstract, the results, Table 2, Figure 2, the discussion and the conclusion.
+
+| Issue | Why it mattered | What was changed | New analysis | Where | What remains |
+|---|---|---|---|---|---|
+| 1. Notch filters | Filters at 16 and 32 Hz were applied to experiments without a known line | Spectra and four pipelines (A to D) reported. The line is absent from the two-ear signal in all experiments; in Experiments 4 and 5 it occurs in single channels of about one recording in ten. Accuracy was .720 to .721 in all four, two ears were chosen for all 57 participants, and the quiz relation, the fall of ISC and the boosted trees hardly changed. The paper keeps pipeline A | exp64 | Methods; Supplement S2, Fig. S1, Table S4 | none |
+| 2. STEW baseline | .467 is the share of the largest class, not chance for balanced accuracy | Chance is now .33. The result (.55, interval .46 to .65) is called modest but above chance. Class share (.47) and ordinary accuracy (.61) are given separately. Predictions are unchanged | no | Results, Table 5, Supplement S1 | none |
+| 3. Experiment 5 | The second viewing followed known quiz questions and a promise of payment, so it is no plain repetition | Protocol checked in the documentation of the release. "Repetition only" and "repetition effect" removed. The ratio is descriptive and its p values are said not to show an effect of attention. We had also written that the groups saw different videos; in fact all three videos of Experiment 5 were shown in Experiment 2 or 3 | Same three videos: fall of ISC .043 against .032 (p = .44); order-matched accuracy .49 (.40 to .57). With equal weight per video the falls differ by .024 (.006 to .042) | Abstract, Data, Method, Results, Table 2, Fig. 2, Discussion, Supplement S2 | the effect of attention cannot be separated in these data |
+| 4. Recordings without EOG | The analysis without EOG regression had still left these out | Three configurations: with regression .72; without, same 596 recordings, .69 (difference .027, p = .008); without, all 623 recordings of 59 participants, .69 (.65 to .74) | exp64 | Results, Table 2, Fig. 2, Supplement S2 | none |
+| 5. Flow of recordings | Counts could not be traced to the release | Flow table from the raw files. One recording of Experiment 4 is flat, so 1130 recordings are analysed, not 1131. The release gives no reason for the one missing quiz record and does not say whether participants overlap; this is now an assumption | exp64 | Data, Table 1, Supplement S1 | overlap cannot be ruled out |
+| 6. Sampling rate | 30 to 45 Hz power cannot come from a 32 Hz signal | Confirmed in the code: band power was computed at 128 Hz, before resampling, in training and test data alike. Now stated. It is the filtered and regressed signal at 128 Hz, not the unprocessed one | no | Method, Supplement S1 | none |
+| 7. Nested validation | Must not leak and must not be called external validation | Code read against all eight points; no error found. A new test replaces the EEG and labels of a test participant and confirms that the signal chosen for them does not change. The two intervals keep their separate descriptions | test only | Results; tests/test_bbbd_references.py | new data needed |
+| 8. Different p values | They test different hypotheses | One table lists every test with null hypothesis, procedure, resamples, family, p and status | no | Supplement, Table S3; docs/bbbd_statistical_audit.md | none |
+| 9. Search history | More signals had been computed than the three candidates | True: the pilot and first analysis also used T7 and T8 and six channels against the reference of the release. With these two added as candidates, the two-ear signal was again chosen for all 57 participants (accuracy .72, permutation p = .0005, the smallest value possible with 2000 permutations). | exp64 | Results, Supplement S2 | none |
+| 10. Labels | Counting is a dual task, not measured inattention | Stated in Data and Limitations; abstract and conclusion name the counting task | no | throughout | compliance was not recorded |
+| 11. ds004015 | Verification asked | Scripts read: the listener is in no reference, references are rebuilt per listener, selected blocks are without beamforming, sides are 17 and 19 and scored by balanced accuracy, 30 minutes is called a follow-up. No change | no | - | none |
+| 12. Ear-SAAD | Verification asked | .32, .23 and .26 agree with the result file; described as excerpt matching. No change | no | - | none |
+| 13. Gaze | Verification asked | Script agrees with the description (both directions, gaps, length, scaling and weights from training data). No change | no | - | none |
+| 14. Reference size | "Ten are enough" claims equivalence | Now a plateau at about five to ten, no minimum established | no | Results, Discussion | none |
+| 15. Error rate | 28% was a balanced error rate | Ordinary error is 29% of 596 recordings: 23% of attentive and 34% of distracted ones | exp64 | Results | none |
+| 16. Chronology | Planned and later analyses must be distinguishable | New table with the order of all analyses and what was known at each step. Nothing is called preregistered | no | Supplement, Table S2 | none |
+| 17 to 20. Scope | Scalp electrodes, one dataset, reference needed, offline filters | BBBD is called scalp EEG near the ears; testing is called subject-independent within BBBD; the need for a reference is kept; the zero-phase filters and the offline analysis are stated | no | Method, Limitations | needs new data |
+| 21 to 23. References and data | Missing or incomplete | Jaeger et al. 2020 added; EduGage article cited with all six authors (Crossref gives pages 1 to 42 and no article number); permanent links for every dataset, with access conditions | no | References, Declarations | none |
+| 24. AI statement | Must be complete | Extended: planning of analyses, code, literature search, figures, interpretation, drafting and editing | no | Declarations | wording to be matched to the journal |
+| 25. Terms | Consistency | "One ear" is now "local pairs at each ear"; the other terms follow the table of the reviewer. The title is kept | no | throughout | none |
+
+**Issue 3 in more detail.** The p value of .019 for the larger fall under the counting task stays in the main family, because it was tested there, but it no longer supports a statement about attention. The excess was in the expected direction for two of
+the shared videos and in the opposite direction for the third. Averaged over participants it was not significant; with equal weight per video its interval excluded zero. We report both.
+
+**Not rerun.** Following Part 8 of the report, CorrCA, EEGNet, the Riemannian decoder, gaze and the external datasets were not recomputed. docs/bbbd_reproducibility.md lists what was and was not rerun.

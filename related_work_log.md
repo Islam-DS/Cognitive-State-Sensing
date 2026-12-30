@@ -2810,6 +2810,10 @@ readme read.
 
 **Dhindsa, K., Acai, A., Wagner, N., Bosynak, D., Kelly, S., Bhandari, M., Petrisor, B., & Sonnadara, R. R. (2019). Individualized pattern recognition for detecting mind wandering from EEG during live lectures.** *PLOS ONE*, 14(9), e0222276. DOI: 10.1371/journal.pone.0222276. Data at OSF ywztx. Verification: DOI metadata and full text.
 
+**Leng, Z., Eyal, E., Shi, Y., He, J., Liu, Y., & Plötz, T. (2026). EduGage: A multimodal dataset and benchmark for sensor-based momentary assessment of engagement in self-guided video learning.** *Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies*, 10(4), 1-42. DOI: 10.1145/3857993. Verification: Crossref record, 2026-12-29 (the record gives pages 1-42 and no article number). The article describes the dataset below.
+
+**Jaeger, M., Mirkovic, B., Bleichner, M. G., & Debener, S. (2020). Decoding the attended speaker from EEG using adaptive evaluation intervals captures fluctuations in attentional listening.** *Frontiers in Neuroscience*, 14, 603. DOI: 10.3389/fnins.2020.00603. First of the two source studies of OpenNeuro ds004015. Verification: Crossref record, 2026-12-29.
+
 **Leng, Z., Eyal, E., Shi, Y., Liu, Y., & He, J. (2026). EduGage Dataset.** figshare. DOI: 10.6084/m9.figshare.32145994.v9. Verification: figshare record and the README of the release.
 
 **Barachant, A., Bonnet, S., Congedo, M., & Jutten, C. (2012). Multiclass Brain–Computer Interface Classification by Riemannian Geometry.** *IEEE Transactions on Biomedical Engineering*, 59(4), 920–928. DOI: 10.1109/TBME.2011.2172210. Verification: DOI metadata.

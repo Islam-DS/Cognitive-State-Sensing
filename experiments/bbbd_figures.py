@@ -124,6 +124,7 @@ def fig_accuracy(out):
     s = pd.read_csv(R / "bbbd_participant_isc.csv")
     om, fw, full = js("bbbd_omission.json"), js("bbbd_foldwise.json"), js("bbbd_full.json")["attention_decoding"]["full64"]
     trees, co, fu = js("bbbd_practical.json")["crosshead_T7T8"]["decoder_attention"], js("bbbd_controls.json"), js("bbbd_followup.json")
+    pre = js("bbbd_preprocessing.json")
     eeg, net, rie, eyes = (js(f"bbbd_{k}.json") for k in ("eegnet", "tuned_eegnet", "tuned_riemann", "eyes"))
 
     def g(d):
@@ -136,13 +137,15 @@ def fig_accuracy(out):
                                   ("Boosted trees", g(full["loso"]), g(full["pooled"]))]),
               ("Eye tracking", [("Gaze ISC", g(eyes["eyes"]), None)]),
               ("Two-ear ISC, further tests", [("Video left out of threshold", g(co["new_participant_and_video"]), None),
-                                              ("No eye-movement correction", g(fw["no_eog"]), None),
+                                              ("No eye-movement correction", g(pre["eeg_only"]["same_recordings"]), None),
+                                              ("EEG only, all recordings", g(pre["eeg_only"]["all_recordings"]), None),
                                               ("Mixed reference group", g(fw["unlabelled_reference"]), None),
-                                              ("One ear", g(fw["one_ear"]), None),
-                                              ("Viewing order matched", g(fu["order_matched"]), None)])]
+                                              ("Local pairs at each ear", g(fw["one_ear"]), None),
+                                              ("Viewing order matched", g(fu["order_matched"]), None),
+                                              ("Order matched, same videos", g(pre["shared_videos"]["order_matched"]), None)])]
 
-    fig = plt.figure(figsize=(W, 100 * MM))
-    ax = fig.add_axes([0.085, 0.105, 0.33, 0.815])
+    fig = plt.figure(figsize=(W, 108 * MM))
+    ax = fig.add_axes([0.085, 0.1, 0.315, 0.82])
     rng = np.random.default_rng(0)
     for x0, exps, c2, mk in ((0, [2, 3], DIS, "s"), (1.95, [5], "white", "o")):
         d = s[s.experiment.isin(exps)].dropna()
@@ -154,17 +157,17 @@ def fig_accuracy(out):
             side = x + (-0.2 if x == x0 else 0.2)
             ax.errorbar(side, d[col].mean(), yerr=np.abs(np.percentile(b, [2.5, 97.5])[:, None] - d[col].mean()),
                         color=INK, marker="D", ms=3.2, lw=1, capsize=2)
-        ax.text(x0 + 0.5, 1.0, f"{'Distraction and repetition' if x0 == 0 else 'Repetition only'}\n$n$ = {len(d)}", ha="center", va="bottom",
+        ax.text(x0 + 0.5, 1.0, f"{'Counting task second' if x0 == 0 else 'Attentive again'}\n$n$ = {len(d)}", ha="center", va="bottom",
                 transform=ax.get_xaxis_transform(), fontweight="normal")
     ax.axhline(0, color=GREY, lw=0.6, ls=":")
     ax.set_xticks([0, 1, 1.95, 2.95], ["1st\nattentive", "2nd\ndistracted", "1st\nattentive", "2nd\nattentive"])
     ax.set(xlim=(-0.4, 3.35), ylabel="ISC of each participant")
 
-    ax = fig.add_axes([0.66, 0.105, 0.28, 0.855])
+    ax = fig.add_axes([0.675, 0.1, 0.265, 0.86])
     y, ticks = 0, []
     ax.axvspan(*isc[1], color=ATT, alpha=0.10, lw=0)
     for name, rows in groups:
-        ax.text(-0.8, y, name, transform=ax.get_yaxis_transform(), fontweight="bold", va="center")
+        ax.text(-0.86, y, name, transform=ax.get_yaxis_transform(), fontweight="bold", va="center")
         y += 1
         for lab, (v, c), pooled in rows:
             main = lab.startswith("ISC")
@@ -180,8 +183,8 @@ def fig_accuracy(out):
     ax.axvline(0.5, color=INK, lw=0.7, ls=":")
     ax.text(0.5, -0.65, "chance", ha="center", va="bottom", fontsize=6.5, color=GREY)
     for yy, lab in ticks:
-        ax.text(-0.76, yy, lab, transform=ax.get_yaxis_transform(), va="center")
-    ax.set(ylim=(y - 0.7, -0.6), xlim=(0.45, 0.92), yticks=[], xticks=[0.5, 0.6, 0.7, 0.8, 0.9], xlabel="balanced accuracy")
+        ax.text(-0.82, yy, lab, transform=ax.get_yaxis_transform(), va="center")
+    ax.set(ylim=(y - 0.7, -0.6), xlim=(0.39, 0.92), yticks=[], xticks=[0.4, 0.5, 0.6, 0.7, 0.8, 0.9], xlabel="balanced accuracy")
     ax.spines["left"].set_visible(False)
     h = [plt.Line2D([], [], color=INK, marker="o", ms=3.8, lw=1.1), plt.Line2D([], [], color=GREY, marker="o", mfc="white", ms=3.6, lw=0.8)]
     ax.legend(h, ["new people", "known people\n(inflated)"], loc="lower right", bbox_to_anchor=(1.03, 0.715), handlelength=1.6, fontsize=6.5)
@@ -328,6 +331,22 @@ def fig_practical(out):
     save(fig, out, "fig6_practical")
 
 
+def fig_spectra(out):
+    """Raw two-ear spectrum per experiment: median and 10th to 90th percentile of the recordings."""
+    d = pd.read_csv(R / "bbbd_spectra.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(W, 50 * MM), sharey=True)
+    for ax, (e, q) in zip(axes, d[(d.hz >= 1) & (d.hz <= 45)].groupby("experiment")):
+        for x in (16, 32):
+            ax.axvline(x, color=DIS, lw=0.7, ls=":")
+        ax.fill_between(q.hz, q.q10, q.q90, color=ATT, alpha=0.18, lw=0)
+        ax.plot(q.hz, q.q50, color=ATT, lw=1)
+        ax.set_title(f"Exp. {e}", fontsize=7.5, loc="left", pad=3)
+        ax.set(xlim=(1, 45), xticks=[1, 16, 32, 45], xlabel="frequency (Hz)")
+    axes[0].set_ylabel("power (dB, µV²/Hz)")
+    fig.tight_layout(pad=0.4, w_pad=0.8)
+    save(fig, out, "figS1_spectra")
+
+
 def draw(out, quiz_points):
     out.mkdir(exist_ok=True)
     with plt.rc_context(STYLE):
@@ -337,3 +356,4 @@ def draw(out, quiz_points):
         fig_ear(out)
         fig_quiz(out, quiz_points)
         fig_practical(out)
+        fig_spectra(out)

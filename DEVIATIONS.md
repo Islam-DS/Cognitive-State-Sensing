@@ -805,3 +805,11 @@ of the planned one-ear signal differed by .0015 in the true labels for one fixed
 exp63 was extended following Section 10 of docs/bbbd_upgrade_plan.md, written before the run. Interval of the nested accuracy: .64 to .78 (participant level: .67 to .77). Two ears were chosen for
 97% of test participants across resamples and for all of them in 87% of resamples. The weighted code equals fold_ba of exp47 on resampled data. All 10000 permutations were rerun with the
 extended script and every permutation value was identical to the first run.
+
+### 40. Full audit: notch filters, EEG only, shared videos, STEW baseline (2026-12-29)
+
+exp64 follows Section 11 of docs/bbbd_upgrade_plan.md, written before it was run. The number of permutations in its nested tests was lowered from 10000 to 2000 before any of these results was seen, to save computing time.
+The main pipeline did not change. Accuracy with four choices of notch filter: .720 to .721. EEG only, all 623 recordings: .69. Three videos shared between Experiment 5 and Experiments 2 and 3: order-matched accuracy .49, fall of ISC .043
+against .032 (p = .44), difference with equal weight per video .024 (.006 to .042).
+Errors corrected in the paper: chance for the three-class STEW result (.33, not .47); the statement that the videos of Experiment 5 differed; Experiment 5 described as repetition only, although quiz questions were shown and payment
+promised before the second viewing; 1131 recordings counted although one is flat (1130). The accuracy without eye-movement correction is now averaged over 100 draws of the omitted reference viewer.
