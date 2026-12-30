@@ -173,7 +173,9 @@ if __name__ == "__main__":
         print(out["order_matched"], flush=True)
         old, _ = build_cache()
         old = old[old.experiment.isin([2, 3])]
-        out["signals"]["64 channels averaged"], _ = variants(pool, grams(old, lambda r: np.load(CACHE / r.path, mmap_mode="r")))
+        out["signals"]["64 channels averaged"], full = variants(pool, grams(old, lambda r: np.load(CACHE / r.path, mmap_mode="r")))
         out["signals"]["CorrCA"], _ = variants(pool, corrca_groups(old), agg=np.sum, within=True)
         print({k: out["signals"][k] for k in ("64 channels averaged", "CorrCA")}, flush=True)
+    assert set(full.index) == set(ba.index)
+    out["two_ears_minus_64_channels"] = {v: {"mean": float((ba[v] - full[v]).mean()), "ci95": boot(ba[v] - full[v]), "n": len(ba)} for v in ("default", "scaled")}
     rio.write_json(ROOT / "results" / "bbbd_threshold.json", out)

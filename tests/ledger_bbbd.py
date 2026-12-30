@@ -42,6 +42,8 @@ ROWS = [
         ("the same, own experiment, scaled", "ThScaOwn", "bbbd_threshold", "own_experiment/scaled/ba", 2),
         ("Equal weights, signal chosen in the folds", "ThWeiNest", "bbbd_threshold", "nested/three/weighted/ba", 2),
         ("Predictions changed by equal weights, %", "ThWeiRec", "bbbd_threshold", "both_experiments/weighted/recordings_changed", "%"),
+        *[(f"Two ears minus 64-channel average, {v} threshold: {q}", f"{m}{e}", "bbbd_threshold", f"two_ears_minus_64_channels/{v}/{path}", 3) for v, m in (("default", "ThFullDef"), ("scaled", "ThFull"))
+          for q, e, path in (("difference", "", "mean"), ("lower limit", "Lo", "ci95/0"), ("upper limit", "Hi", "ci95/1"))],
         ("64-channel average, scaled scores", "ThSigFull", "bbbd_threshold", "signals/64 channels averaged/scaled/ba", 2),
         ("Amplitude alone", "AmpAlone", "bbbd_robustness", "muscle/measures/amplitude/accuracy_alone/ba", 2),
         ("30 to 45 Hz power alone", "HighAlone", "bbbd_robustness", "muscle/measures/high/accuracy_alone/ba", 2),
@@ -141,6 +143,9 @@ FAMILIES = {
     "follow-up": [("OrdHolm", "bbbd_followup", "order_matched/p_permutation"), ("CeThreeHolm", "bbbd_followup", "ceegrid_three_blocks/p_permutation"),
                   ("NiRieHolm", "bbbd_followup", "non_inferiority/riemann/p_one_sided"), ("EduLagHolm", "edugage_delay", "isc_minus_shifted/p"),
                   ("TiHolm", "bbbd_tuned_isc", "tuned_minus_single/p")],
+    "follow-up with four thresholds": [("ThOrdHolmHi", "bbbd_followup", "order_matched/p_permutation"), *[(m, "bbbd_threshold", f"order_matched/all_videos/{v}/p_permutation") for v, m in (("weighted", "ThOrdHolm"), ("scaled", None), ("weighted and scaled", None))],
+                                       (None, "bbbd_followup", "ceegrid_three_blocks/p_permutation"), (None, "bbbd_followup", "non_inferiority/riemann/p_one_sided"),
+                                       (None, "edugage_delay", "isc_minus_shifted/p"), (None, "bbbd_tuned_isc", "tuned_minus_single/p")],
     "main": [("MemOneHolm", "bbbd_bipolar", "memory/unilateral_T7TP7_T8TP8/p_subject"), ("MemTwoHolm", "bbbd_bipolar", "memory/crosshead_T7T8/p_subject"),
              (None, "bbbd_reference_montages", "full64_average/quiz_p"), (None, "bbbd_corrca", "memory/p_subject"),
              (None, "bbbd_reference_montages", "one_ear/diff_wilcoxon_p"), ("AttTwoHolm", "bbbd_reference", "eog/diff_wilcoxon_p"),

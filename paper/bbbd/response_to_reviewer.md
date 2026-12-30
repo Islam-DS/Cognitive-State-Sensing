@@ -528,3 +528,30 @@ The conclusion for the own experiment is therefore consistent. The check also sh
 **7. Documentation.** The README of the manuscript folder lists exp65 and exp66. The reproducibility report gives the full commit hash of every earlier version. A file cannot contain the hash of its own commit, so the hash of the current version is in the message of the annotated tag `bbbd-submission-v8`, and the report gives the command that prints it.
 
 **8. AI statement.** The author checks it against the policy of the journal before submission.
+
+# Response to Reviewer 2, fifteenth round
+
+We thank the reviewer. The three corrections were made. No new branch of analysis was added; exp66 was rerun with one more output, the paired comparison, and all earlier values stayed the same.
+
+**1. Order-matched tests with other thresholds.** The reviewer is right: .069 did not account for taking the smallest of four p values. It has been removed. The supplement now does both things that the reviewer suggests.
+- The three analyses with other thresholds are called exploratory. The original test (p = .042, corrected .126) remains the one in the follow-up family.
+- Holm correction over all four thresholds and the other four follow-up tests, eight tests in total, gives p values between .138 and .164 for the four. None is significant, and the conclusion does not change.
+
+**2. Selected values of C.** The new Table S12 gives them for the 57 left-out participants.
+
+| Scores | Training data | 0.01 | 0.1 | 1 | 10 | 100 | 1000 |
+|---|---|---|---|---|---|---|---|
+| Not scaled | both experiments | 0 | 0 | 1 | 19 | 27 | 10 |
+| Not scaled | own experiment | 0 | 0 | 0 | 19 | 27 | 11 |
+| Scaled | both experiments | 1 | 33 | 21 | 2 | 0 | 0 |
+| Scaled | own experiment | 1 | 32 | 22 | 2 | 0 | 0 |
+
+The training participants were sorted by experiment and number and dealt in turn to five folds, so all recordings of a person were in one fold. The folds were not drawn at random and not formally stratified by experiment, but the sorting spreads each experiment almost evenly over them. The supplement says so. The C with the highest balanced accuracy averaged over participants was taken, and the smallest one on ties.
+
+**3. Two ears against the 64-channel average.** Paired difference in accuracy over the same 57 participants, two ears minus 64 channels, with 95% intervals:
+- original threshold: .028 (-.009 to .068)
+- scaled scores: -.001 (-.040 to .039)
+
+Both intervals include zero.
+
+The main text and the supplement now give both. They say that the mean accuracies are similar with scaled scores, that this does not establish equivalence, and that the difference with the original threshold is not evidence that the two-ear signal is better in itself. The earlier wording "as accurate as two ears" was removed.

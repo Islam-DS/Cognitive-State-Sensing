@@ -788,3 +788,5 @@ Two-ear accuracy, both experiments / own experiment only: default .721 / .692; e
 Penalty without scaling: C = 0.01 .50 / .50, 0.1 .67 / .51, 1 .72 / .69, 10 and above .72 to .73. With scaling: .72 to .73 for every C. C chosen in the training data: .73 / .72. Nested choice among three or five signals: two ears in all 57 folds with every threshold.
 Scaled scores for other signals: T7-TP7 with T8-TP8 .63, FT7-TP7 with FT8-TP8 .67, T7 and T8 averaged .67, six channels .68, 64-channel average .73 (default .69), CorrCA .77.
 Order matched: .58 to .59, p .023 to .042; shared videos .49 to .50, p .69 to .74.
+
+Holm over the four order-matched tests and the other four follow-up tests: .138 to .164. Two ears minus 64-channel average, paired: default .028 (-.009 to .068), scaled -.001 (-.040 to .039).

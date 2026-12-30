@@ -341,18 +341,21 @@ $1/n$, with $n$ the number of recordings of that participant in that condition; 
 With both experiments, equal weights changed the accuracy by \nThWeiChange{} ($\nThWeiChangeLo{}$ to \nThWeiChangeHi{}) and \nThWeiRec{}\% of the predictions; the accuracy of \nThWeiPeople{} of \nNSubjAtt{} participants moved by more than five points. Scaling changed it by \nThScaChange{} ($\nThScaChangeLo{}$ to \nThScaChangeHi{}). With the own experiment only, they raised it from \nOwn{} to \nThWeiOwn{} and \nThScaOwn{}. The own-experiment result thus
 agrees with the main result once the threshold does not depend on the amount of data. The choice of signal inside the folds was repeated with each threshold, with three and with five candidates: two ears were chosen for all \nThNestTwo{} participants every time.
 
-The accuracy was stable for all values of $C$ with scaled scores, and from $C = 10$ upwards without scaling (\nThGridLo{} to \nThGridHi{}). With very strong penalties and unscaled scores it fell to chance (\nThSmall{}), because the slope is then close to zero. The setting of the paper, $C = 1$ without scaling, lies at the edge of the stable range. When $C$ was chosen in five folds of the training participants,
-accuracy was \nThInner{} with both experiments and \nThInnerOwn{} with the own experiment.
+The accuracy was stable for all values of $C$ with scaled scores, and from $C = 10$ upwards without scaling (\nThGridLo{} to \nThGridHi{}). With very strong penalties and unscaled scores it fell to chance (\nThSmall{}), because the slope is then close to zero. The setting of the paper, $C = 1$ without scaling, lies at the edge of the stable range. When $C$ was chosen inside the training data,
+accuracy was \nThInner{} with both experiments and \nThInnerOwn{} with the own experiment. For this choice, the training participants were sorted by experiment and number and dealt in turn to five folds. All recordings of a person were thus in one fold. The folds were not drawn at random and not formally stratified, but the sorting spreads each experiment almost evenly over them.
+We took the $C$ with the highest balanced accuracy averaged over participants, and the smallest one on ties. Table~\ref{tab:chosen} shows the values chosen. They were the same in all 100 draws of the omitted reference viewer.
 
 The scale matters more for signals with small values of ISC. With scaled scores, accuracy was \nThSigOne{} for T7$-$TP7 with T8$-$TP8 (default \nThSigOneDef{}), \nThSigFront{} for FT7$-$TP7 with FT8$-$TP8 (\nThSigFrontDef{}), \nThSigMean{} for T7 and T8 averaged (\nThSigMeanDef{}), \nThSigSix{} for six channels averaged (\nThSigSixDef{}), \nThSigFull{} for 64 channels averaged (\nThSigFullDef{}) and \nThSigCc{} for CorrCA
-(\nThSigCcDef{}). The advantage of two ears over the plain average of 64 channels in the main text (Table~3) thus comes from the threshold, and we do not interpret it.
+(\nThSigCcDef{}). The advantage of two ears over the plain average of 64 channels in the main text (Table~3) thus depends on the threshold. Over the same participants, the difference in accuracy was \nThFullDef{} ($\nThFullDefLo{}$ to \nThFullDefHi{}) with the original threshold and $\nThFull{}$ ($\nThFullLo{}$ to \nThFullHi{}) with scaled scores. Both intervals include zero.
+The two have a similar mean accuracy with scaled scores, but this study does not establish that they are equivalent, and we do not read the original difference as evidence that two ears are better.
 
-The order-matched accuracy was between \nThOrdLo{} and \nThOrdHi{} for all videos and between \nThShLo{} and \nThShHi{} for the shared ones. Its lowest $p$ (\nThOrdP{}) becomes \nThOrdHolm{} in the place of the original value in the follow-up family, so the conclusion of the main text does not change.
+The order-matched accuracy was between \nThOrdLo{} and \nThOrdHi{} for all videos and between \nThShLo{} and \nThShHi{} for the shared ones. The analyses with other thresholds are exploratory; the test with the original threshold remains the one in the follow-up family (corrected $p = \nOrdHolm{}$).
+The lowest $p$ for all videos (\nThOrdP{}) is the smallest of four and must not be read alone. Holm correction over all four thresholds and the other four follow-up tests gives between \nThOrdHolm{} and \nThOrdHolmHi{} for the four. None is significant, and the conclusion of the main text does not change.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Two-ear accuracy with four ways of fitting the threshold (Experiments~2 and~3, $n = \nNSubjAtt{}$), and the order-matched accuracy with its uncorrected permutation $p$. Own experiment: training participants from the test participant's experiment only. Predictions changed: share of recordings classified differently from the first row,
+\caption{Two-ear accuracy with four ways of fitting the threshold (Experiments~2 and~3, $n = \nNSubjAtt{}$), and the order-matched accuracy with its permutation $p$, uncorrected and, except for the first row, exploratory. Own experiment: training participants from the test participant's experiment only. Predictions changed: share of recordings classified differently from the first row,
 with both experiments. Brackets show 95\% intervals over participants.}
 \label{tab:threshold}
 \resizebox{\linewidth}{!}{\input{tables/threshold}}
@@ -364,6 +367,14 @@ with both experiments. Brackets show 95\% intervals over participants.}
 \caption{Two-ear accuracy by the strength of the L2 penalty (a smaller $C$ is a stronger penalty). The paper uses $C = 1$ without scaling.}
 \label{tab:penalty}
 \input{tables/penalty}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Value of $C$ chosen inside the training data, for the \nNSubjAtt{} left-out participants of Experiments~2 and~3.}
+\label{tab:chosen}
+\input{tables/chosen_penalty}
 \end{table}
 
 \section{Additional and negative results}

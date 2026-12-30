@@ -323,9 +323,12 @@ def main():
     n += [("ThGridLo", f2(min(grid_hi))), ("ThGridHi", f2(max(grid_hi)))]
     for s, k in (("one ear, T7-TP7 and T8-TP8", "One"), ("one ear, FT7-TP7 and FT8-TP8", "Front"), ("T7 and T8 averaged", "Mean"), ("six channels averaged", "Six"), ("64 channels averaged", "Full"), ("CorrCA", "Cc")):
         n += [(f"ThSig{k}", f2(th["signals"][s]["scaled"]["ba"])), (f"ThSig{k}Def", f2(th["signals"][s]["default"]["ba"]))]
-    # the order-matched test of the follow-up family with the lowest p over the four variants
-    low = min(d["p_permutation"] for d in om_["all_videos"].values())
-    n += [("ThOrdLo", f2(min(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdHi", f2(max(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdP", pv(low)), ("ThOrdHolm", pv(multipletests([low, *raw[1:]], method="holm")[1][0])),
+    for v, k in (("default", "ThFullDef"), ("scaled", "ThFull")):
+        n += with_ci(k, th["two_ears_minus_64_channels"][v]["mean"], th["two_ears_minus_64_channels"][v]["ci95"], f3)
+    # Holm over the four order-matched tests, one per variant, and the other four tests of the follow-up family
+    four = [om2["p_permutation"], *(om_["all_videos"][v]["p_permutation"] for v in list(kinds)[1:])]
+    low, joint_four = min(four), multipletests(four + raw[1:], method="holm")[1][:4]
+    n += [("ThOrdLo", f2(min(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdHi", f2(max(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdP", pv(low)), ("ThOrdHolm", pv(min(joint_four))), ("ThOrdHolmHi", pv(max(joint_four))),
           ("ThShLo", f2(min(d["ba"] for d in om_["shared_videos"].values()))), ("ThShHi", f2(max(d["ba"] for d in om_["shared_videos"].values())))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
@@ -394,6 +397,10 @@ def main():
                       "$C$ & both experiments & own experiment & both experiments & own experiment \\\\", "\\midrule"],
           [f"{t} & " + " & ".join(of(d[f"{s} C{c}"]) for s in ("raw", "scaled") for d in (both_, own_)) + " \\\\"
            for t, c in [*((f"{g:g}", f"={g:g}") for g in th["grid"]), ("chosen in the training data", " chosen")]])
+    folds = lambda d, s, c: round(d["chosen"][s].get(f"{c:g}", 0) * a2["n_attention"])  # noqa: E731
+    table("chosen_penalty", ["\\begin{tabular}{@{}llcccccc@{}}", "\\toprule", " & & \\multicolumn{6}{c}{Participants for whom $C$ was} \\\\", "\\cmidrule(l){3-8}",
+                             "Scores & Training data & " + " & ".join(f"{c:g}" for c in th["grid"]) + " \\\\", "\\midrule"],
+          [f"{t} & {q} & " + " & ".join(str(folds(d, s, c)) for c in th["grid"]) + " \\\\" for s, t in (("raw", "Not scaled"), ("scaled", "Scaled")) for d, q in ((both_, "both experiments"), (own_, "own experiment"))])
 
     # participants and recordings actually analysed, counted from the ISC table itself
     isc = pd.read_csv(R / "bbbd_isc_bipolar.csv").query("montage == 'crosshead_T7T8'")

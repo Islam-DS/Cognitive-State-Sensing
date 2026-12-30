@@ -469,11 +469,11 @@
   "written": "2026-12-28T17:34:43+00:00"
  },
  "results/bbbd_threshold.json": {
-  "sha256": "b238ce6e0796255cf4664a76e77bdf964f8f54902278a312da08b1b6dfe9046c",
-  "bytes": 23613,
+  "sha256": "24923425d0178c1484f87485052135a55ceff7f4394705ab547cbb5d29d0eead",
+  "bytes": 23984,
   "writer": "exp66_threshold.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-30T16:16:40+00:00"
+  "written": "2026-12-30T17:21:52+00:00"
  },
  "results/bbbd_tuned_eegnet.json": {
   "sha256": "59cd1e4a969478cb2cedd77a934ab798fe54f718b36e868de4b4eedcdd505e6c",

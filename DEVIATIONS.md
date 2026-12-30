@@ -825,3 +825,8 @@ The field `chance` of stew_partition_gap_summary.json was renamed `majority_clas
 exp66 follows Section 13 of docs/bbbd_upgrade_plan.md, written before it was run. The main analysis keeps the default logistic regression (C = 1, scores not scaled, recordings weighted equally). Two-ear accuracy: .72 as in the paper, .73 with equal weight of participants and conditions, .73 with scaled scores;
 own experiment only .69, .72 and .73. Two ears were chosen in every fold. ISC averaged over 64 channels rises from .69 to .73 with scaling, so its difference from two ears is not interpreted. Order-matched accuracy .58 to .59, lowest p .023, .069 after correction.
 Error corrected: the option `drop` of exp47, used for the accuracy with plausible matches removed, left these participants in the references of the other training participants of their experiment. They are now removed there too; the accuracy changed by .00003 and is still .72.
+
+### 43. Correction of the order-matched p value of entry 42 (2026-12-30)
+
+The value .069 in entry 42 put the lowest of four p values in the place of the original one and ignored that it was the lowest of four. Holm over the four thresholds and the other four follow-up tests gives .138 to .164. The original test (.042, corrected .126) stays in the follow-up family.
+Added to exp66 on request of the review, after its results were known: paired difference between two ears and the 64-channel average, .028 (-.009 to .068) with the default threshold and -.001 (-.040 to .039) with scaled scores.

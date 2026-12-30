@@ -30,6 +30,12 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, viewing conditions | the same, own experiment, scaled | .73 | .73 | 0.725558 (`bbbd_threshold.json: own_experiment/scaled/ba`) | .73 |
 | BBBD, viewing conditions | Equal weights, signal chosen in the folds | not quoted | not quoted | 0.72576 (`bbbd_threshold.json: nested/three/weighted/ba`) | .73 |
 | BBBD, viewing conditions | Predictions changed by equal weights, % | 3 | 3 | 0.0347651 (`bbbd_threshold.json: both_experiments/weighted/recordings_changed`) | 3 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, default threshold: difference | .028 | .028 | 0.027886 (`bbbd_threshold.json: two_ears_minus_64_channels/default/mean`) | .028 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, default threshold: lower limit | -.009 | -.009 | -0.00937496 (`bbbd_threshold.json: two_ears_minus_64_channels/default/ci95/0`) | -.009 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, default threshold: upper limit | .068 | .068 | 0.067676 (`bbbd_threshold.json: two_ears_minus_64_channels/default/ci95/1`) | .068 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, scaled threshold: difference | -.001 | -.001 | -0.00139474 (`bbbd_threshold.json: two_ears_minus_64_channels/scaled/mean`) | -.001 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, scaled threshold: lower limit | -.040 | -.040 | -0.0404355 (`bbbd_threshold.json: two_ears_minus_64_channels/scaled/ci95/0`) | -.040 |
+| BBBD, viewing conditions | Two ears minus 64-channel average, scaled threshold: upper limit | .039 | .039 | 0.0394715 (`bbbd_threshold.json: two_ears_minus_64_channels/scaled/ci95/1`) | .039 |
 | BBBD, viewing conditions | 64-channel average, scaled scores | .73 | .73 | 0.727272 (`bbbd_threshold.json: signals/64 channels averaged/scaled/ba`) | .73 |
 | BBBD, viewing conditions | Amplitude alone | .55 | .55 | 0.55117 (`bbbd_robustness.json: muscle/measures/amplitude/accuracy_alone/ba`) | .55 |
 | BBBD, viewing conditions | 30 to 45 Hz power alone | .49 | .49 | 0.488158 (`bbbd_robustness.json: muscle/measures/high/accuracy_alone/ba`) | .49 |
@@ -144,11 +150,13 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Holm, planned family of 3 | in-ear/p_permutation | .052 | .052 | 0.0515948 (`from ear_saad.json`) | .052 |
 | Holm, planned family of 3 | p_permutation | .052 | not quoted | 0.0515948 (`from ceegrid.json`) | .052 |
 | Holm, planned family of 3 | both_minus_eyes/p | .918 | not quoted | 0.917632 (`from bbbd_eyes.json`) | .918 |
-| Holm, follow-up family of 5 | order_matched/p_permutation | .126 | not quoted | 0.125874 (`from bbbd_followup.json`) | .126 |
+| Holm, follow-up family of 5 | order_matched/p_permutation | .126 | .126 | 0.125874 (`from bbbd_followup.json`) | .126 |
 | Holm, follow-up family of 5 | ceegrid_three_blocks/p_permutation | .004 | not quoted | 0.0039992 (`from bbbd_followup.json`) | .004 |
 | Holm, follow-up family of 5 | non_inferiority/riemann/p_one_sided | not quoted | .007 | 0.00682389 (`from bbbd_followup.json`) | .007 |
 | Holm, follow-up family of 5 | isc_minus_shifted/p | not quoted | not quoted | 0.820892 (`from edugage_delay.json`) | .821 |
 | Holm, follow-up family of 5 | tuned_minus_single/p | not quoted | .427 | 0.427387 (`from bbbd_tuned_isc.json`) | .427 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/p_permutation | not quoted | .164 | 0.163836 (`from bbbd_followup.json`) | .164 |
+| Holm, follow-up with four thresholds family of 8 | order_matched/all_videos/weighted/p_permutation | not quoted | .138 | 0.137862 (`from bbbd_threshold.json`) | .138 |
 | Holm, main family of 11 | memory/unilateral_T7TP7_T8TP8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | memory/crosshead_T7T8/p_subject | .019 | not quoted | 0.0189095 (`from bbbd_bipolar.json`) | .019 |
 | Holm, main family of 11 | eog/diff_wilcoxon_p | 7 \times 10^{-9} | not quoted | 6.51661e-09 (`from bbbd_reference.json`) | 7 \times 10^{-9} |

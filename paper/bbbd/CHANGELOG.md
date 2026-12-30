@@ -1,5 +1,12 @@
 # Change log of the manuscript
 
+## 2026-12-30, fifteenth review round (tag bbbd-submission-v9)
+
+- Corrected: the lowest of the four order-matched p values had been given as .069 after correction, without accounting for the choice among four thresholds. Holm over all eight tests gives .138 to .164. The three variants are called exploratory; the original test and its corrected value (.126) did not change.
+- Two ears minus 64-channel average, paired over participants: .028 (-.009 to .068) with the original threshold, -.001 (-.040 to .039) with scaled scores. The text no longer says that the two are equally accurate.
+- The results ledger now holds 160 values.
+- New Table S12 with the values of C chosen inside the training data, and a description of the five folds. The Ear-SAAD table is now Table S13.
+
 ## 2026-12-30, fourteenth review round (tag bbbd-submission-v8)
 
 - New analyses (exp66, plan Section 13): equal weight of participants and conditions in the threshold, scaled scores, six penalties, C chosen in the training data; each also with the own experiment only, with the choice of signal and with order matching. New Tables S10 and S11; the Ear-SAAD table is now Table S12.

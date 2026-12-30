@@ -7,7 +7,7 @@ This repository holds the code, results and manuscripts of two papers.
    a first, attentive from a second, distracted viewing of educational video in participants never seen before.
    Every reference is rebuilt inside each leave-one-participant-out fold. Scripts, data and the
    order to run them are under "Ear-adjacent ISC on BBBD" below. The manuscript in this folder is the version
-   tagged `bbbd-submission-v8`. `docs/bbbd_reproducibility.md` lists the earlier tags, and `paper/bbbd/CHANGELOG.md` the changes.
+   tagged `bbbd-submission-v9`. `docs/bbbd_reproducibility.md` lists the earlier tags, and `paper/bbbd/CHANGELOG.md` the changes.
 2. **"When Pooled Evaluation Hides a Loss: A Preregistered Case Study of Euclidean Alignment in
    EEG Vigilance and Workload Decoding"** (`paper/v2/`), described next.
 
@@ -86,7 +86,7 @@ scripts in this order:
 `python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
 `python tests/ledger_bbbd.py` compares its main numbers with the result files and `python tests/test_bbbd_references.py`
 tests the references for leakage. `paper/bbbd/README.md` maps each part of the paper to its scripts.
-Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 42).
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 43).
 
 ## Data
 

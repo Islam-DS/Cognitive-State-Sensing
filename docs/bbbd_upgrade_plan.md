@@ -251,3 +251,5 @@ scaled, recordings weighted equally) whatever these results show.
 5. **Choice of signal.** The signals differ in the size of their ISC, so the penalty can favour one of them. Accuracy of every ear signal, of the 64-channel average and of CorrCA with scaling; nested choice among three and among five signals (rule (a) of Section 8) in the four variants.
 6. **Order matching.** The order-matched accuracy, for all videos and for the three shared ones, in the four variants with permutation p (1000). Weights are 1/n per participant, with balanced classes as before.
 7. **Matched participants.** Until now `drop` kept possible matches out of the threshold and the centring, but they stayed in the references of the other training participants of their experiment. They are now removed from these references as well, and exp65 is rerun.
+
+Added after the results of items 1 to 7 had been seen, on request of the review: the paired difference by participant between the two-ear signal and the 64-channel average, with the default threshold and with scaled scores (95% interval).
