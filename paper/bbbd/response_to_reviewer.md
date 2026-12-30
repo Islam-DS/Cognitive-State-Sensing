@@ -571,3 +571,15 @@ We thank the reviewer. No new analysis was made in this round.
 **5. Access to the repository.** The author sets the access to the repository before submission.
 
 **6. AI statement.** The author checks it against all tools used and the policy of the journal before submission.
+
+# Response to Reviewer 2, closing revision
+
+We thank the reviewer. Only wording changed; no analysis was run and no result changed.
+
+**1. Number of participants.** The abstract now says "In 57 experiment-specific participant records left out of training". The data section defines the term: the dataset numbers participants separately in each experiment, so all BBBD counts mean these records and not verified individuals. The same term is used for the 59 records of the EEG-only analysis and the 146 records of the quiz analysis, in Table 2, in the conclusion and in the supplement. Two sentences had called the groups of Experiments 2 and 3 and of Experiment 5 "different people". The dataset does not state this, so they now say that we treat them as different people.
+
+**2. AI statement.** The declaration is unchanged. It names Claude (Anthropic) and its tasks. The author checks the wording against the policy of the journal when the journal is chosen.
+
+**3. Caption of Figure 2.** The caption now says that the bars are 95% confidence intervals, that the second viewing on the left came with the counting task, and that Experiment 5 is not a control for repetition alone. It explains the filled and open symbols, the colour, the numbers and the lines. The figure did not change.
+
+**4. Terminology.** Checked in the main text, supplement, tables, captions and declarations. The video results are described as scalp electrodes near the ears, the other datasets as around-ear or in-ear electrodes, and the evaluation as subject-independent within BBBD.

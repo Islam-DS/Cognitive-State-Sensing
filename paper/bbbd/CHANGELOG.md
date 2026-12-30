@@ -1,5 +1,13 @@
 # Change log of the manuscript
 
+## 2026-12-30, closing revision (tag bbbd-submission-v12)
+
+- Participants of BBBD are called experiment-specific participant records in the abstract, the data section, Table 2, the results, the conclusion and the supplement; the data section defines the term. Two sentences that called the groups different people now say that we treat them as such.
+- Caption of Figure 2: confidence intervals, counting task, Experiment 5 as no control for repetition alone, meaning of the symbols, colours and lines. The figure did not change.
+- Version v11 was withdrawn on the day it was made, because its AI statement was wrong. The AI statement is that of v10.
+- `tests/check_numbers_bbbd.py` ignores the LaTeX float settings, as it already ignored figure widths.
+- No analysis was run and no result changed.
+
 ## 2026-12-30, sixteenth review round (tag bbbd-submission-v10)
 
 - Abstract: the accuracy of .72 used eye electrodes; with EEG only it is .69.

@@ -6,6 +6,9 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{needspace}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.8}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
@@ -28,14 +31,14 @@ attention. Brain signals (EEG) could help, but most EEG detectors need a laborat
 same people they were trained on. We test a simple alternative. When people watch the same video attentively, their
 brain responses become similar. We compare a new viewer's signal, taken between two electrodes near the ears, with the
 average signal of other attentive viewers of the same video. The new viewer needs no calibration, but the video needs
-earlier viewers. In \nNSubjAtt{} viewers left out of training, it separated a first viewing with the instruction to attend from a
+earlier viewers. In \nNSubjAtt{} experiment-specific participant records left out of training, it separated a first viewing with the instruction to attend from a
 second viewing with a counting task as distraction, with a balanced accuracy of \nIscBaTwo{} (95\% CI \nIscBaTwoLo{}--\nIscBaTwoHi{}; chance is one
 half). This used eye electrodes to remove eye movements; with EEG only, which also let us include recordings without eye electrodes, accuracy was \nEegOnlyBa{}. The figure of \nIscBaTwo{} is for a fixed two-ear signal that was chosen after seeing results. A separate analysis that chose the signal inside the cross-validation gave the same accuracy (\nNest{}). The distracted
 viewing always came second, so the figure reflects both distraction and viewing order. When
 only second viewings were compared, between different groups of viewers, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}),
 not significant after correction ($p = \nOrdHolm{}$), and \nShOrd{} (\nShOrdLo{}--\nShOrdHi{}) on the three videos that both groups had watched. On the same viewers, two decoders trained on the
 two-ear signal were less accurate, a tuned 64-channel decoder reached \nTunRie{}, 64-channel synchrony
-\nCcBa{} and eye tracking \nGazeEyes{}. In \nNSubjMem{} viewers, synchrony was related to quiz scores, for the planned local pairs at each ear
+\nCcBa{} and eye tracking \nGazeEyes{}. In \nNSubjMem{} experiment-specific participant records, synchrony was related to quiz scores, for the planned local pairs at each ear
 ($\rho = \nMemRhoOne{}$, corrected $p = \nMemOneHolm{}$) and for the two-ear signal ($\rho = \nMemRhoTwo{}$, corrected $p = \nMemTwoHolm{}$). In \nCeN{} listeners with electrodes around the ear, the same comparison indicated which of two speakers they
 attended to with an accuracy of \nCeBa{} from ten minutes, not significant after correction ($p = \nCeHolm{}$), and \nCeThree{} from thirty minutes in a follow-up
 analysis of the same listeners. Two-ear synchrony is thus a promising signal for telling these viewing conditions apart in new people. Its
@@ -91,7 +94,7 @@ instead of the mental state. Accuracy then looks high and falls for new people
 
 \paragraph{Closest study.} \citet{rathnayake2026} used the same dataset as we do. They classified attentive and distracted viewing in 30 participants of Experiment~2 with one video. Their features were band powers over
 frontal, parietal and occipital scalp regions in windows of 4~s, and their best classifier, a support vector machine, was right for 60\% of the windows of people left out of training. We extend this work from trained spectral decoding to a comparison with
-a reference, from regions of the whole scalp to two electrodes near the ears, and to two experiments with \nNSubjAtt{} participants and \nTcVideos{} videos. The accuracies must not be compared directly: we classify whole viewings and not
+a reference, from regions of the whole scalp to two electrodes near the ears, and to two experiments with \nNSubjAtt{} experiment-specific participant records and \nTcVideos{} videos. The accuracies must not be compared directly: we classify whole viewings and not
 windows of 4~s, and participants, videos and features differ. Both studies share one weakness of the data: the distracted viewing always came second and came with a counting task.
 
 \paragraph{EEG at the ear, and attention to speech.} Electrodes in and around the ear can record brain activity
@@ -106,8 +109,8 @@ tested for attention to educational video in new viewers.
 
 \paragraph{Main dataset.} The Brain, Body, and Behaviour Dataset (BBBD; \citealp{madsen2026bbbd}) contains
 64-channel EEG, eye tracking and quiz scores from adults watching short science videos of 2 to 8 minutes.
-We used the four experiments with EEG: \nNSubjAll{} participants and \nNFiles{} recordings
-(Table~\ref{tab:data}; the Supplement lists every exclusion). Participants were \nAgeMin{} to \nAgeMax{} years old, and \nShareStudent{}\% were
+We used the four experiments with EEG: \nNSubjAll{} experiment-specific participant records and \nNFiles{} recordings
+(Table~\ref{tab:data}; the Supplement lists every exclusion). The dataset numbers participants separately in each experiment and does not say whether anyone took part in more than one. For BBBD, ``participants'' and $n$ therefore always mean these records, not verified individuals. Participants were \nAgeMin{} to \nAgeMax{} years old, and \nShareStudent{}\% were
 students. In Experiments~2 and~3, each person watched the videos twice: first attentively, then while
 silently counting backwards in steps of seven. The second viewing is our ``distracted'' condition. These labels are the instructions people received. Nobody measured how well a
 person attended or counted, and counting adds mental load. The distracted viewing was always the second one, so
@@ -201,7 +204,7 @@ We compared methods by the difference in accuracy within each participant, not b
 three checks. First, we applied the fitted classifier to Experiment~5, where both viewings were attentive, and
 counted how often it called each viewing distracted. Second, we matched the order: we compared distracted
 second viewings (Experiments~2 and~3) with attentive second viewings (Experiment~5). Third, we repeated the comparison between the experiments on the three videos that both groups
-had watched. The groups are different people, and the second viewing in Experiment~5 came with known quiz questions and payment. These are checks and not a
+had watched. We treat the two groups as different people, and the second viewing in Experiment~5 came with known quiz questions and payment. These are checks and not a
 clean measurement of attention.
 
 \paragraph{Ear electrodes.} The ear signal was the mean of the left electrodes minus the mean of the right
@@ -236,7 +239,7 @@ Table~\ref{tab:glance} gives the main findings. The text below explains them.
 \begin{table}[t]
 \centering
 \small
-\caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals over participants, references taken as given. $p^{*}$ is
+\caption{Main findings. Accuracy is balanced accuracy for people never seen in training, with 95\% intervals over participants, references taken as given. For BBBD, $n$ counts experiment-specific participant records. $p^{*}$ is
 Holm-corrected within its family of tests; ``--'' marks an estimate without a corrected test. ``Main'' tests
 belong to the first round of analyses of BBBD. The dagger marks tests that use the two-ear signal, which was chosen after results had been seen: read them as exploratory. Their $p^{*}$ is corrected for the family of tests, not for the choice of signal. The double dagger marks permutation $p$ values that account for the choice of signal: among three signals and without Holm correction for the accuracy; among five signals and with Holm correction across the main family for the fall of ISC. ``Planned'' tests on external data and eye tracking were fixed before their results were computed, ``follow-up''
 tests after the first external results. The interval for the quiz relation comes from the cluster bootstrap.}
@@ -291,7 +294,7 @@ from other viewers of the same video (\nNewVid{}), and lower when the
 reference group mixed attentive and distracted viewers (\nUnlBa{}). The local pairs at each ear gave \nIscBaOne{}.
 
 Without eye-movement correction, accuracy on the same recordings was \nNoEogBa{}, lower by \nEogDiff{} (\nEogDiffLo{}--\nEogDiffHi{}, uncorrected $p = \nEogDiffP{}$). The \nFlowNoEog{} recordings
-that have no eye-electrode file are missing from both figures. When they were added, so that nothing but EEG was needed, accuracy was \nEegOnlyBa{} (\nEegOnlyBaLo{}--\nEegOnlyBaHi{}) in \nEegOnlyN{} participants
+that have no eye-electrode file are missing from both figures. When they were added, so that nothing but EEG was needed, accuracy was \nEegOnlyBa{} (\nEegOnlyBaLo{}--\nEegOnlyBaHi{}) in \nEegOnlyN{} experiment-specific participant records
 and \nEegOnlyRec{} recordings. The choice of notch filter hardly mattered: accuracy was between \nPipeBaMin{} and \nPipeBaMax{} with all four choices (Supplement).
 
 When all training data came from the test participant's own experiment, so that a person who took part in both experiments could not matter, accuracy was \nOwn{} (\nOwnLo{}--\nOwnHi{}). The loss came from the penalty of the
@@ -322,17 +325,17 @@ and test data, which inflates accuracy. Brackets show 95\% intervals.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig2_accuracy.pdf}
-\caption{Telling the first, attentive from the second, distracted viewing. \textbf{a} Two-ear ISC of each participant in the first and second
-viewing. Left: the second viewing was distracted (Experiments~2 and~3), so distraction and repetition act together. Right: both viewings were attentive (Experiment~5), but quiz questions were shown and payment promised before the second. Diamonds are means with 95\%
-intervals. The two groups watched different sets of videos, so their levels should not be compared, only the change within each group. \textbf{b} Balanced accuracy with 95\% intervals, one row per method or test. Filled symbols are new people, never seen in
-training; open symbols are people who are also in the training data. ``Video left out of threshold'' still uses a reference from other viewers of that video. The shaded band shows the 95\% confidence interval of the proposed method}
+\caption{Telling the first, attentive viewing from the second viewing with the counting task. \textbf{a} Two-ear ISC of each participant in the first and second
+viewing. Left: the second viewing came with the counting task (Experiments~2 and~3), so distraction, mental load and viewing order act together. Right: both viewings were attentive (Experiment~5). This is not a control for repetition alone, because quiz questions were shown and payment was promised before the second viewing. Diamonds are means, and the bars beside them are 95\%
+confidence intervals. The two groups watched different sets of videos, so their levels should not be compared, only the change within each group. \textbf{b} Balanced accuracy with 95\% confidence intervals, one row per method or test. Filled symbols: new people, never seen in
+training. Open symbols: people who are also in the training data, which inflates accuracy. Blue marks two-ear ISC, and the numbers on the right are for new people. ``Video left out of threshold'' still uses a reference from other viewers of that video. The dotted line is chance, and the shaded band is the 95\% confidence interval of the proposed method}
 \label{fig:attention}
 \end{figure}
 
 \paragraph{The result cannot be assigned to attention alone.} In Experiment~5, where people were asked to attend both times, ISC still
 fell by \nRepDrop{} in the second viewing (Fig.~\ref{fig:attention}a). In Experiments~2 and~3, where the second viewing came with the counting task, it fell by \nAttDiffTwo{}, \nRepRatio{} times
 as much. We report this as a description of a difference between experiments, not as evidence of an effect of attention. As an exploratory test, corrected both for choosing among all five ear signals and for the \nHolmN{} tests of the main family, it gave $p = \nSelJoint{}$. Of these
-signals, only the two-ear signal showed a clear difference (Supplement). The groups are different people who were not randomly assigned, they saw different sets of videos, and in Experiment~5 the quiz questions were known and correct answers were paid. The fall in Experiment~5 is
+signals, only the two-ear signal showed a clear difference (Supplement). We treat the groups as different people. They were not randomly assigned, they saw different sets of videos, and in Experiment~5 the quiz questions were known and correct answers were paid. The fall in Experiment~5 is
 therefore not a clean estimate of repetition, and no correction of the $p$ value can repair this design.
 
 The videos turned out to matter. All three videos of Experiment~5 had also been shown in Experiment~2 or~3. On these three videos only, ISC fell by \nShDropDis{} with the counting task and by
@@ -509,7 +512,7 @@ headband, tuning of the classifier near the ears, and around-ear excerpt matchin
 \section{Conclusion}
 
 Two electrodes near the ears and a stored average of other viewers separated a first, attentive viewing of educational
-video from a second viewing with a counting task (accuracy \nIscBaTwo{}), in participants left out of training. The part of this result that is
+video from a second viewing with a counting task (accuracy \nIscBaTwo{}), in \nNSubjAtt{} experiment-specific participant records left out of training. The part of this result that is
 due to attention, and not to viewing order or mental load, remains to be measured (\nOrdBa{} with order matched, not significant after correction, and \nShOrd{} on shared videos). The same comparison gave preliminary
 evidence of attention to speech with electrodes worn around the ear. Two-ear synchrony is thus a promising signal for telling viewing conditions apart in
 new people, and its sensitivity to attention itself remains to be established. The next step is a study with balanced viewing order, real ear devices and
