@@ -2,6 +2,8 @@
 
 Written by `python experiments/exp42_bbbd_paper.py` from the result files. The participant is the unit in every test. No analysis was registered in a public registry; the order of events is in `docs/bbbd_upgrade_plan.md`. The tests by source study of ds004015 are in Table S7 of the supplement.
 
+The fall of ISC with the counting task against the second attentive viewing appears several times. The final value, corrected for the choice among five ear signals and for the 11 main tests, is the row in bold. It is the only one in the main text and it is exploratory.
+
 
 ## Main family (Holm, 11 tests)
 
@@ -49,10 +51,17 @@ Written by `python experiments/exp42_bbbd_paper.py` from the result files. The p
 | Fall of ISC, counting task against second attentive viewing, corrected for three signals | groups exchangeable | largest Mann-Whitney statistic, group permuted | 10000 | 0.0197 | -- | groups not randomised |
 | Same, corrected for five signals | groups exchangeable | as above | 10000 | 0.0248 | -- | groups not randomised |
 | Same, corrected for six signals | groups exchangeable | as above | 10000 | 0.0303 | -- | groups not randomised |
+| **Same, corrected for five signals and for the main family of 11 tests: the value in the main text** | groups exchangeable | value for five signals in place of the raw one, then Holm | 10000 | 0.0248 | -- | final value; exploratory |
 | Amplitude T7-T8, second against first viewing | equal in both viewings | Wilcoxon signed-rank, participants | -- | 0.001918 | -- | in review |
 | Power 30 to 45 Hz, second against first viewing | equal in both viewings | Wilcoxon signed-rank, participants | -- | 0.502 | -- | in review |
 | Same fall, three shared videos | same fall in both groups | Mann-Whitney, participants | -- | 0.4352 | -- | in review |
 | Order-matched accuracy, three shared videos | accuracy at chance | group permuted across participants | 1000 | 0.7443 | -- | in review |
+| Order-matched accuracy, all videos, weighted | accuracy at chance | group permuted across participants | 1000 | 0.02298 | -- | in review |
+| Order-matched accuracy, all videos, scaled | accuracy at chance | group permuted across participants | 1000 | 0.04096 | -- | in review |
+| Order-matched accuracy, all videos, weighted and scaled | accuracy at chance | group permuted across participants | 1000 | 0.02298 | -- | in review |
+| Order-matched accuracy, shared videos, weighted | accuracy at chance | group permuted across participants | 1000 | 0.7093 | -- | in review |
+| Order-matched accuracy, shared videos, scaled | accuracy at chance | group permuted across participants | 1000 | 0.6873 | -- | in review |
+| Order-matched accuracy, shared videos, weighted and scaled | accuracy at chance | group permuted across participants | 1000 | 0.7093 | -- | in review |
 | Second against first viewing called distracted, Experiment 5 | equal shares | Wilcoxon signed-rank, participants | -- | 0.000563 | -- | planned control |
 | With against without eye-movement correction | equal accuracy | Wilcoxon signed-rank, participants | -- | 0.007745 | -- | in review |
 | Quiz relation, two ears, permutation | no relation between ISC and quiz score | scores permuted within experiments | 10000 | 0.007899 | -- | check of the main test |

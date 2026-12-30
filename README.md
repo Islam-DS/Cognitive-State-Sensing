@@ -7,7 +7,7 @@ This repository holds the code, results and manuscripts of two papers.
    a first, attentive from a second, distracted viewing of educational video in participants never seen before.
    Every reference is rebuilt inside each leave-one-participant-out fold. Scripts, data and the
    order to run them are under "Ear-adjacent ISC on BBBD" below. The manuscript in this folder is the version
-   tagged `bbbd-submission-v7`. `docs/bbbd_reproducibility.md` lists the earlier tags, and `paper/bbbd/CHANGELOG.md` the changes.
+   tagged `bbbd-submission-v8`. `docs/bbbd_reproducibility.md` lists the earlier tags, and `paper/bbbd/CHANGELOG.md` the changes.
 2. **"When Pooled Evaluation Hides a Loss: A Preregistered Case Study of Euclidean Alignment in
    EEG Vigilance and Workload Decoding"** (`paper/v2/`), described next.
 
@@ -79,13 +79,14 @@ scripts in this order:
 | `exp63_nested_permutation.py` | `bbbd_nested_permutation.json` | Permutation test and cluster bootstrap of the accuracy that repeat the choice of the ear signal |
 | `exp64_preprocessing.py` | `bbbd_preprocessing.json`, `bbbd_preprocessing_nested.json`, `bbbd_spectra.csv`, `bbbd_overlap.json` | Notch filters, EEG without eye electrodes, five candidate signals, shared videos; run with `signals` first, then `main`, `nested` and `overlap` |
 | `exp65_robustness.py` | `bbbd_robustness.json` | All ear signals for the fall of ISC, participants in two experiments, muscle activity, frequency bands, influence; needs `exp64 signals` |
+| `exp66_threshold.py` | `bbbd_threshold.json` | Weights of participants, scale of the scores and penalty of the threshold; needs `exp64 signals` |
 | `exp60_bbbd_figure_data.py` | `bbbd_participant_isc.csv`, `bbbd_example_signal.csv` | Participant scores and one signal example for the figures |
 | `exp42_bbbd_paper.py` | `paper/bbbd/numbers.tex`, tables, figures | Everything the manuscript quotes; figures are drawn by `bbbd_figures.py` |
 
 `python tests/check_numbers_bbbd.py` checks that the manuscript quotes no number by hand.
 `python tests/ledger_bbbd.py` compares its main numbers with the result files and `python tests/test_bbbd_references.py`
 tests the references for leakage. `paper/bbbd/README.md` maps each part of the paper to its scripts.
-Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 41).
+Changes to the analysis after review are recorded in `DEVIATIONS.md` (entries 25 to 42).
 
 ## Data
 

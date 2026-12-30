@@ -62,7 +62,7 @@ def experiment(e, seed):
     return {"exp": e, "orig": np.repeat([f"e{e}-{i}" for i in range(8)], 2), "sub": np.repeat([f"e{e}-{i}" for i in range(8)], 2), "ses": np.tile(["ses-01", "ses-02"], 8), "G": gram(z)[None]}
 
 
-np.seterr(invalid="ignore")  # a video whose viewers are all dropped has no mean
+
 a, b = ({(2, "v"): experiment(2, 1), (3, "w"): experiment(3, s)} for s in (2, 3))
 for kw in ({"within": True}, {"drop": {f"e2-{i}": [f"e3-{j}" for j in range(8)] for i in range(8)}}):
     x, z = (h[h["sub"].str.startswith("e2")].reset_index(drop=True) for h in (fold_hits(q, **kw) for q in (a, b)))

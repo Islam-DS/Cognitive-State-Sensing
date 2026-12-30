@@ -22,8 +22,15 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | BBBD, viewing conditions | Own experiment only, accuracy | .69 | .69 | 0.691899 (`bbbd_robustness.json: two_experiments/own_experiment_only/ba`) | .69 |
 | BBBD, viewing conditions | Own experiment only, lower limit | .65 | .65 | 0.645527 (`bbbd_robustness.json: two_experiments/own_experiment_only/ci95/0`) | .65 |
 | BBBD, viewing conditions | Own experiment only, upper limit | .74 | .74 | 0.7412 (`bbbd_robustness.json: two_experiments/own_experiment_only/ci95/1`) | .74 |
-| BBBD, viewing conditions | Own experiment only, no penalty | .73 | .73 | 0.725222 (`bbbd_robustness.json: two_experiments/without_penalty/own_experiment_only/ba`) | .73 |
-| BBBD, viewing conditions | Matched participants removed | not quoted | .72 | 0.723292 (`bbbd_robustness.json: two_experiments/matched_participants_removed/ba`) | .72 |
+| BBBD, viewing conditions | Own experiment only, no penalty | not quoted | .73 | 0.725222 (`bbbd_robustness.json: two_experiments/without_penalty/own_experiment_only/ba`) | .73 |
+| BBBD, viewing conditions | Matched participants removed | not quoted | .72 | 0.723322 (`bbbd_robustness.json: two_experiments/matched_participants_removed/ba`) | .72 |
+| BBBD, viewing conditions | Threshold with equal weights | .73 | not quoted | 0.72576 (`bbbd_threshold.json: both_experiments/weighted/ba`) | .73 |
+| BBBD, viewing conditions | Threshold with scaled scores | .73 | not quoted | 0.725877 (`bbbd_threshold.json: both_experiments/scaled/ba`) | .73 |
+| BBBD, viewing conditions | the same, own experiment, equal weights | .72 | .72 | 0.724988 (`bbbd_threshold.json: own_experiment/weighted/ba`) | .72 |
+| BBBD, viewing conditions | the same, own experiment, scaled | .73 | .73 | 0.725558 (`bbbd_threshold.json: own_experiment/scaled/ba`) | .73 |
+| BBBD, viewing conditions | Equal weights, signal chosen in the folds | not quoted | not quoted | 0.72576 (`bbbd_threshold.json: nested/three/weighted/ba`) | .73 |
+| BBBD, viewing conditions | Predictions changed by equal weights, % | 3 | 3 | 0.0347651 (`bbbd_threshold.json: both_experiments/weighted/recordings_changed`) | 3 |
+| BBBD, viewing conditions | 64-channel average, scaled scores | .73 | .73 | 0.727272 (`bbbd_threshold.json: signals/64 channels averaged/scaled/ba`) | .73 |
 | BBBD, viewing conditions | Amplitude alone | .55 | .55 | 0.55117 (`bbbd_robustness.json: muscle/measures/amplitude/accuracy_alone/ba`) | .55 |
 | BBBD, viewing conditions | 30 to 45 Hz power alone | .49 | .49 | 0.488158 (`bbbd_robustness.json: muscle/measures/high/accuracy_alone/ba`) | .49 |
 | BBBD, viewing conditions | Noisy recordings excluded, rule 1 | .76 | .76 | 0.755272 (`bbbd_robustness.json: muscle/excluded/three_robust_sd/accuracy/ba`) | .76 |
@@ -148,3 +155,4 @@ Written by `python tests/ledger_bbbd.py`. Each value is read from its result fil
 | Holm, main family of 11 | two_ear_repeat_mannwhitney_p | not quoted | .019 | 0.0189095 (`from bbbd_reference_montages.json`) | .019 |
 | Holm, main family of 11 | paired/trees/p | 3 \times 10^{-4} | 3 \times 10^{-4} | 0.000262321 (`from bbbd_revision.json`) | 3 \times 10^{-4} |
 | Holm, main family of 11 | paired/eegnet/p | 3 \times 10^{-6} | 3 \times 10^{-6} | 2.66622e-06 (`from bbbd_revision.json`) | 3 \times 10^{-6} |
+| Final value | Fall of ISC, corrected for five signals and the main family | .025 | .025 | 0.0247975 (`from bbbd_robustness.json: selection/p_adjusted_five, in the main family`) | .025 |

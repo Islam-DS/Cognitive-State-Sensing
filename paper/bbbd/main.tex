@@ -81,7 +81,7 @@ educational videos it is higher for attentive viewers and predicts what they rem
 \citep{cohen2018engagement,madsen2025state}. Eye movements also synchronise across attentive viewers
 \citep{madsen2021eye}. ISC has been recorded in a classroom with low-cost headsets
 \citep{poulsen2017classroom}, and single persons have been compared with a stored reference group
-outside education \citep{laforge2020}. ISC has also been compared between men and women who watched a short silent video \citep{tserendondog2026}, without asking who attended. The studies of educational video used many electrodes and a
+outside education \citep{laforge2020}. Another recent study compared neural synchrony and the course of attentional salience over time between men and women who watched a short silent video \citep{tserendondog2026}. It did not distinguish viewers who were told to attend from viewers who were distracted. The studies of educational video used many electrodes and a
 spatial filter, that is, a learned weighting of them.
 
 \paragraph{Trained decoders and new people.} The usual alternative is a classifier trained on labelled
@@ -176,7 +176,7 @@ could not verify that they did.
 
 \paragraph{Testing on new viewers.} We left out one participant at a time. The references, the average score
 of each video and the decision threshold (logistic regression on one number) were rebuilt from the other
-participants only. The left-out person's recordings were then classified. This is a subject-independent test within BBBD, not a replication in
+participants only. The logistic regression had an L2 penalty with $C = 1$, the default of scikit-learn. Its input, the ISC minus the average of the video, was not scaled further, and every training recording had the same weight. We also tested other penalties, scaled scores, and equal weights for all participants. The left-out person's recordings were then classified. This is a subject-independent test within BBBD, not a replication in
 another group of people. It assumes that nobody took part in both Experiment~2 and Experiment~3, which the dataset does not state. We therefore repeated it with all training data taken from the test participant's own experiment. We report
 balanced accuracy, the mean of the accuracy for attentive and for distracted recordings; chance is one half.
 We also tested videos that were left out when the threshold was fitted. The reference of such a video still came from other
@@ -295,11 +295,12 @@ that have no eye-electrode file are missing from both figures. When they were ad
 and \nEegOnlyRec{} recordings. The choice of notch filter hardly mattered: accuracy was between \nPipeBaMin{} and \nPipeBaMax{} with all four choices (Supplement).
 
 When all training data came from the test participant's own experiment, so that a person who took part in both experiments could not matter, accuracy was \nOwn{} (\nOwnLo{}--\nOwnHi{}). The loss came from the penalty of the
-logistic regression, which weighs more with less training data: without the penalty, accuracy was \nFreeOwn{} in this test and \nFreeAll{} with both experiments.
+threshold, which weighs more with less training data. With scaled scores, accuracy was \nThScaOwn{} in this test and \nThSca{} (\nThScaLo{}--\nThScaHi{}) with both experiments. With equal weight for every training participant in each condition, it was \nThWeiOwn{} and \nThWei{} (\nThWeiLo{}--\nThWeiHi{}), and \nThWeiRec{}\% of the predictions with both experiments changed. The
+two-ear signal was again chosen in every fold. We keep the original threshold as the main analysis. Scaling also raised the accuracy of ISC averaged over all 64 channels, from \nThSigFullDef{} to \nThSigFull{}, which is as accurate as two ears (Supplement).
 
-The two electrodes lie over muscles of the jaw, and we had no recording of muscle activity. Two checks speak against a simple effect of muscle or movement. Power between 30 and 45~Hz, where muscle activity is strong, did not tell the viewings apart (accuracy \nHighAlone{}).
+The two electrodes lie over muscles of the jaw, and we had no recording of muscle activity. Power between 30 and 45~Hz, where muscle activity is strong, did not tell the viewings apart (accuracy \nHighAlone{}).
 After removing the noisiest recordings by rules that ignore the condition, accuracy did not fall (\nExA{} and \nExB{}). The amplitude of the signal was \nAmpLess{}\% lower in the second viewing and gave an accuracy of \nAmpAlone{} (\nAmpAloneLo{}--\nAmpAloneHi{}) by itself. The shared signal was found
-below 4~Hz (accuracy \nBandLow{}); between 4 and 13~Hz, accuracy was not above chance. Muscle and movement are thus not excluded, because slow movements that viewers share would also raise ISC (Supplement).
+below 4~Hz (accuracy \nBandLow{}); between 4 and 13~Hz, accuracy was not above chance. These checks do not support a simple explanation by broadband muscle activity or extreme amplitude alone. They cannot exclude slow movements that viewers share, or other signals of the body (Supplement).
 
 When the signal was chosen inside the cross-validation, the two-ear signal was chosen for all \nNestTwo{} test participants, so accuracy stayed at
 \nNest{} (\nNestLo{}--\nNestHi{} over participants; \nNestClusterLo{}--\nNestClusterHi{} in a cluster bootstrap that repeated the choice of signal and rebuilt every reference). A permutation test that repeated this whole procedure, including the choice of signal, gave $p = \nNestPermP{}$. With two further signals from our first analyses as candidates, the two-ear signal was chosen for \nWideTwo{} of \nNSubjAtt{} participants, with an accuracy of \nWideBa{} ($p = \nWideP{}$). The same test with the two-ear signal
@@ -340,7 +341,7 @@ With equal weight for each video it was \nShExcess{} (\nShExcessLo{}--\nShExcess
 The classifier also reacted to a second viewing without distraction: it called \nRepFirst{}\% of first and \nRepSecond{}\% of
 second viewings in Experiment~5 distracted, although all were attentive ($p = \nRepClsP{}$). When only second viewings were
 compared, accuracy was \nOrdBa{} (\nOrdBaLo{}--\nOrdBaHi{}). This was not significant after correction (uncorrected
-$p = \nOrdRawP{}$, corrected $p = \nOrdHolm{}$). On the three shared videos it was \nShOrd{} (\nShOrdLo{}--\nShOrdHi{}), no better than chance. This does not show that attention has no effect: the intervals are wide, and the
+$p = \nOrdRawP{}$, corrected $p = \nOrdHolm{}$), nor with the other ways of fitting the threshold (Supplement). On the three shared videos it was \nShOrd{} (\nShOrdLo{}--\nShOrdHi{}), no better than chance. This does not show that attention has no effect: the intervals are wide, and the
 groups differed in more than attention. It does show that \nIscBaTwo{} must not be read as the accuracy of detecting attention by itself. These data cannot give that number.
 
 \begin{figure}[t]

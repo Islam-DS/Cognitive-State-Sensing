@@ -781,3 +781,10 @@ Participants in two experiments: 113 of 899 pairs of Experiments 2 and 3 match i
 Matched participants removed: .72.
 Muscle: power from 30 to 45 Hz did not differ between viewings (alone .49); amplitude of T7-T8 was 6% lower in the second viewing (p = .002; alone .55 [.51, .59]). Noisy recordings removed without looking at the condition: .76 and .76. Bands, without penalty: 1 to 4 Hz .69, 4 to 8 Hz .52, 8 to 13 Hz .47.
 Accuracy per video from .47 to .86; one participant left out of the average .72 to .73; without the best five .69.
+
+## BBBD paper: fit of the threshold (exp66)
+
+Two-ear accuracy, both experiments / own experiment only: default .721 / .692; equal weight of participants and conditions .726 / .725; scaled scores .726 / .726; both .725 / .725. Equal weights change 3.5% of the predictions.
+Penalty without scaling: C = 0.01 .50 / .50, 0.1 .67 / .51, 1 .72 / .69, 10 and above .72 to .73. With scaling: .72 to .73 for every C. C chosen in the training data: .73 / .72. Nested choice among three or five signals: two ears in all 57 folds with every threshold.
+Scaled scores for other signals: T7-TP7 with T8-TP8 .63, FT7-TP7 with FT8-TP8 .67, T7 and T8 averaged .67, six channels .68, 64-channel average .73 (default .69), CorrCA .77.
+Order matched: .58 to .59, p .023 to .042; shared videos .49 to .50, p .69 to .74.

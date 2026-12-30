@@ -12,8 +12,10 @@ WILCOXON, SWAP = "Wilcoxon signed-rank, participants", "conditions swapped withi
 def tests(js, family):
     """Name, null hypothesis, procedure, resamples, p, status; one list per family (None: uncorrected)."""
     fw, sel, nest, fu, rv, ref = (js(f"bbbd_{k}.json") for k in ("foldwise", "selection", "nested_permutation", "followup", "revision", "reference"))
-    ey, co, ti, pre, pn, om, ro = (js(f"bbbd_{k}.json") for k in ("eyes", "controls", "tuned_isc", "preprocessing", "preprocessing_nested", "omnidirectional", "robustness"))
+    ey, co, ti, pre, pn, om, ro, th = (js(f"bbbd_{k}.json") for k in ("eyes", "controls", "tuned_isc", "preprocessing", "preprocessing_nested", "omnidirectional", "robustness", "threshold"))
     sa, ce, dl, ed, ll = (js(f"{k}.json") for k in ("ear_saad", "ceegrid", "edugage_delay", "edugage", "live_lectures"))
+    # the value for five signals takes the place of the raw one in the main family
+    joint = float(multipletests([ro["selection"]["p_adjusted_five"] if i == 8 else p for i, p in enumerate(family)], method="holm")[1][8])
     quiz, isc = "no relation between ISC and quiz score", "ISC equal in both viewings"
     main = [("Quiz relation, local pairs", quiz, "Spearman", "--", "primary in plan"), ("Quiz relation, two ears", quiz, "Spearman", "--", "secondary in plan"),
             ("Quiz relation, 64-channel average", quiz, "Spearman", "--", "secondary in plan"), ("Quiz relation, CorrCA", quiz, "Spearman", "--", "benchmark, added"),
@@ -38,9 +40,13 @@ def tests(js, family):
             ("Fall of ISC, counting task against second attentive viewing, corrected for three signals", "groups exchangeable", "largest Mann-Whitney statistic, group permuted", "10000",
              sel["distraction_over_repetition"]["p_adjusted_for_selection"], "groups not randomised"),
             *[(f"Same, corrected for {w} signals", "groups exchangeable", "as above", str(ro["selection"]["n_perm"]), ro["selection"][f"p_adjusted_{w}"], "groups not randomised") for w in ("five", "six")],
+            ("\\textbf{Same, corrected for five signals and for the main family of 11 tests: the value in the main text}", "groups exchangeable", "value for five signals in place of the raw one, then Holm", str(ro["selection"]["n_perm"]),
+             joint, "final value; exploratory"),
             *[(f"{n}, second against first viewing", "equal in both viewings", WILCOXON, "--", ro["muscle"]["measures"][k]["p"], "in review") for k, n in (("amplitude", "Amplitude T7-T8"), ("high", "Power 30 to 45 Hz"))],
             ("Same fall, three shared videos", "same fall in both groups", "Mann-Whitney, participants", "--", pre["shared_videos"]["p"], "in review"),
             ("Order-matched accuracy, three shared videos", "accuracy at chance", "group permuted across participants", "1000", pre["shared_videos"]["order_matched"]["p_permutation"], "in review"),
+            *[(f"Order-matched accuracy, {n}, {v}", "accuracy at chance", "group permuted across participants", str(th["n_perm"]), th["order_matched"][k][v]["p_permutation"], "in review")
+              for k, n in (("all_videos", "all videos"), ("shared_videos", "shared videos")) for v in ("weighted", "scaled", "weighted and scaled")],
             ("Second against first viewing called distracted, Experiment 5", "equal shares", WILCOXON, "--", co["repetition"]["p"], "planned control"),
             ("With against without eye-movement correction", "equal accuracy", WILCOXON, "--", pre["eeg_only"]["with_minus_without"]["p"], "in review"),
             ("Quiz relation, two ears, permutation", quiz, "scores permuted within experiments", "10000", ref["dependence"]["rho_p_permutation"], "check of the main test"),
@@ -59,18 +65,19 @@ def tests(js, family):
 
 def write(js, family, pv, tex, md):
     t = ["\\begin{longtable}{@{}>{\\raggedright}p{38mm}>{\\raggedright}p{24mm}>{\\raggedright}p{31mm}rll>{\\raggedright\\arraybackslash}p{20mm}@{}}",
-         "\\caption{Every statistical test in the paper and the supplement, except the tests by source study, which are in Table~\\ref{tab:study}. The participant is the unit in all of them. $p^{*}$: Holm-corrected within the family.}\\label{tab:tests}\\\\",
+         "\\caption{Every statistical test in the paper and the supplement, except the tests by source study, which are in Table~\\ref{tab:study}. The participant is the unit in all of them. $p^{*}$: Holm-corrected within the family. The fall of ISC in the main family ($p^{*} = \\nRepExcessHolm{}$) is not corrected for the choice of signal; the value corrected for the choice among five ear signals and for the 11 main tests is $p = \\nSelJoint{}$ (bold).}\\label{tab:tests}\\\\",
          "\\toprule", "Test & Null hypothesis & Procedure & Resamples & $p$ & $p^{*}$ & Status \\\\", "\\midrule", "\\endfirsthead", "\\toprule",
          "Test & Null hypothesis & Procedure & Resamples & $p$ & $p^{*}$ & Status \\\\", "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot"]
     m = ["# Statistical audit, paper/bbbd\n", "Written by `python experiments/exp42_bbbd_paper.py` from the result files. The participant is the unit in every test. "
-         "No analysis was registered in a public registry; the order of events is in `docs/bbbd_upgrade_plan.md`. The tests by source study of ds004015 are in Table S7 of the supplement.\n"]
+         "No analysis was registered in a public registry; the order of events is in `docs/bbbd_upgrade_plan.md`. The tests by source study of ds004015 are in Table S7 of the supplement.\n",
+         "The fall of ISC with the counting task against the second attentive viewing appears several times. The final value, corrected for the choice among five ear signals and for the 11 main tests, is the row in bold. It is the only one in the main text and it is exploratory.\n"]
     for name, rows, corrected in tests(js, family):
         adj = multipletests([r[4] for r in rows], method="holm")[1] if corrected else [None] * len(rows)
         t.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\emph{{{name}}}}} \\\\")
         m += [f"\n## {name}\n", "| Test | Null hypothesis | Procedure | Resamples | p | corrected p | Status |", "|---|---|---|---:|---|---|---|"]
         for (a, h0, how, n, p, st), q in zip(rows, adj):
             t.append(f"{a} & {h0} & {how} & {n} & ${pv(p)}$ & {'--' if q is None else f'${pv(q)}$'} & {st} \\\\")
-            m.append(f"| {a} | {h0} | {how} | {n} | {p:.4g} | {'--' if q is None else f'{q:.4g}'} | {st} |")
+            m.append(f"| {a.replace(chr(92) + 'textbf{', '**').replace('}', '**')} | {h0} | {how} | {n} | {p:.4g} | {'--' if q is None else f'{q:.4g}'} | {st} |")
         t.append("\\addlinespace")
     tex.write_text("\n".join(t[:-1] + ["\\end{longtable}"]).replace("1/6", "one in six") + "\n", encoding="utf-8")
     m += ["\n## Confidence intervals\n", "- Participant-level bootstrap (5000 resamples of the participants' scores, percentile): all intervals unless listed below. They take references as given.",

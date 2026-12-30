@@ -56,7 +56,8 @@ channel by least squares. The band-power features of the boosted trees, and the 
 attentive viewing of the other training participants. The reference of $A$'s recordings was the attentive viewing
 of the training participants with one of them, drawn at random for each video, left out, so that both references have the
 same size. The two-ear and CorrCA accuracies are averages over 100 such draws (seeds 0 to 99) per participant; other
-configurations use seed 0 unless stated. Scores were centred on the video mean of the training recordings.
+configurations use seed 0 unless stated. Scores were centred on the video mean of the training recordings. The threshold was a logistic regression on this one score, with an L2 penalty of strength $C = 1$ (default of scikit-learn), an intercept without penalty, no further scaling and equal weight for every recording.
+Section~S2 varies each of these settings.
 For the test of videos left out of threshold fitting, the threshold was fitted without the test video as well (averages over 10 draws). The reference and the mean score
 of that video still came from other viewers of it.
 
@@ -149,6 +150,7 @@ Step & Analyses & Known & Status \\
 7 & Source studies, paired differences, signal chosen in the folds and its permutation test and bootstrap, no beamforming & steps 1--6 & exploratory, in review \\
 8 & Notch filters, EEG only, five candidate signals, shared videos, ordinary accuracy & steps 1--7 & exploratory, in review \\
 9 & All ear signals for the fall of ISC, participants in two experiments, muscle activity, frequency bands, influence & steps 1--8 & exploratory, in review \\
+10 & Weights, scale and penalty of the threshold & steps 1--9 & exploratory, in review \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -296,10 +298,10 @@ the fewest references, but we did not establish that this is why it is lower. Th
 \paragraph{Participants in two experiments.} Experiments~2 and~3 give \nOvTotal{} pairs of participants across experiments, of which \nOvPairs{} have the same sex and an age within one year. Table~\ref{tab:overlap} lists the ten pairs with the most identical answers in the 18 questions of the
 attention questionnaire (ASRS). The highest number was \nOvSame{}, and no answer was missing in these pairs. A person can answer differently on another day, so this makes an overlap unlikely in no more than a rough sense. We therefore made the result independent of it. When the threshold and the
 centring used only the test participant's own experiment, as the references always do, accuracy was \nOwn{} (\nOwnLo{}--\nOwnHi{}; Experiment~2 \nOwnA{}, Experiment~3 \nOwnB{}). With the signal also chosen inside the own experiment, it was \nOwnNest{} (\nOwnNestLo{}--\nOwnNestHi{}), and two ears were chosen for \nOwnNestTwo{} of
-\nNSubjAtt{} participants. When only the plausible matches of the test participant were removed from the training data (median \nOvMedian{}, at most \nOvMax{} participants), accuracy was \nRem{} (\nRemLo{}--\nRemHi{}).
+\nNSubjAtt{} participants. When only the plausible matches of the test participant were removed, from the references of the other training participants as well as from centring and threshold (median \nOvMedian{}, at most \nOvMax{} participants), accuracy was \nRem{} (\nRemLo{}--\nRemHi{}).
 
 The first of these values is lower than the main result. After seeing it, we checked the threshold. It is a logistic regression with the default penalty of scikit-learn on scores that are small numbers, so the penalty moves the threshold more when there is less training data. Without a penalty, accuracy was
-\nFreeOwn{} (\nFreeOwnLo{}--\nFreeOwnHi{}) with the own experiment, \nFreeRem{} with the matches removed and \nFreeAll{} (\nFreeAllLo{}--\nFreeAllHi{}) with both experiments. The paper keeps the default setting. Within the viewing conditions, an overlap of participants thus does not explain the result. The comparisons between
+\nFreeOwn{} (\nFreeOwnLo{}--\nFreeOwnHi{}) with the own experiment, \nFreeRem{} with the matches removed and \nFreeAll{} (\nFreeAllLo{}--\nFreeAllHi{}) with both experiments. The paper keeps the default setting; a systematic test is given under ``Fit of the threshold'' below. Within the viewing conditions, an overlap of participants thus does not explain the result. The comparisons between
 experiments and the quiz relation over all four experiments still assume different people.
 
 \begin{table}[ht]
@@ -315,7 +317,7 @@ these frequencies. This power did not differ ($p = \nHighP{}$) and did not class
 change was related to the fall of ISC across participants. ISC is a correlation, so the size of the signal does not enter it directly.
 
 We also excluded noisy recordings by two rules that do not use the condition. Rule~1 removes recordings with either measure more than three robust standard deviations above the median of the experiment (\nExARec{} recordings, \nExAAtt{} attentive and \nExADis{} distracted). Accuracy was then \nExA{} (\nExALo{}--\nExAHi{}, $n = \nExAN{}$). Rule~2 removes the
-highest tenth of either measure (\nExBRec{} recordings, \nExBAtt{} and \nExBDis{}). Accuracy was \nExB{} (\nExBLo{}--\nExBHi{}, $n = \nExBN{}$). The main analysis keeps all recordings. These checks do not exclude muscle activity below 16~Hz or shared movements, for example nodding or a change of posture at the same moment of a video.
+highest tenth of either measure (\nExBRec{} recordings, \nExBAtt{} and \nExBDis{}). Accuracy was \nExB{} (\nExBLo{}--\nExBHi{}, $n = \nExBN{}$). The main analysis keeps all recordings. The limits were computed from all recordings of this dataset. They are descriptive rules for a sensitivity analysis, not validated limits for use in a device. The higher accuracy does not show that muscle activity was absent, only that the result does not depend on these recordings. Together, the checks do not support a simple explanation by broadband muscle activity or extreme amplitude alone. They cannot exclude low-frequency movements shared by viewers, for example nodding or a change of posture at the same moment of a video, or other physiological signals.
 
 \begin{table}[ht]
 \centering
@@ -332,6 +334,37 @@ responses to a video are strong but where slow movements would also appear.
 
 \paragraph{Influence of single participants and videos.} Leaving out any one participant from the average moved the accuracy only between \nInfPartLo{} and \nInfPartHi{}, leaving out any one video between \nInfVidLo{} and \nInfVidHi{}. Without the five participants with the highest accuracy it was \nInfTop{}. Accuracy was above one half
 for \nInfAbove{}\% of participants and below it for \nInfBelow{}\%. It differed between videos, from \nInfVideoMin{} to \nInfVideoMax{}.
+
+\paragraph{Fit of the threshold.} The accuracy gives every participant the same weight, but the threshold was fitted to recordings, and participants have between \nThRecMin{} and \nThRecMax{} recordings per condition. The penalty also acts on scores that are small numbers. We therefore varied the fit (Tables~\ref{tab:threshold} and~\ref{tab:penalty}). Equal weight means that a recording counts
+$1/n$, with $n$ the number of recordings of that participant in that condition; the weights have a mean of one. Scaled scores were divided by the standard deviation of the training scores. The settings were fixed before the run, and the main analysis was not changed.
+
+With both experiments, equal weights changed the accuracy by \nThWeiChange{} ($\nThWeiChangeLo{}$ to \nThWeiChangeHi{}) and \nThWeiRec{}\% of the predictions; the accuracy of \nThWeiPeople{} of \nNSubjAtt{} participants moved by more than five points. Scaling changed it by \nThScaChange{} ($\nThScaChangeLo{}$ to \nThScaChangeHi{}). With the own experiment only, they raised it from \nOwn{} to \nThWeiOwn{} and \nThScaOwn{}. The own-experiment result thus
+agrees with the main result once the threshold does not depend on the amount of data. The choice of signal inside the folds was repeated with each threshold, with three and with five candidates: two ears were chosen for all \nThNestTwo{} participants every time.
+
+The accuracy was stable for all values of $C$ with scaled scores, and from $C = 10$ upwards without scaling (\nThGridLo{} to \nThGridHi{}). With very strong penalties and unscaled scores it fell to chance (\nThSmall{}), because the slope is then close to zero. The setting of the paper, $C = 1$ without scaling, lies at the edge of the stable range. When $C$ was chosen in five folds of the training participants,
+accuracy was \nThInner{} with both experiments and \nThInnerOwn{} with the own experiment.
+
+The scale matters more for signals with small values of ISC. With scaled scores, accuracy was \nThSigOne{} for T7$-$TP7 with T8$-$TP8 (default \nThSigOneDef{}), \nThSigFront{} for FT7$-$TP7 with FT8$-$TP8 (\nThSigFrontDef{}), \nThSigMean{} for T7 and T8 averaged (\nThSigMeanDef{}), \nThSigSix{} for six channels averaged (\nThSigSixDef{}), \nThSigFull{} for 64 channels averaged (\nThSigFullDef{}) and \nThSigCc{} for CorrCA
+(\nThSigCcDef{}). The advantage of two ears over the plain average of 64 channels in the main text (Table~3) thus comes from the threshold, and we do not interpret it.
+
+The order-matched accuracy was between \nThOrdLo{} and \nThOrdHi{} for all videos and between \nThShLo{} and \nThShHi{} for the shared ones. Its lowest $p$ (\nThOrdP{}) becomes \nThOrdHolm{} in the place of the original value in the follow-up family, so the conclusion of the main text does not change.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Two-ear accuracy with four ways of fitting the threshold (Experiments~2 and~3, $n = \nNSubjAtt{}$), and the order-matched accuracy with its uncorrected permutation $p$. Own experiment: training participants from the test participant's experiment only. Predictions changed: share of recordings classified differently from the first row,
+with both experiments. Brackets show 95\% intervals over participants.}
+\label{tab:threshold}
+\resizebox{\linewidth}{!}{\input{tables/threshold}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Two-ear accuracy by the strength of the L2 penalty (a smaller $C$ is a stronger penalty). The paper uses $C = 1$ without scaling.}
+\label{tab:penalty}
+\input{tables/penalty}
+\end{table}
 
 \section{Additional and negative results}
 

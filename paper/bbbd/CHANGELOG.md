@@ -1,5 +1,16 @@
 # Change log of the manuscript
 
+## 2026-12-30, fourteenth review round (tag bbbd-submission-v8)
+
+- New analyses (exp66, plan Section 13): equal weight of participants and conditions in the threshold, scaled scores, six penalties, C chosen in the training data; each also with the own experiment only, with the choice of signal and with order matching. New Tables S10 and S11; the Ear-SAAD table is now Table S12.
+- The penalty (L2, C = 1), the missing scaling and the equal weight of recordings are stated in the methods. The main analysis did not change.
+- With scaled scores, ISC averaged over 64 channels is as accurate as two ears (.73). The text says so.
+- Plausible matches between experiments are now also removed from the references of other training participants. The accuracy stays .72.
+- The joint value p = .025 has its own row in Table S3, in the statistical audit and in the results ledger.
+- Muscle and movement: more cautious wording. Tserendondog et al. 2026: contribution described more exactly.
+- The results ledger now holds 152 values.
+- Manuscript README lists exp65 and exp66. The reproducibility report gives full commit hashes.
+
 ## 2026-12-30, thirteenth review round (tag bbbd-submission-v7)
 
 - The larger fall of ISC under the counting task is reported as an exploratory description. Its p value covers the choice among all five ear signals and the main family together (.025); the values .019 and .020 are only in the supplement.

@@ -494,3 +494,37 @@ Wilroth et al. (2026) are discussed as related but different questions. For Rath
 | AI statement | It names the system that was used for the analyses, the code, the literature search, the figures and the text. The author checks it for completeness before submission |
 
 **7. Reproducibility.** Source, PDFs, result files, manifest and change log are in one tagged commit. The report states what was rerun for this round.
+
+# Response to Reviewer 2, fourteenth round
+
+We thank the reviewer. Both required checks were made, with settings fixed before the run (exp66, Section 13 of docs/bbbd_upgrade_plan.md). The original threshold remains the main analysis.
+
+**1. Equal weight of participants and conditions.** Each training recording was weighted by one over the number of recordings of that participant in that condition (1 to 6 recordings).
+
+| Threshold | Both experiments | Own experiment only | Signal chosen in the folds |
+|---|---|---|---|
+| As in the paper | .72 (.67 to .77) | .69 (.65 to .74) | .72, two ears in 57 of 57 |
+| Equal weights | .73 (.68 to .77) | .72 (.68 to .77) | .73, two ears in 57 of 57 |
+| Scaled scores | .73 (.68 to .77) | .73 (.68 to .77) | .73, two ears in 57 of 57 |
+| Both | .73 (.68 to .77) | .72 (.68 to .77) | .73, two ears in 57 of 57 |
+
+Equal weights changed the accuracy by .005 (-.005 to .015) and 3 to 4% of the predictions. The accuracy of 11 participants moved by more than five points.
+
+**2. Scale and penalty.** The methods now state the penalty (L2, C = 1), that the score is centred per video but not scaled, and that recordings have equal weight.
+- With scaling, accuracy is .72 to .73 for every C from 0.01 to 1000, with both experiments and with the own experiment.
+- Without scaling, this holds from C = 10 upwards. With C = 0.01 accuracy is at chance, because the slope is close to zero. The default lies near the edge of the stable range, which explains the .69 with the own experiment only.
+- With C chosen inside the training data, accuracy is .73 with both experiments and .72 with the own experiment.
+
+The conclusion for the own experiment is therefore consistent. The check also showed two things that we now report. ISC averaged over 64 channels rises from .69 to .73 with scaling and is then as accurate as two ears, so we do not interpret their difference in Table 3. The order-matched accuracy stays between .58 and .59; its lowest p is .023, or .069 after correction.
+
+**3. Plausible matches in the references.** The reviewer is right. The matches belong to the other experiment, so they never entered the reference of the test participant, but they stayed in the references of other training participants. They are now removed there too. The accuracy is still .72 (it changed by less than .001). We also keep the analysis with the own experiment only as the main check against overlap.
+
+**4. Joint p value.** Table S3 has a row in bold and a sentence in the caption with the value corrected for five signals and 11 tests (p = .025). The statistical audit and the results ledger give the same value, computed by separate code.
+
+**5. Muscle and movement.** We use the wording that the reviewer suggests, in the main text and the supplement. The supplement adds that the limits for noisy recordings were computed from this dataset and are descriptive, and that a higher accuracy does not show the absence of muscle activity.
+
+**6. Tserendondog et al. (2026).** The sentence now says that the study compared synchrony and attentional salience over time between men and women and did not distinguish instructed from distracted viewers.
+
+**7. Documentation.** The README of the manuscript folder lists exp65 and exp66. The reproducibility report gives the full commit hash of every earlier version. A file cannot contain the hash of its own commit, so the hash of the current version is in the message of the annotated tag `bbbd-submission-v8`, and the report gives the command that prints it.
+
+**8. AI statement.** The author checks it against the policy of the journal before submission.

@@ -455,11 +455,11 @@
   "written": "2026-12-28T16:44:23+00:00"
  },
  "results/bbbd_robustness.json": {
-  "sha256": "d6bddb6e01664c915c21467916875d5de103de88ceef7e02bc74500f1e217575",
+  "sha256": "1f2c6d30b406ae3da47a17ef23c9fd4ea6b460688173a5fe579d55ee34122caf",
   "bytes": 11820,
   "writer": "exp65_robustness.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-30T15:27:45+00:00"
+  "written": "2026-12-30T16:14:25+00:00"
  },
  "results/bbbd_selection.json": {
   "sha256": "bb686b45722868101060fbbbc9f50c8a8748361accb71dc32ad8a1443efd0e21",
@@ -467,6 +467,13 @@
   "writer": "exp62_selection.py",
   "commit": "5e43492+dirty",
   "written": "2026-12-28T17:34:43+00:00"
+ },
+ "results/bbbd_threshold.json": {
+  "sha256": "b238ce6e0796255cf4664a76e77bdf964f8f54902278a312da08b1b6dfe9046c",
+  "bytes": 23613,
+  "writer": "exp66_threshold.py",
+  "commit": "5e43492+dirty",
+  "written": "2026-12-30T16:16:40+00:00"
  },
  "results/bbbd_tuned_eegnet.json": {
   "sha256": "59cd1e4a969478cb2cedd77a934ab798fe54f718b36e868de4b4eedcdd505e6c",
@@ -928,7 +935,7 @@
   "bytes": 3166,
   "writer": "check_numbers.py",
   "commit": "5e43492+dirty",
-  "written": "2026-12-30T15:33:04+00:00"
+  "written": "2026-12-30T16:19:07+00:00"
  },
  "results/secondary_family.json": {
   "sha256": "281dc2578bbcd2e2e34a3c358ec1ac47db324a24bba1764be7719dca0c6ee102",

@@ -1,17 +1,20 @@
 # Reproducibility report, paper/bbbd
 
-2026-12-30. The public repository is https://github.com/Islam-DS/Cognitive-State-Sensing, and the change log is `paper/bbbd/CHANGELOG.md`. The current manuscript is tagged `bbbd-submission-v7`. Source, PDFs, result files, manifest and change log
-of a version are in the same tagged commit; `git checkout bbbd-submission-v7` followed by the checks below verifies them.
+2026-12-30. The public repository is https://github.com/Islam-DS/Cognitive-State-Sensing, and the change log is `paper/bbbd/CHANGELOG.md`. The current manuscript is tagged `bbbd-submission-v8`. Source, PDFs, result files, manifest and change log
+of a version are in the same tagged commit; `git checkout bbbd-submission-v8` followed by the checks below verifies them.
 
 | Tag | Commit | Date | Version |
 |---|---|---|---|
-| `bbbd-submission-v1` | 732cb71 | 2026-12-05 | first submission |
-| `bbbd-submission-v2` | 2b0c59f | 2026-12-28 | new analyses, supplement and figures |
-| `bbbd-submission-v3` | efeaa59 | 2026-12-29 | selection-adjusted test |
-| `bbbd-submission-v4` | 834e083 | 2026-12-29 | permutation test with the choice of signal |
-| `bbbd-submission-v5` | 26b770c | 2026-12-29 | cluster bootstrap |
-| `bbbd-submission-v6` | e2b426f | 2026-12-30 | full audit |
-| `bbbd-submission-v7` | the commit that contains this file | 2026-12-30 | current |
+| `bbbd-submission-v1` | 732cb71780a0ddd8165093956d98b3d580b8490f | 2026-12-05 | first submission |
+| `bbbd-submission-v2` | 2b0c59ff7c71f2cd8d37287e48cc8d7bb908e1b6 | 2026-12-28 | new analyses, supplement and figures |
+| `bbbd-submission-v3` | efeaa59a1588af7a443b45250361dbc42627fa51 | 2026-12-29 | selection-adjusted test |
+| `bbbd-submission-v4` | 834e083cd69ed394299bcfbb39a5840e704e001e | 2026-12-29 | permutation test with the choice of signal |
+| `bbbd-submission-v5` | 26b770ca867bc10d953cf473ac4d0bdb05aa8ae5 | 2026-12-29 | cluster bootstrap |
+| `bbbd-submission-v6` | e2b426fe41d08922484a69f27bf4d6cde8dd2744 | 2026-12-30 | full audit |
+| `bbbd-submission-v7` | 7fab39444acc5160ad37bde500cdf1289d319422 | 2026-12-30 | participant overlap, muscle checks, joint correction |
+| `bbbd-submission-v8` | see below | 2026-12-30 | current |
+
+A file cannot contain the hash of its own commit. The hash of the current version is in the message of the annotated tag (`git show bbbd-submission-v8`) and is printed by `git rev-parse "bbbd-submission-v8^{commit}"`.
 
 ## Environment
 
@@ -35,7 +38,7 @@ statsmodels 0.14.6, matplotlib 3.10.7, pyriemann 0.12, torch 2.13.0 (CUDA 12.6),
 1. exp05, exp14, exp49 (SEED-VIG, STEW).
 2. exp38 (pilot), exp39, exp40, exp41, exp43 (writes the 32 Hz cache used below), exp44 to exp48, exp51, exp53 (`riemann`, `eegnet`), exp54.
 3. exp50, exp52, exp55, exp56 (other datasets).
-4. exp57, exp58, exp59, exp61, exp62 (`selection`, `omnidirectional`), exp63, exp64 (`signals`, `main`, `nested`, `overlap`), exp65.
+4. exp57, exp58, exp59, exp61, exp62 (`selection`, `omnidirectional`), exp63, exp64 (`signals`, `main`, `nested`, `overlap`), exp65, exp66.
 5. exp60, exp42 (numbers, tables, figures, statistical audit).
 
 ## Provenance and checks
@@ -48,8 +51,9 @@ statsmodels 0.14.6, matplotlib 3.10.7, pyriemann 0.12, torch 2.13.0 (CUDA 12.6),
 
 - Recomputed from the raw BBBD files on 2026-12-29 by exp64: preprocessing of the six ear-adjacent channels of all 1158 EEG recordings, ISC of the two-ear signal and the local pairs, the fixed and nested
   accuracies, boosted trees on the two-ear signal, quiz relations and the fall of ISC in Experiment 5. Pipeline A gave the published values.
-- exp65 was run twice. Accuracies, falls of ISC and p values were identical; bootstrap limits moved in the third decimal, because the second run contained more analyses that draw from the same generator.
-- `fold_hits` of exp47 gained three options for exp65 (participants dropped from training, strength of the penalty, the video of each prediction). With the defaults it gives the stored accuracies of exp47, and the comparison with the fast code of exp63 still shows no difference.
+- exp66 is new. It solves the logistic regression to convergence, while scikit-learn stops a little earlier. Its default variant gives the published accuracy with both experiments and differs by less than .0001 with the own experiment only. exp65 was rerun with it after `drop` of exp47 had been corrected (below); only the accuracy with matched participants removed changed, in the fourth decimal.
+- exp65 had been run twice before. Accuracies, falls of ISC and p values were identical; bootstrap limits moved in the third decimal, because the second run contained more analyses that draw from the same generator.
+- `fold_hits` of exp47 was split into `fold_scores` and the fit of the threshold, and gained three options for exp65 and exp66 (participants dropped from training, strength of the penalty, the video of each prediction). With the defaults it gives the stored accuracies of exp47, and the comparison with the fast code of exp63 still shows no difference.
 - `stew_partition_gap_summary.json` was not recomputed. Its field `chance`, the share of the largest class, is now called `majority_class_prevalence`, and `balanced_accuracy_chance` was added (exp05, `name_baselines`).
 - The permutation test of exp63 was run twice with identical values.
 - Not rerun for this revision: CorrCA, EEGNet, the Riemannian decoder, gaze, the ear-electrode datasets, lectures, headband, SEED-VIG and STEW. Their stored results were checked against the paper and their scripts were read.

@@ -1,5 +1,5 @@
 \begin{longtable}{@{}>{\raggedright}p{38mm}>{\raggedright}p{24mm}>{\raggedright}p{31mm}rll>{\raggedright\arraybackslash}p{20mm}@{}}
-\caption{Every statistical test in the paper and the supplement, except the tests by source study, which are in Table~\ref{tab:study}. The participant is the unit in all of them. $p^{*}$: Holm-corrected within the family.}\label{tab:tests}\\
+\caption{Every statistical test in the paper and the supplement, except the tests by source study, which are in Table~\ref{tab:study}. The participant is the unit in all of them. $p^{*}$: Holm-corrected within the family. The fall of ISC in the main family ($p^{*} = \nRepExcessHolm{}$) is not corrected for the choice of signal; the value corrected for the choice among five ear signals and for the 11 main tests is $p = \nSelJoint{}$ (bold).}\label{tab:tests}\\
 \toprule
 Test & Null hypothesis & Procedure & Resamples & $p$ & $p^{*}$ & Status \\
 \midrule
@@ -44,10 +44,17 @@ Same, EEG only, all recordings & conditions exchangeable & as above & 2000 & $5 
 Fall of ISC, counting task against second attentive viewing, corrected for three signals & groups exchangeable & largest Mann-Whitney statistic, group permuted & 10000 & $.020$ & -- & groups not randomised \\
 Same, corrected for five signals & groups exchangeable & as above & 10000 & $.025$ & -- & groups not randomised \\
 Same, corrected for six signals & groups exchangeable & as above & 10000 & $.030$ & -- & groups not randomised \\
+\textbf{Same, corrected for five signals and for the main family of 11 tests: the value in the main text} & groups exchangeable & value for five signals in place of the raw one, then Holm & 10000 & $.025$ & -- & final value; exploratory \\
 Amplitude T7-T8, second against first viewing & equal in both viewings & Wilcoxon signed-rank, participants & -- & $.002$ & -- & in review \\
 Power 30 to 45 Hz, second against first viewing & equal in both viewings & Wilcoxon signed-rank, participants & -- & $.502$ & -- & in review \\
 Same fall, three shared videos & same fall in both groups & Mann-Whitney, participants & -- & $.435$ & -- & in review \\
 Order-matched accuracy, three shared videos & accuracy at chance & group permuted across participants & 1000 & $.744$ & -- & in review \\
+Order-matched accuracy, all videos, weighted & accuracy at chance & group permuted across participants & 1000 & $.023$ & -- & in review \\
+Order-matched accuracy, all videos, scaled & accuracy at chance & group permuted across participants & 1000 & $.041$ & -- & in review \\
+Order-matched accuracy, all videos, weighted and scaled & accuracy at chance & group permuted across participants & 1000 & $.023$ & -- & in review \\
+Order-matched accuracy, shared videos, weighted & accuracy at chance & group permuted across participants & 1000 & $.709$ & -- & in review \\
+Order-matched accuracy, shared videos, scaled & accuracy at chance & group permuted across participants & 1000 & $.687$ & -- & in review \\
+Order-matched accuracy, shared videos, weighted and scaled & accuracy at chance & group permuted across participants & 1000 & $.709$ & -- & in review \\
 Second against first viewing called distracted, Experiment 5 & equal shares & Wilcoxon signed-rank, participants & -- & $6 \times 10^{-4}$ & -- & planned control \\
 With against without eye-movement correction & equal accuracy & Wilcoxon signed-rank, participants & -- & $.008$ & -- & in review \\
 Quiz relation, two ears, permutation & no relation between ISC and quiz score & scores permuted within experiments & 10000 & $.008$ & -- & check of the main test \\

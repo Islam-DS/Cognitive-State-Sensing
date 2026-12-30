@@ -36,6 +36,13 @@ ROWS = [
         *[(f"Own experiment only, {n}", f"Own{m}", "bbbd_robustness", f"two_experiments/own_experiment_only/{q}", 2) for n, m, q in (("accuracy", "", "ba"), ("lower limit", "Lo", "ci95/0"), ("upper limit", "Hi", "ci95/1"))],
         ("Own experiment only, no penalty", "FreeOwn", "bbbd_robustness", "two_experiments/without_penalty/own_experiment_only/ba", 2),
         ("Matched participants removed", "Rem", "bbbd_robustness", "two_experiments/matched_participants_removed/ba", 2),
+        ("Threshold with equal weights", "ThWei", "bbbd_threshold", "both_experiments/weighted/ba", 2),
+        ("Threshold with scaled scores", "ThSca", "bbbd_threshold", "both_experiments/scaled/ba", 2),
+        ("the same, own experiment, equal weights", "ThWeiOwn", "bbbd_threshold", "own_experiment/weighted/ba", 2),
+        ("the same, own experiment, scaled", "ThScaOwn", "bbbd_threshold", "own_experiment/scaled/ba", 2),
+        ("Equal weights, signal chosen in the folds", "ThWeiNest", "bbbd_threshold", "nested/three/weighted/ba", 2),
+        ("Predictions changed by equal weights, %", "ThWeiRec", "bbbd_threshold", "both_experiments/weighted/recordings_changed", "%"),
+        ("64-channel average, scaled scores", "ThSigFull", "bbbd_threshold", "signals/64 channels averaged/scaled/ba", 2),
         ("Amplitude alone", "AmpAlone", "bbbd_robustness", "muscle/measures/amplitude/accuracy_alone/ba", 2),
         ("30 to 45 Hz power alone", "HighAlone", "bbbd_robustness", "muscle/measures/high/accuracy_alone/ba", 2),
         ("Noisy recordings excluded, rule 1", "ExA", "bbbd_robustness", "muscle/excluded/three_robust_sd/accuracy/ba", 2),
@@ -184,6 +191,9 @@ for fam, items in FAMILIES.items():
     for (macro, file, path), p in zip(items, holm([value(f, q) for _, f, q in items])):
         if macro:
             add(f"Holm, {fam} family of {len(items)}", path, macro, p, f"from {file}.json", "p")
+
+joint = holm([value("bbbd_robustness", "selection/p_adjusted_five") if m == "RepExcessHolm" else value(f, q) for m, f, q in FAMILIES["main"]])
+add("Final value", "Fall of ISC, corrected for five signals and the main family", "SelJoint", joint[8], "from bbbd_robustness.json: selection/p_adjusted_five, in the main family", "p")
 
 (ROOT / "docs" / "bbbd_results_ledger.md").write_text(
     "# Results ledger, paper/bbbd\n\nWritten by `python tests/ledger_bbbd.py`. Each value is read from its result file and compared with "

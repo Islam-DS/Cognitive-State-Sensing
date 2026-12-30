@@ -306,6 +306,27 @@ def main():
         n += with_ci(f"Band{k}", d["accuracy_without_penalty"]["ba"], d["accuracy_without_penalty"]["ci95"]) + with_ci(f"Band{k}Fall", d["fall"], d["fall_ci95"], f3) + [(f"Band{k}Pen", f2(d["accuracy"]["ba"]))]
     n += [("InfPartLo", f2(inf["participant_left_out"][0])), ("InfPartHi", f2(inf["participant_left_out"][1])), ("InfVidLo", f2(inf["video_left_out"][0])), ("InfVidHi", f2(inf["video_left_out"][1])),
           ("InfVideoMin", f2(min(inf["per_video"].values()))), ("InfVideoMax", f2(max(inf["per_video"].values()))), ("InfTop", f2(inf["without_best_five"])), ("InfAbove", pct(inf["share_above_half"])), ("InfBelow", pct(inf["share_below_half"]))]
+    # ninth round, section 13 of the plan (exp66): weights, scale and penalty of the threshold
+    th = js("bbbd_threshold.json")
+    both_, own_, om_, kinds = th["both_experiments"], th["own_experiment"], th["order_matched"], {"default": "Def", "weighted": "Wei", "scaled": "Sca", "weighted and scaled": "Ws"}
+    # one bootstrap interval per accuracy in the paper: those of the analyses where it was first computed
+    for d, known in ((both_, {"ba": a2["isc_loso_ba"], "ci95": a2["ba_ci95"]}), (own_, tw["own_experiment_only"])):
+        assert abs(d["default"]["ba"] - known["ba"]) < 1e-4  # exp66 solves to convergence, scikit-learn stops a little earlier
+        d["default"]["ci95"] = d["raw C=1"]["ci95"] = known["ci95"]
+    th["nested"]["three"]["default"]["ci95"] = se["inner_accuracy"]["ci95"]
+    for v, k in list(kinds.items())[1:]:
+        n += with_ci(f"Th{k}", both_[v]["ba"], both_[v]["ci95"]) + with_ci(f"Th{k}Own", own_[v]["ba"], own_[v]["ci95"]) + [(f"Th{k}Rec", pct(both_[v]["recordings_changed"])), (f"Th{k}People", str(both_[v]["participants_changed_over_5_points"]))]
+        n += with_ci(f"Th{k}Change", both_[v]["change"], both_[v]["change_ci95"], f3) + with_ci(f"Th{k}Nest", th["nested"]["three"][v]["ba"], th["nested"]["three"][v]["ci95"])
+    n += [("ThRecMin", str(th["recordings_per_participant_and_condition"][0])), ("ThRecMax", str(th["recordings_per_participant_and_condition"][1])),
+          ("ThNestTwo", str(min(d["chosen"]["two ears, T7-T8"] for q in th["nested"].values() for d in q.values()))), ("ThSmall", f2(both_["raw C=0.01"]["ba"])), ("ThInner", f2(both_["raw C chosen"]["ba"])), ("ThInnerOwn", f2(own_["raw C chosen"]["ba"]))]
+    grid_hi = [d[f"{s} C={c}"]["ba"] for d in (both_, own_) for s, cs in (("raw", (10, 100, 1000)), ("scaled", (0.01, 0.1, 1, 10, 100, 1000))) for c in cs]
+    n += [("ThGridLo", f2(min(grid_hi))), ("ThGridHi", f2(max(grid_hi)))]
+    for s, k in (("one ear, T7-TP7 and T8-TP8", "One"), ("one ear, FT7-TP7 and FT8-TP8", "Front"), ("T7 and T8 averaged", "Mean"), ("six channels averaged", "Six"), ("64 channels averaged", "Full"), ("CorrCA", "Cc")):
+        n += [(f"ThSig{k}", f2(th["signals"][s]["scaled"]["ba"])), (f"ThSig{k}Def", f2(th["signals"][s]["default"]["ba"]))]
+    # the order-matched test of the follow-up family with the lowest p over the four variants
+    low = min(d["p_permutation"] for d in om_["all_videos"].values())
+    n += [("ThOrdLo", f2(min(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdHi", f2(max(d["ba"] for d in om_["all_videos"].values()))), ("ThOrdP", pv(low)), ("ThOrdHolm", pv(multipletests([low, *raw[1:]], method="holm")[1][0])),
+          ("ThShLo", f2(min(d["ba"] for d in om_["shared_videos"].values()))), ("ThShHi", f2(max(d["ba"] for d in om_["shared_videos"].values())))]
     n += [(f"Ver{k}", version(p)) for k, p in (("Mne", "mne"), ("Sklearn", "scikit-learn"), ("Scipy", "scipy"),
                                                 ("Numpy", "numpy"), ("Pandas", "pandas"))]
     OUT.mkdir(exist_ok=True)
@@ -362,6 +383,17 @@ def main():
     table("muscle", ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule", "Measure & Attentive & Distracted & Ratio [95\\% CI] & $p$ & Accuracy alone [95\\% CI] & $\\rho$ with fall of ISC ($p$) \\\\", "\\midrule"],
           [f"{labels[k]} & {dist(d['attentive_p5_p50_p95'])} & {dist(d['distracted_p5_p50_p95'])} & {full_ci(d['ratio'], d['ratio_ci95'])} & {pv(d['p'])} & {full_ci(d['accuracy_alone']['ba'], d['accuracy_alone']['ci95'])} & "
            f"${f2(d['rho_with_fall']).replace('-0.', '-.')}$ ({f2(d['rho_p'])}) \\\\" for k, d in mu["measures"].items()])
+
+    titled = {"default": "As in the paper", "weighted": "Equal weight of participants and conditions", "scaled": "Scaled scores", "weighted and scaled": "Equal weight and scaled scores"}
+    of = lambda d: full_ci(d["ba"], d["ci95"])  # noqa: E731
+    table("threshold", ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule", " & Both & Own & Signal chosen & Predictions & \\multicolumn{2}{c}{Order matched ($p$)} \\\\", "\\cmidrule(l){6-7}",
+                        "Threshold & experiments & experiment & in the folds & changed (\\%) & all videos & shared videos \\\\", "\\midrule"],
+          [f"{t} & {of(both_[v])} & {of(own_[v])} & {of(th['nested']['three'][v])} & {'--' if v == 'default' else pct(both_[v]['recordings_changed'])} & "
+           + " & ".join(f"{f2(om_[q][v]['ba'])} ({f3(om_[q][v]['p_permutation'])})" for q in ("all_videos", "shared_videos")) + " \\\\" for v, t in titled.items()])
+    table("penalty", ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule", " & \\multicolumn{2}{c}{Scores not scaled} & \\multicolumn{2}{c}{Scaled scores} \\\\", "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
+                      "$C$ & both experiments & own experiment & both experiments & own experiment \\\\", "\\midrule"],
+          [f"{t} & " + " & ".join(of(d[f"{s} C{c}"]) for s in ("raw", "scaled") for d in (both_, own_)) + " \\\\"
+           for t, c in [*((f"{g:g}", f"={g:g}") for g in th["grid"]), ("chosen in the training data", " chosen")]])
 
     # participants and recordings actually analysed, counted from the ISC table itself
     isc = pd.read_csv(R / "bbbd_isc_bipolar.csv").query("montage == 'crosshead_T7T8'")

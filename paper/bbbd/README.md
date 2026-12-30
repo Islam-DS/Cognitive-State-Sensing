@@ -8,6 +8,8 @@
 | BBBD attention, viewing order, quiz | exp39, exp40, exp41, exp45 to exp48, exp51, exp57 | `bbbd_full`, `bbbd_bipolar`, `bbbd_practical`, `bbbd_reference`, `bbbd_reference_montages`, `bbbd_foldwise`, `bbbd_omission`, `bbbd_controls`, `bbbd_followup` |
 | Choice of the ear signal | exp62, exp63 | `bbbd_selection`, `bbbd_nested_permutation` |
 | Recording flow, notch filters, EEG only, shared videos, ordinary accuracy | exp64 | `bbbd_preprocessing`, `bbbd_preprocessing_nested`, `bbbd_spectra`, `bbbd_overlap` |
+| Participants in two experiments, muscle activity, frequency bands, influence, all ear signals for the fall of ISC | exp65 | `bbbd_robustness`, `bbbd_overlap` |
+| Weights, scale and penalty of the threshold | exp66 | `bbbd_threshold` |
 | Table of all tests | exp42, `bbbd_statistics.py` | `tables/tests.tex`, `docs/bbbd_statistical_audit.md` |
 | CorrCA | exp43, exp48 | `bbbd_corrca`, `bbbd_omission` |
 | EEGNet, Riemannian decoder | exp44, exp53 | `bbbd_eegnet`, `bbbd_tuned_eegnet`, `bbbd_tuned_riemann` |

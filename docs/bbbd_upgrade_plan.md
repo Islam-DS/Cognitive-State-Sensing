@@ -238,3 +238,16 @@ The robust standard deviation is also described for T7 and T8 alone. Accuracies 
 Added after the results of items 1 to 5 had been seen: training on the own experiment only gave .69 instead of .72, and the bands above 4 Hz gave exactly .50. The threshold is a logistic regression with
 scikit-learn's default L2 penalty on scores that are not standardised, so the penalty weighs more with fewer recordings and with smaller values of ISC. The accuracies of items 2 and 4 and the main accuracy are therefore repeated without
 a penalty (C = 10^6). The main pipeline keeps the default setting whatever this shows.
+
+## 13. Ninth round, written 2026-12-30 after all results of Sections 1 to 12 were known
+
+Prompted by review (exp66). Exploratory. Settings are fixed here before any of these results was computed, and every result is reported. The main analysis keeps scikit-learn's default threshold (L2 penalty, C = 1, ISC centred per video but not
+scaled, recordings weighted equally) whatever these results show.
+
+1. **Weights.** Participants have different numbers of recordings. Threshold fitted with weight 1/n for each recording, n being the number of recordings of that participant in that condition, scaled to a mean of one so that the penalty keeps its strength.
+2. **Scale.** Scores divided by the standard deviation of the training scores. Weights and scale are also combined.
+3. **Penalty.** C of 0.01, 0.1, 1, 10, 100 and 1000, with and without scaling. C is also chosen inside the training data (five folds of whole participants, highest mean balanced accuracy per participant, smallest C on ties).
+4. Items 1 to 3 are done with both experiments and with the own experiment only. For the four variants of items 1 and 2: paired change by participant with interval, share of recordings whose prediction changes, and participants whose accuracy changes.
+5. **Choice of signal.** The signals differ in the size of their ISC, so the penalty can favour one of them. Accuracy of every ear signal, of the 64-channel average and of CorrCA with scaling; nested choice among three and among five signals (rule (a) of Section 8) in the four variants.
+6. **Order matching.** The order-matched accuracy, for all videos and for the three shared ones, in the four variants with permutation p (1000). Weights are 1/n per participant, with balanced classes as before.
+7. **Matched participants.** Until now `drop` kept possible matches out of the threshold and the centring, but they stayed in the references of the other training participants of their experiment. They are now removed from these references as well, and exp65 is rerun.

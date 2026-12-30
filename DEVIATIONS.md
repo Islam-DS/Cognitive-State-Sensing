@@ -819,3 +819,9 @@ promised before the second viewing; 1131 recordings counted although one is flat
 exp65 follows Section 12 of docs/bbbd_upgrade_plan.md, written before it was run. The main pipeline did not change. The larger fall of ISC under the counting task is now called exploratory in the paper and corrected for all five ear signals and the main family together (p = .025).
 Training on the own experiment only gave .69 (.65 to .74) instead of .72. Added after this result: the same analyses without the L2 penalty of the threshold, .73 and .73. The default penalty stays in the main analysis.
 The field `chance` of stew_partition_gap_summary.json was renamed `majority_class_prevalence`; no value changed.
+
+### 42. Fit of the threshold; matched participants also removed from references (2026-12-30)
+
+exp66 follows Section 13 of docs/bbbd_upgrade_plan.md, written before it was run. The main analysis keeps the default logistic regression (C = 1, scores not scaled, recordings weighted equally). Two-ear accuracy: .72 as in the paper, .73 with equal weight of participants and conditions, .73 with scaled scores;
+own experiment only .69, .72 and .73. Two ears were chosen in every fold. ISC averaged over 64 channels rises from .69 to .73 with scaling, so its difference from two ears is not interpreted. Order-matched accuracy .58 to .59, lowest p .023, .069 after correction.
+Error corrected: the option `drop` of exp47, used for the accuracy with plausible matches removed, left these participants in the references of the other training participants of their experiment. They are now removed there too; the accuracy changed by .00003 and is still .72.
